@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voidcaller | Charisma20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../detail.css">
+</head>
+<body>
+<script src="/charisma20/charisma20-header.js" data-title="Voidcaller"></script>
+<div id="app"></div>
+<script>
+window.C20_PAGE=
+{
+ "kind": "class",
+ "slug": "voidcaller",
+ "name": "Voidcaller",
+ "color": "#4a3f8f",
+ "source": "The World of Ossyra (2026)",
+ "intro": [
+  "The Voidcaller is a scholar who has learned to bargain with the ancient spirits of the Shadowplane. By reaching through the thin places between worlds, the Voidcaller draws on a spirit’s darkness and gives it a temporary form to act through: a Vestige. A spirit’s power is potent but lethal, and only a fraction can be safely wielded before the body rebels."
+ ],
+ "core": [
+  [
+   "Primary Ability",
+   "Charisma"
+  ],
+  [
+   "Hit Point Die",
+   "D10 per Voidcaller level"
+  ],
+  [
+   "Saving Throw Proficiencies",
+   "Dexterity and Charisma"
+  ],
+  [
+   "Skill Proficiencies",
+   "Choose 2: Arcana, History, Insight, Investigation, or Religion"
+  ],
+  [
+   "Weapon Proficiencies",
+   "Simple weapons and Martial weapons that have the Finesse property"
+  ],
+  [
+   "Armor Training",
+   "Light armor"
+  ]
+ ],
+ "hideBelow": [
+  "Shape of Darkness feature"
+ ],
+ "features": [
+  [
+   1,
+   "Bonded Spirit",
+   "<p>You have bonded with an ancient spirit of the Shadowplane. Choose its name and a personality, such as its manner, a memory it carries, or what it wants from you. It keeps its own will. The spirits of the Shadowplane are old and powerful, and each remembers its own past. A Vestige is a form a spirit chooses to manifest, not the spirit itself. A Vestige can be destroyed, but the spirit that wore it can’t.</p><p>You and your Vestige can communicate with each other, and only with each other, whether it is manifested or resting in its vessel. No other creature can hear your Vestige, including other Voidcallers and their Vestiges, and your Vestige can’t speak to anyone but you.</p><p><b><i>Vessel.</i></b> Your spirit rests in a vessel: a container, a suit of armor, or a weapon you choose when you gain this feature. Your Summoning Book or Cane can serve. The vessel is infused with the spirit and is immune to nonmagical damage. You must be holding or wearing the vessel to summon your Vestige or return it to the vessel. Your Vestige is dismissed if it ever moves more than 300 feet from the vessel.</p><p><b><i>Summon Vestige.</i></b> As a Magic action, you expend 1 Dark Energy to call your spirit out of its vessel as a Vestige in an unoccupied space within 30 feet of you. You can have only one Vestige at a time, and its form is set by your Shape of Darkness. A Vestige is manifested while it is out of its vessel.</p><p><b><i>Returning to the Vessel.</i></b> As a Bonus Action, you can return your Vestige to its vessel. It keeps its current Hit Points and can be summoned again.</p><p><b><i>Lost Form.</i></b> If your Vestige is dismissed in any way other than by you returning it to its vessel, including being reduced to 0 Hit Points, being banished, being ended by Dispel Magic or a similar effect, or moving too far from its vessel, the spirit withdraws, and you can’t summon it again until you finish a Long Rest.</p><p><b><i>Lost or Destroyed Vessel.</i></b> If your vessel is destroyed (reduced to 0 Hit Points by magical damage), your spirit goes dormant, and your Vestige is dismissed. You can’t summon it again until you perform a Rite of Rebinding: a 1-hour ritual that binds the spirit to a new vessel. You can perform it during a Short Rest, and you gain 1 Exhaustion level when you complete it. If your vessel is merely lost or stolen, you can’t summon your Vestige while it is out of your possession. Once you recover it, you can summon your Vestige again after you finish a Long Rest.</p><p><b><i>Acting.</i></b> The Vestige acts on your Initiative and moves on its own. It takes the Dodge action unless you use a Bonus Action to command it to take another action. If you are Incapacitated, it acts on its own. Your Vestige regains all its Hit Points when you finish a Long Rest.</p><p><b>Vestige</b></p><p><b>Armor Class:</b> 13 plus your Charisma modifier.</p><p><b>Hit Points:</b> 5 plus 5 times your Voidcaller level.</p><p><b>Speed:</b> 30 feet.</p><p><b><i>Spectral Strike.</i></b> Melee attack roll using your spell attack modifier, reach 5 feet. Hit: 1d6 + 2 plus your Proficiency Bonus Necrotic damage.</p><p><b><i>Spirit Form.</i></b> Before you choose a Shape of Darkness at level 3, your Vestige has Resistance to Necrotic damage and Vulnerability to Radiant damage. Your Shape’s Form replaces Spirit Form.</p>"
+  ],
+  [
+   1,
+   "Dark Energy",
+   "<p>You can use the darkness of the world to fuel your sinister powers. You learn the cantrip Dark Harvest and one other cantrip of your choice from the Mystic Spell List.</p><p>You have a number of Dark Energy equal to 2 plus your Charisma modifier (minimum 0). You regain all expended Dark Energy when you finish a Short or Long Rest.</p><p>Summoning your Vestige and casting spells that use Dark Energy draw directly on a spirit’s power, bypassing ordinary magic. This takes a toll on your body: you take 1d4 Necrotic damage for each Dark Energy you expend, as your body rebels against forces it was never meant to wield.</p>"
+  ],
+  [
+   1,
+   "Overload",
+   "<p>Dark Energy is volatile. When you would gain a Dark Energy while at your maximum, make a DC 15 Constitution saving throw. On a failed save, you take 1d4 Necrotic damage and lose the charge. On a successful save, you hold the excess charge.</p><p>While you hold an excess charge, you can channel it as a Bonus Action to give your next spell, or an ally’s next spell, Advantage. You can also use it as a free action to restore Hit Points to your Vestige equal to 2d8 plus your Charisma modifier.</p>"
+  ],
+  [
+   1,
+   "Shadowplane Spellcasting",
+   "<p>The spirits of the Shadowplane lend you spells. At the levels shown on the Dark Spells table, you gain the listed spells, which you can cast with Dark Energy. Each counts as a Mystic spell for you, and Charisma is your spellcasting ability for them. They are always prepared. Casting one expends a number of Dark Energy equal to the spell’s level. Your spell save DC is 8 plus your Proficiency Bonus and Charisma modifier, and your spell attack modifier is your Proficiency Bonus plus your Charisma modifier.</p><p><b>Dark Spells</b></p><div class=\"tw\"><table><thead><tr><th>Voidcaller Level</th><th>Spells</th></tr></thead><tbody><tr><td>1</td><td>Arms of Hadar, Dissonant Whispers, Archaic Blast</td></tr><tr><td>3</td><td>Darkness, Shadow Blade, Revel in the Shadows</td></tr><tr><td>5</td><td>Hunger of Hadar, Fear, Major Image</td></tr><tr><td>7</td><td>Phantasmal Killer, Mind Fracture, The End</td></tr><tr><td>9</td><td>Greater Invisibility, Shadow of Moil, Hallucinatory Terrain</td></tr></tbody></table></div>"
+  ],
+  [
+   2,
+   "Dark Healing",
+   "<p>You can draw on the life essence around you to mend wounds, though this teeters on the edge of what mortals should manipulate. You have a pool of Hit Points equal to 5 times your Voidcaller level.</p><p>As an action, you can touch a creature and restore Hit Points to it from the pool, up to the amount remaining in the pool.</p><p>Alternatively, you can expend 1 Dark Energy and 10 Hit Points from the pool to end one disease affecting the target or neutralize one poison affecting it. You can end multiple diseases and neutralize multiple poisons with a single use, expending Hit Points from the pool for each.</p><p>You regain 2d8 plus your Charisma modifier Hit Points to the pool whenever a creature within 30 feet of you is reduced to 0 Hit Points. The pool doesn’t replenish on any rest.</p>"
+  ],
+  [
+   3,
+   "Shape of Darkness",
+   "<p>You choose the Shape of Darkness you feel attached to: Smoke, Ink, Shadow, or Ash. Your choice gives your Vestige a Form, replacing its Spirit Form, and grants features at levels 3, 6, 10, and 14.</p><p><b><i>Smoke.</i></b> The darkness of wind, visible yet almost intangible, associated with clouds, smoke, and lightning. It deals damage and tricks enemies.</p><p><b><i>Ink.</i></b> Liquid darkness: oil, tar, and deep dark water. It impedes opponents.</p><p><b><i>Shadow.</i></b> Devoid of light, always present wherever there is light and hope. It is the darkness of cloaks, deception, and ambush.</p><p><b><i>Ash.</i></b> The aftermath of tragedy, found at the end of burning demise. It bolsters defenses and makes you a living barrier for your party.</p>"
+  ],
+  [
+   3,
+   "Shadowplane Spellcasting"
+  ],
+  [
+   4,
+   "Ability Score Improvement",
+   "<p>You gain this feature at levels 4, 8, 12, 16, and 19. You can increase one ability score of your choice by 2, or two ability scores of your choice by 1 each. You can’t increase an ability score above 20 with this feature.</p>"
+  ],
+  [
+   5,
+   "Shadow Infusion",
+   "<p>You weave darkness into your spells. Whenever you cast a spell using Dark Energy, you can expend 1 additional Dark Energy to infuse it. If the spell deals damage, it deals an extra 1d6 damage.</p><p>As a Bonus Action, you can also expend 1 Dark Energy to infuse a weapon you touch for 1 minute. It deals an extra 1d6 damage.</p>"
+  ],
+  [
+   5,
+   "Shadowplane Spellcasting"
+  ],
+  [
+   6,
+   "Shape of Darkness feature"
+  ],
+  [
+   7,
+   "Master of Vestiges",
+   "<p>Your connection to your Vestige deepens. Choose one permanent upgrade for it:</p><p><b><i>Empowered Strikes.</i></b> Add your Charisma modifier to the damage rolls of your Vestige’s attacks.</p><p><b><i>Shadow Fortification.</i></b> When your Vestige reduces a creature to 0 Hit Points, it gains Temporary Hit Points equal to your Voidcaller level plus your Charisma modifier. If it already has Temporary Hit Points, it doesn’t gain more.</p><p><b><i>Evasive Shadows.</i></b> Your Vestige has Advantage on Dexterity saving throws and gains a bonus to AC equal to your Dexterity modifier (minimum +0).</p>"
+  ],
+  [
+   7,
+   "Shadowplane Spellcasting"
+  ],
+  [
+   8,
+   "Ability Score Improvement"
+  ],
+  [
+   9,
+   "Shadowplane Spellcasting"
+  ],
+  [
+   10,
+   "Shape of Darkness feature"
+  ],
+  [
+   11,
+   "Improved Shadow Infusion",
+   "<p>Your Shadow Infusion deepens. When a spell infused with Shadow Infusion requires a saving throw, its save DC increases by 2. Your infused weapon also gains a +2 bonus to attack rolls made in Lightly or Heavily Obscured areas.</p>"
+  ],
+  [
+   12,
+   "Ability Score Improvement"
+  ],
+  [
+   14,
+   "Shape of Darkness feature"
+  ],
+  [
+   16,
+   "Ability Score Improvement"
+  ],
+  [
+   17,
+   "Darkness Takes Form",
+   "<p>You call on the spirit to step through fully. As a Magic action, you can give your Vestige True Form for 10 minutes, replacing its current Form. It regains all its Hit Points and gains Temporary Hit Points equal to your Voidcaller level plus your Charisma modifier (it gains none if it already has Temporary Hit Points). Once you use this feature, you can’t use it again until you finish a Long Rest.</p><p><b><i>True Form.</i></b> The Vestige has Immunity to all damage except Force damage, to which it has Vulnerability. It can enter a hostile creature’s space and stop there, dealing 1d8 Force damage when it enters and 1d8 Necrotic damage if it stays. It can move through solid objects but can’t end its turn inside a wall or other terrain.</p>"
+  ],
+  [
+   19,
+   "Ability Score Improvement"
+  ],
+  [
+   20,
+   "Misery Loves Company",
+   "<p>You and your Vestige gain a bonus to AC equal to your Charisma modifier, and a further +2 bonus to AC while you are within 30 feet of each other.</p><p>Once per Long Rest, you can touch a willing creature and give it the traits of your Vestige’s Form for 10 minutes. It is also affected by True Form and gains the AC bonus from this feature.</p>"
+  ]
+ ],
+ "subclasses": [
+  {
+   "name": "Smoke",
+   "label": "The World of Ossyra (2026)",
+   "intro": [
+    "Smoke is the darkness of wind: visible, yet almost impossible to hold. A Voidcaller who takes this Shape draws on clouds, drifting smoke, and the flash of lightning, and their Vestige slips through the world like a rumor. Smoke Voidcallers deal damage and trick their enemies, and they are at their best when no one sees them coming."
+   ],
+   "features": [
+    [
+     3,
+     "As Quiet as Smoke",
+     "<p>You have Advantage on Dexterity (Stealth) checks. Once on each of your turns, when you hit a creature after succeeding on a Dexterity (Stealth) check, you deal an extra 1d8 Fire damage. You can’t use this feature unless your Vestige is manifested.</p>"
+    ],
+    [
+     3,
+     "Smoke Form",
+     "<p>Your Vestige has Resistance to Fire, Poison, and nonmagical damage, and Vulnerability to Cold damage. It can enter a hostile creature’s space and stop there, and it can move through a space as narrow as 1 inch wide without squeezing.</p><p>A creature that touches the Vestige, or hits it with a melee attack while within 5 feet of it, must succeed on a Constitution saving throw against your spell save DC or have the Blinded condition until the end of its next turn. A creature that starts its turn in the Vestige’s space or enters it on its turn makes the same save with the same result.</p>"
+    ],
+    [
+     6,
+     "Burning Smoke",
+     "<p>When your Vestige enters another creature’s space, or a creature enters the Vestige’s space on its turn, that creature takes 1d8 Fire damage, and takes another 1d8 Fire damage at the start of each of its turns while it stays there.</p>"
+    ],
+    [
+     6,
+     "All-Consuming Smoke",
+     "<p>As an action, you can expend 1 Dark Energy to snuff out every nonmagical flame within 30 feet of you. You regain 1d6 Dark Energy. If this takes you above your maximum, apply Overload. You can use this feature once per Long Rest.</p><p>You can instead use this feature as a Reaction when a creature you can see within 30 feet of you casts a spell that deals Fire damage. You make a Constitution saving throw (DC 12 plus the spell’s level; a cantrip adds 0). On a success, the spell fails and has no effect, as if it had been countered. The caster doesn’t recover any spell slot or other resource spent on the spell. You expend and regain Dark Energy as described above.</p>"
+    ],
+    [
+     10,
+     "Illusory Smoke",
+     "<p>Creatures have Disadvantage on saving throws against your Illusion spells. You also gain Confusion, Phantasmal Force, and Blur. They are always prepared and can be cast with Dark Energy at the same cost as other Dark Spells.</p>"
+    ],
+    [
+     14,
+     "One with the Smoke",
+     "<p>You and your Vestige have the Invisible condition while in Lightly Obscured areas and not moving. While your Vestige is in smoky or shadowy terrain and is reduced to 0 Hit Points, it isn’t dismissed. It instead becomes Incapacitated and makes Death Saving Throws on each of your turns. With three successes, it rises again with full Hit Points. If it fails three, it is dismissed as described under Lost Form. This works once per Long Rest.</p>"
+    ]
+   ]
+  },
+  {
+   "name": "Ink",
+   "label": "The World of Ossyra (2026)",
+   "intro": [
+    "Ink is liquid darkness: oil, tar, and deep dark water. A Voidcaller who takes this Shape treats the dark as a canvas, and their Vestige leaves a slick, clinging mark on everything it touches. Ink Voidcallers impede their opponents, slowing and pinning them in place."
+   ],
+   "features": [
+    [
+     3,
+     "Erasure",
+     "<p>You can absorb ink from bottles, parchment, and other surfaces and convert it to Dark Energy. Concentrate uninterrupted for 1 minute, then make an Intelligence check (the GM sets the DC based on what was written). On a success, you gain 4 Dark Energy and learn the information that was written. On a failure, or if the ink came from a bottle, you gain only 2 Dark Energy and learn nothing. You can use this feature once per Long Rest.</p>"
+    ],
+    [
+     3,
+     "Piercing Whispers",
+     "<p>Your Dissonant Whispers makes affected creatures bleed dark ink, dealing an extra 1d4 Necrotic damage. A creature hit by a Critical Hit while affected has its Speed halved until the start of your next turn.</p>"
+    ],
+    [
+     3,
+     "Ink Form",
+     "<p>Your Vestige has Resistance to Acid, Necrotic, and nonmagical damage, and Vulnerability to Lightning and Fire damage. It leaves behind sludge that is Difficult Terrain and lasts for 1 minute. Any creature that passes through the sludge is covered in ink and has its Speed halved until the end of its next turn. The Vestige can move through a space as narrow as 1 inch wide without squeezing and ignores Difficult Terrain.</p>"
+    ],
+    [
+     6,
+     "Solidify Ink",
+     "<p>You can expend 1 Dark Energy to solidify ink on a creature covered in it. The creature makes a Strength saving throw against your spell save DC. On a failure, it is Restrained instead of having its Speed halved. The solid ink lasts until the start of your next turn. You can solidify ink on multiple creatures in the same turn by expending Dark Energy for each.</p>"
+    ],
+    [
+     10,
+     "Thy Skin Is Thy Book",
+     "<p>You can store excess Dark Energy as tattoos on your body, up to half your maximum Dark Energy. While you can store a charge this way, you ignore Overload. When you can no longer store tattoos, Overload applies as normal. When you take damage while holding tattoo charges, make a Constitution saving throw (DC 15 plus 1 for each Dark Energy stored). On a failure, you lose all stored charges and take 1d4 Necrotic damage for each lost. You can use tattoo charges as Dark Energy at any time.</p>"
+    ],
+    [
+     14,
+     "Lament Thy Name",
+     "<p>You gain the Command spell at 5th level, which you can cast with Dark Energy. This bypasses the spell’s limit on self-harm, but it still can’t make a target die or be destroyed. It also works on inanimate objects, undead, and constructs.</p><p>Additionally, if you take hold of a creature’s True Name for 1 minute, you can fully control it and make it do your bidding.</p>"
+    ]
+   ]
+  },
+  {
+   "name": "Shadow",
+   "label": "The World of Ossyra (2026)",
+   "intro": [
+    "Shadow is the darkness devoid of light, always present wherever there is light and hope. It is the darkness of cloaks, deception, and ambush. A Voidcaller who takes this Shape stands closest to the Shadowplane itself, and their Vestige moves through the world as if little in it could stand in the way."
+   ],
+   "features": [
+    [
+     3,
+     "The Shadow Sustains",
+     "<p>When damage reduces you to 0 Hit Points while your Vestige is manifested and has at least 1 Hit Point, you can make a Charisma saving throw (DC 10 plus half the damage taken). On a success, you swap Hit Points with your Vestige: you have the Vestige’s current Hit Points (not above your Hit Point maximum), and your Vestige drops to 0 Hit Points instead.</p>"
+    ],
+    [
+     3,
+     "Shadow Form",
+     "<p>Your Vestige has Resistance to Necrotic, Psychic, and nonmagical damage, and Vulnerability to Radiant damage. It can move through creatures and objects as if they were ordinary terrain, and through a space as narrow as 1 inch wide without squeezing.</p>"
+    ],
+    [
+     6,
+     "Nightly Haunts",
+     "<p>Your Dark Spells gain a +2 bonus to attack rolls and damage rolls if it is night or the target is Heavily Obscured. Your Vestige gains a +2 bonus to AC and to every roll under the same conditions.</p>"
+    ],
+    [
+     6,
+     "Diving Depths",
+     "<p>You can expend 1 Dark Energy to teleport to an unoccupied Lightly or Heavily Obscured space within 60 feet. Your next melee attack this turn has Advantage. As a Bonus Action, you can teleport back to the space you left if it is unoccupied and in shadow.</p>"
+    ],
+    [
+     10,
+     "Running on Empty",
+     "<p>The first time you run out of Dark Energy after a Long Rest, you consume the essence of creatures around you. Each creature of your choice that you can see within 30 feet makes a Wisdom saving throw against your spell save DC. On a failure, it takes 2d10 Necrotic damage plus your Voidcaller level, and you gain 1 Dark Energy for each such creature. On a success, it takes half as much damage and you gain no Dark Energy from it.</p>"
+    ],
+    [
+     14,
+     "Double Entendre",
+     "<p>In Lightly or Heavily Obscured areas, you and your Vestige each make an additional melee attack. If your additional attack misses and your Vestige is manifested, make a Charisma saving throw (DC 15). On a success, you and the target each take 1d6 Necrotic damage, and you gain 1 Dark Energy. This doesn’t stack with other features that have the same effect.</p>"
+    ]
+   ]
+  },
+  {
+   "name": "Ash",
+   "label": "The World of Ossyra (2026)",
+   "intro": [
+    "Ash is the aftermath of tragedy, what remains at the end of a burning demise. A Voidcaller who takes this Shape bolsters defenses and becomes a living barrier for their party, and their Vestige stands beside them to hold the line."
+   ],
+   "features": [
+    [
+     3,
+     "Summoner of War",
+     "<p>You can cast Mage Armor on yourself without expending a spell slot or Dark Energy once per Long Rest. When you do, your Vestige gains the same bonus.</p>"
+    ],
+    [
+     3,
+     "Ash Form",
+     "<p>Your Vestige has Resistance to all magical damage except Force damage and Vulnerability to Bludgeoning damage. It can move through creatures and objects as if they were Difficult Terrain. It is Large and can push smaller creatures: when it ends its turn in a smaller creature’s space, that creature makes a Strength saving throw against your spell save DC. On a failure, it is pushed and knocked Prone. On a success, it is still pushed 5 feet away but isn’t knocked Prone.</p>"
+    ],
+    [
+     6,
+     "Acts of Service",
+     "<p>When you attack a creature, your Vestige can use its Reaction to make a Spectral Strike against the same target if the target is within its reach.</p>"
+    ],
+    [
+     6,
+     "Ashes to Ashes",
+     "<p>Once on each of your turns when you cast a spell, you cover yourself and creatures within 10 feet in ash. Allies gain Temporary Hit Points equal to your Voidcaller level plus your Charisma modifier, unless they already have Temporary Hit Points. Enemies are Blinded until the start of your next turn.</p>"
+    ],
+    [
+     10,
+     "Reactive Armor",
+     "<p>You gain the Shield spell, which you can cast as a Reaction by expending 1 Dark Energy.</p>"
+    ],
+    [
+     14,
+     "In Ruins, We Build Anew",
+     "<p>Your Vestige also gains Ashes to Ashes when it attacks. As a Bonus Action, you can expend 1 Dark Energy to solidify the ash on a creature, and you can do this to multiple creatures by expending Dark Energy for each. At the end of each of its turns, a creature with solidified ash makes a Constitution saving throw against your spell save DC. On a success, the effect ends. If the creature goes 3 rounds without succeeding, it is petrified. Any damage dealt to the creature breaks the effect, and it takes an additional 4d6 Necrotic damage.</p>"
+    ]
+   ]
+  }
+ ]
+}
+;
+</script>
+<script src="../detail.js"></script>
+</body>
+</html>
