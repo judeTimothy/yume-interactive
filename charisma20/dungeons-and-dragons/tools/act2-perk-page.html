@@ -222,9 +222,18 @@ const PERKS=[
  {id:"crazy-crits",t:"pos",c:2,n:"Crazy Crits",d:"When you score a Critical Hit, you deal double the damage the attack would normally deal instead of rolling its damage dice twice."},
  {id:"signature-finesse",t:"pos",c:4,n:"Signature Finesse",d:"You can use your Signature Ability a number of times equal to your Proficiency Bonus instead of once. You regain all expended uses when you finish a Long Rest."},
  {id:"fated-adventurer",t:"pos",c:2,n:"Fated Adventurer",d:"You have Advantage on Strength (Athletics) and Dexterity (Acrobatics) checks during exploration. When climbing vines, rope, or rocks, you do not expend additional movement."},
- {id:"monster-hunter",t:"pos",c:2,n:"Monster Hunter",d:"When fighting Huge or larger creatures, you have Advantage on weapon and spell attacks. Additionally, you double the yield on gathering materials from these creatures."},
+ {id:"monster-hunter",t:"pos",c:3,n:"Monster Hunter",d:"When fighting Huge or larger creatures, you have Advantage on weapon and spell attacks. Additionally, you double the yield on gathering materials from these creatures."},
  {id:"grafting-specialist",t:"pos",c:3,n:"Grafting Specialist",d:"You know the basics in grafting and have Advantage on Wisdom (Medicine) checks on performing grafts."},
  {id:"professional",t:"pos",c:2,n:"Professional",d:"You gain proficiency with one tool or skill of your choice required by a profession from the following list: Alchemy, Archaeology, Blacksmithing, Cooking, Enchanting, Engineering, Herbalism, Inscription, Jewelcrafting, Leatherworking, Mining, Skinning, or Tailoring."},
+  {id:"guild-member",t:"pos",c:2,n:"Guild Member",d:"You are a registered member of the Stronghold Adventurers’ Guild. You keep an extra 10 percent of the reward from any quest posted on a Guild board, and once per story arc you can request aid from a Guild branch. Your DM decides what aid is available."},
+ {id:"coalition-papers",t:"pos",c:2,n:"Coalition Papers",d:"You carry official Coalition travel papers. You ignore tariffs and border delays within Ashadu, and you have Advantage on Charisma checks to persuade Coalition officials and soldiers."},
+ {id:"sunstrider-passage",t:"pos",c:2,n:"Sunstrider Passage",d:"You have a standing welcome aboard the Sunstrider. You can travel with the Sunstrider Trading Co. at no cost along its route, and you have Advantage on Charisma checks to barter with its merchants."},
+ {id:"mother-tree-pilgrim",t:"pos",c:3,n:"Mother Tree Pilgrim",d:"You have made the pilgrimage to the Mother Tree in Erengorn. Once per Long Rest, when you fail a saving throw against Rot, you can succeed on it instead."},
+ {id:"unblinking-watch",t:"pos",c:2,n:"Unblinking Watch",d:"While you can see a fey creature, it can’t teleport, become Invisible, or change shape, and you have Advantage on Wisdom (Insight) checks against it."},
+ {id:"fine-print",t:"pos",c:3,n:"Fine Print",d:"You have Advantage on Intelligence (Investigation) checks to find hidden terms in contracts and pacts. When a fiend or fey offers you a bargain, you learn whether it carries a hidden cost, but not what the cost is."},
+ {id:"rotbane",t:"pos",c:3,n:"Rotbane",d:"Your weapon attacks and spells deal an extra 1d6 radiant damage to creatures that carry Rot."},
+ {id:"magical-arrows",t:"pos",c:4,n:"Magical Arrows",d:"Once per Long Rest, you can perform a ritual to imbue your arrows with Maiar's Light. All your arrows become magical for the purpose of overcoming Resistances to Piercing damage."},
+ {id:"dead-drop-savvy",t:"pos",c:2,n:"Dead Drop Savvy",d:"You know how anonymous contract networks operate. You have Advantage on Intelligence (Investigation) and Wisdom (Perception) checks to find dead drops, hidden caches, and secret messages."},
   // ---- negative: give points ----
  {id:"glass-jaw",t:"neg",c:2,n:"Glass Jaw",d:"When you take damage from a Critical Hit, you take an extra 1d6 damage."},
  {id:"slow-start",t:"neg",c:1,n:"Slow Start",d:"You take a −2 penalty to Initiative rolls."},
@@ -262,7 +271,12 @@ const PERKS=[
  {id:"signature-strain",t:"neg",c:3,n:"Signature Strain",d:"Your Signature Ability no longer has a fixed number of uses. Each time you use it, roll a d6 immediately afterward. On a 5 or 6, you can use it again. On a 1–4, you gain 1 additional level of Exhaustion beyond any the ability already causes, and you can’t use it again until you finish a Long Rest."},
  {id:"rot-whisperer",t:"neg",c:6,n:"Rot Whisperer",d:"You start with 25 Rot. You can communicate simple thoughts and emotions with creatures afflicted by the Long Death within 10 feet of you. hen interacting with an afflicted creature, you can attempt to discern its intentions, emotional state, or fragments of its memories. The DM determines what information can be conveyed, as the creature's condition may distort or obscure its thoughts."},
  {id:"formless-healing",t:"neg",c:2,n:"Formless Healing",d:"You start with 5 Rot. Whenever you cast a spell that restores Hit Points, it restores an additional 2d4 Hit Points, but you gain Rot equal to half the additional Hit Points restored (rounded down)."},
-  ];
+ {id:"audit-target",t:"neg",c:2,n:"Audit Target",d:"The Continental Commerce Authority has flagged you as a fraudster. Inspectors may search your belongings and fine you upon contact. Your DM decides how this unfolds."},
+ {id:"flinch",t:"neg",c:2,n:"Flinch",d:"When you take damage, you take a −2 penalty to the next attack roll you make before the end of your next turn."},
+ {id:"behir-light",t:"neg",c:2,n:"Light of Behir",d:"Outdoors at night, creatures have Advantage on Wisdom (Perception) checks to notice you, and you can’t use darkness to hide."},
+ {id:"carrier-of-the-long-death",t:"neg",c:4,n:"Carrier of the Long Death",d:"You begin the campaign with 25 Rot. A creature that comes into contact with your open wounds or bodily fluids must succeed on a DC 13 Constitution saving throw or gain 1d4 Rot."},
+ {id:"crowd-fright",t:"neg",c:3,n:"Crowd Fright",d:"While three or more hostile creatures are within 10 feet of you, you have Disadvantage on weapon and spell attack rolls."}, 
+];
 /* ===================================================================== */
 
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
