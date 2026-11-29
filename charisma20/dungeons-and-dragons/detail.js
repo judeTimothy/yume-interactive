@@ -26,14 +26,14 @@ if(!C){
  const cell=(c,L)=>{let v;if(c.from){for(const k of Object.keys(c.from).map(Number).sort((x,y)=>x-y))if(k<=L)v=c.from[k]}else v=(c.values||[])[L-1];return v==null||v===""?"&mdash;":esc(v)};
  const mk=c=>({name:c.name,group:c.group||"",f:L=>cell(c,L)});
  const order=[{name:"Level",group:"",f:L=>L},{name:"Proficiency Bonus",group:"",f:L=>"+"+(2+Math.floor((L-1)/4))},...cols.filter(c=>c.before).map(mk),
-  {name:"Class Features",group:"",f:L=>feats.filter(x=>x.level===L).map(x=>esc(x.name)).join(", ")||"&mdash;"},...cols.filter(c=>!c.before).map(mk)];
+  {name:"Class Features",group:"",cls:"cf",f:L=>feats.filter(x=>x.level===L).map(x=>esc(x.name)).join(", ")||"&mdash;"},...cols.filter(c=>!c.before).map(mk)];
  let grow="";
  if(cols.some(c=>c.group)){
   const cells=[];for(const c of order){const l=cells[cells.length-1];if(l&&l.g===c.group)l.n++;else cells.push({g:c.group,n:1})}
   grow=`<tr>${cells.map(x=>x.g?`<th colspan="${x.n}" style="text-align:center">${esc(x.g)}</th>`:`<th colspan="${x.n}" style="border:0;background:none"></th>`).join("")}</tr>`;
  }
- let rows="";for(let L=1;L<=20;L++)rows+=`<tr>${order.map(c=>`<td>${c.f(L)}</td>`).join("")}</tr>`;
- d+=`<h2 id="table">${n} Features Table</h2><div class="tw"><table><thead>${grow}<tr>${order.map(c=>`<th>${esc(c.name)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
+ let rows="";for(let L=1;L<=20;L++)rows+=`<tr>${order.map(c=>`<td${c.cls?` class="${c.cls}"`:""}>${c.f(L)}</td>`).join("")}</tr>`;
+ d+=`<h2 id="table">${n} Features Table</h2><div class="tw"><table><thead>${grow}<tr>${order.map(c=>`<th${c.cls?` class="${c.cls}"`:""}>${esc(c.name)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
  d+=`<h2 id="features">${n} Class Features</h2>`+feats.filter((f,i)=>(!HIDE_BELOW.includes(f.name)||(KEEP_FIRST.includes(f.name)&&feats.findIndex(x=>x.name===f.name)===i))&&!(!f.html&&feats.findIndex(x=>x.name===f.name)<i)).map((f,i)=>`<h4 id="f${i}">Level ${f.level}: ${esc(f.name)}</h4>${body(f.html)}`).join("");
  // Subclasses: a main "<Class> Subclasses" heading, then one sub-heading per entry in P.subclasses
  if((P.subclasses||[]).length)d+=`<h2 id="subclasses">${esc(P.subclassTitle||P.name+" Subclasses")}</h2>`+(P.subclassIntro?`<p>${P.subclassIntro}</p>`:"")+P.subclasses.map((s,si)=>`<h3 id="sub-${slug(s.slug||s.name)}">${esc(s.name)}</h3>`

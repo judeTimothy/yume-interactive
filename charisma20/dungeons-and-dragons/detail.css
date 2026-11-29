@@ -12,7 +12,7 @@ a:hover{text-decoration:underline}
 .title{padding:10px 0 22px}
 .title h1{font-size:clamp(2rem,6vw,3.2rem)}
 .title p{margin:6px 0 0;color:var(--mute);text-transform:uppercase;letter-spacing:.12em;font-size:.85rem}
-.layout{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:start;padding-bottom:30px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start;padding-bottom:30px}
 
 /* sticky chapter tracker */
 .toc{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
@@ -40,7 +40,7 @@ tbody tr:nth-child(even) td{background:rgba(255,255,255,.02)}
 footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem}
 
 @media(max-width:900px){
- .layout{grid-template-columns:1fr}
+ .layout{grid-template-columns:minmax(0,1fr)}
  .toc{top:env(safe-area-inset-top,0px);z-index:5;display:flex;overflow-x:auto;max-height:none}
  .toc h5{display:none}
  .toc a,.toc a.sub{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;padding:10px 14px;font-size:.9rem}
@@ -51,3 +51,9 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem}
 .doc .sublabel{margin:-6px 0 10px;color:var(--mute);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
 .doc h3{font-size:1.2rem;color:#fff;margin:22px 0 8px;scroll-margin-top:80px}
 @media(max-width:900px){.doc h3{scroll-margin-top:90px}}
+.doc ul,.doc ol{margin:0 0 12px;padding-left:22px;color:#d8d0c8}
+.doc li{margin:0 0 6px}
+.doc{min-width:0;overflow-wrap:break-word}
+.tw{max-width:100%}
+.tw th,.tw td{padding:8px 10px}
+.tw .cf{min-width:220px}
