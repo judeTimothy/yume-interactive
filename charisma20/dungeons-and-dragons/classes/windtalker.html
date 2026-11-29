@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Windtalker | Charisma20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../detail.css">
+</head>
+<body>
+<script src="/charisma20/charisma20-header.js" data-title="Windtalker"></script>
+<div id="app"></div>
+<script>
+window.C20_PAGE=
+{
+ "kind": "class",
+ "slug": "windtalker",
+ "name": "Windtalker",
+ "color": "#4a8fa8",
+ "source": "The World of Ossyra (2026)",
+ "intro": [
+  "Windtalkers are warriors who channel the power of Ossyra’s wind spirits through a sacred bond with their chosen weapon. Their fighting style emphasizes speed, precision, and continuous movement, turning the momentum of their attacks into powerful techniques."
+ ],
+ "core": [
+  [
+   "Primary Ability",
+   "Dexterity and Wisdom"
+  ],
+  [
+   "Hit Point Die",
+   "D10 per Windtalker level"
+  ],
+  [
+   "Saving Throw Proficiencies",
+   "Dexterity and Wisdom"
+  ],
+  [
+   "Skill Proficiencies",
+   "Choose 2: Acrobatics, Athletics, Insight, Perception, or Survival"
+  ],
+  [
+   "Weapon Proficiencies",
+   "Simple and Martial weapons"
+  ],
+  [
+   "Armor Training",
+   "Light armor"
+  ]
+ ],
+ "features": [
+  [
+   1,
+   "Windblade Bond",
+   "<p>Your martial discipline is inseparable from a weapon with which you have formed a supernatural bond. This weapon is known as your Windblade.</p><p><b><i>Bonding a Weapon.</i></b> You can bond yourself to one weapon with which you are proficient, provided it doesn’t have the Heavy property. The bonding ritual takes 1 hour and can be performed during a Short or Long Rest.</p><p>You can be bonded to only one weapon at a time. Bonding with another weapon immediately ends your bond with the previous one.</p><p>While wielding your bonded weapon, you gain the following benefits:</p><ul><li><b><i>Conduit of Wind.</i></b> Your Windblade serves as the conduit for your connection to the wind spirits. You must be wielding it to use Windtalker features that specifically require your Windblade.</li><li><b><i>Whispers of Wind.</i></b> You can produce minor, harmless magical effects through your Windblade, such as creating a gentle breeze, stirring leaves, producing a faint whistle, or slightly moving a small unattended object.</li><li><b><i>Windbound Weapon.</i></b> Your Windblade counts as magical for overcoming Resistance and Immunity to nonmagical attacks and damage.</li><li><b><i>Windblade Mastery.</i></b> You use your Dexterity modifier instead of your Strength modifier for attack and damage rolls made with your Windblade.</li></ul><p>If your Windblade is lost or destroyed, you can bond with another eligible weapon using the same ritual.</p><p>Your Windblade doesn’t gain a bonus to attack or damage rolls from this feature.</p>"
+  ],
+  [
+   1,
+   "Momentum",
+   "<p>Your movements and attacks build momentum, allowing you to perform extraordinary techniques.</p><p><b><i>Momentum Points.</i></b> You can have a maximum of 2 Momentum points. You begin combat with 0 Momentum points.</p><p><b><i>Gaining Momentum.</i></b> Once on each of your turns, you gain 1 Momentum point when you do either of the following:</p><ul><li>Hit a creature with an attack using your Windblade.</li><li>Move at least 15 feet on your turn.</li></ul><p>You can gain only 1 Momentum point per turn, regardless of how many of these conditions you meet. You cannot gain Momentum from saving throws.</p><p><b><i>Momentum Duration.</i></b> Your Momentum points last for 1 minute. Whenever you gain a Momentum point, the duration of all your current Momentum points resets to 1 minute. When this duration expires, you lose all remaining Momentum points.</p><p><b><i>Spending Momentum.</i></b> You expend Momentum points to use certain Windtalker features. You cannot spend more points than you have available.</p>"
+  ],
+  [
+   1,
+   "Steel Tempest",
+   "<p>You channel wind through your Windblade, releasing devastating bursts of concentrated air.</p><p>Once on each of your turns when you take the Attack action, you can replace one attack with one of the following techniques. You must be wielding your Windblade to use either technique.</p><p>You can use these techniques without spending Momentum. You can also empower a technique by spending 1 Momentum point when you use it. You can empower only once per use.</p><p><b><i>Thrusting Gale.</i></b> You thrust your Windblade forward, releasing a concentrated gust in a 15-foot-long, 5-foot-wide line originating from you.</p><p>Each creature in the line must make a Strength saving throw against your Windtalker save DC. On a failed save, a creature takes Force damage equal to one roll of your Windblade’s damage die + your Dexterity modifier and is pushed 10 feet directly away from you. On a successful save, it takes half as much damage and isn’t pushed.</p><p><i>Empowered.</i> When you spend 1 Momentum point, the push distance increases to 15 feet.</p><p><b><i>Sweeping Gale.</i></b> You sweep your Windblade in a powerful arc. Choose one creature within your Windblade’s reach. The target must make a Dexterity saving throw against your Windtalker save DC. On a failed save, it takes Force damage equal to one roll of your Windblade’s damage die + your Dexterity modifier and gains the Prone condition. On a successful save, it takes half as much damage and doesn’t fall Prone.</p><p><i>Empowered.</i> When you spend 1 Momentum point, you can target up to two creatures within your Windblade’s reach instead of one. Each creature makes its own saving throw.</p><p><b><i>Windtalker Save DC.</i></b> Some of your Windtalker features require a saving throw. The DC equals:</p><p><b>Windtalker save DC = 8 + your Proficiency Bonus + your Wisdom modifier.</b></p>"
+  ],
+  [
+   2,
+   "Windstep",
+   "<p>Your movements allow you to slip away from enemies before they can retaliate.</p><p>Immediately after you hit a creature with an attack using your Windblade, you can move up to 10 feet without provoking Opportunity Attacks from that creature.</p><p>This movement doesn’t require an action or Momentum.</p>"
+  ],
+  [
+   3,
+   "Subclass",
+   "<p>You choose a subclass that represents your particular approach to the Windtalker tradition. Your subclass grants features at levels 3, 6, 10, and 14.</p>"
+  ],
+  [
+   4,
+   "Ability Score Improvement",
+   "<p>You gain the Ability Score Improvement feat or another feat for which you qualify.</p>"
+  ],
+  [
+   5,
+   "Extra Attack",
+   "<p>You can attack twice, instead of once, whenever you take the Attack action on your turn.</p>"
+  ],
+  [
+   6,
+   "Subclass Feature"
+  ],
+  [
+   7,
+   "Wind Wall",
+   "<p>You can call upon the wind spirits to create a protective wall of wind.</p><p>You can cast <i>Wind Wall</i> once without expending a spell slot or requiring Material components. You regain the ability to do so when you finish a Short or Long Rest.</p><p>Wisdom is your spellcasting ability for this spell.</p><p>You must be wielding your Windblade to cast it.</p>"
+  ],
+  [
+   7,
+   "Windrunner",
+   "<p>Your mastery of movement allows you to traverse surfaces that would ordinarily be impassable.</p><p>You can move across liquids without falling during your movement. If you end your turn on a liquid surface without other support, you fall into it.</p><p>This feature doesn’t require your Windblade.</p>"
+  ],
+  [
+   8,
+   "Ability Score Improvement"
+  ],
+  [
+   9,
+   "Evasive Current",
+   "<p>You can manipulate the wind around yourself to turn aside an incoming attack.</p><p>When a creature you can see hits you with an attack, you can take a Reaction and expend 1 Momentum point to force that creature to reroll the attack roll. The creature must use the lower of the two rolls.</p><p>You must be wielding your Windblade to use this feature.</p>"
+  ],
+  [
+   10,
+   "Subclass Feature"
+  ],
+  [
+   11,
+   "Improved Steel Tempest",
+   "<p>Your mastery of Steel Tempest improves.</p><ul><li><b><i>Thrusting Gale.</i></b> Its line increases to 30 feet.</li><li><b><i>Sweeping Gale.</i></b> Its effects remain unchanged.</li></ul>"
+  ],
+  [
+   12,
+   "Ability Score Improvement"
+  ],
+  [
+   13,
+   "Deflecting Wind",
+   "<p>You can call upon the wind to soften an incoming blow.</p><p>When you take damage, you can take a Reaction and expend 1 Momentum point to reduce the damage by an amount equal to 1d10 + your Dexterity modifier + your Windtalker level.</p><p>You must be wielding your Windblade to use this feature.</p>"
+  ],
+  [
+   14,
+   "Subclass Feature"
+  ],
+  [
+   15,
+   "Unwavering Presence",
+   "<p>Your movements become increasingly difficult to interrupt.</p><p>You have Advantage on saving throws and ability checks made to avoid or end the Grappled and Restrained conditions.</p><p>Additionally, nonmagical Difficult Terrain costs you no extra movement.</p>"
+  ],
+  [
+   16,
+   "Ability Score Improvement"
+  ],
+  [
+   17,
+   "Greater Steel Tempest",
+   "<p>Your Steel Tempest reaches its full potential.</p><ul><li><b><i>Thrusting Gale.</i></b> Its line increases to 60 feet.</li><li><b><i>Sweeping Gale.</i></b> When you empower this technique, you can target up to three creatures instead of two.</li></ul>"
+  ],
+  [
+   18,
+   "Evasion",
+   "<p>Your instinctive movement allows you to avoid the worst of certain dangers.</p><p>When you are subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw and only half damage if you fail.</p><p>You don’t gain this benefit while Incapacitated.</p>"
+  ],
+  [
+   19,
+   "Epic Boon",
+   "<p>You gain an Epic Boon feat or another feat for which you qualify.</p>"
+  ],
+  [
+   20,
+   "Master of the Wind",
+   "<p>You have reached the pinnacle of the Windtalker tradition.</p><p>You gain the following benefits:</p><ul><li><b><i>Masterful Physique.</i></b> Your Dexterity or Wisdom score increases by 2, to a maximum of 22.</li><li><b><i>Unrelenting Momentum.</i></b> When you roll Initiative, you gain 1 Momentum point.</li><li><b><i>Perfected Steel Tempest.</i></b> Once on each of your turns, you can empower a Steel Tempest technique without expending a Momentum point.</li></ul>"
+  ]
+ ],
+ "subclasses": [
+  {
+   "name": "Way of the Wanderer",
+   "label": "The World of Ossyra (2026)",
+   "intro": [
+    "Windtalkers who follow the Way of the Wanderer devote themselves to the pursuit of mastery through travel, hardship, and confrontation. They are often solitary warriors, wandering from settlement to settlement, seeking worthy opponents and refining their understanding of the wind.",
+    "Their fighting style emphasizes pursuit, aerial combat, and punishing enemies who have lost their footing."
+   ],
+   "features": [
+    [
+     3,
+     "Wanderer’s Pursuit",
+     "<p>You have learned to pursue enemies even when they attempt to escape your reach.</p><p>When a creature you can see within 30 feet of you is moved at least 10 feet against its will, gains the Prone condition, or is lifted into the air by an effect, you can take a Reaction and expend 1 Momentum point to move up to your Speed toward that creature without provoking Opportunity Attacks.</p><p>At the end of this movement, you can make one melee attack against the creature using your Windblade. On a hit, the attack deals an extra 1d8 Force damage.</p><p>This Reaction occurs after the effect that caused the creature’s movement or condition has resolved.</p><p>You must be wielding your Windblade to use this feature.</p>"
+    ],
+    [
+     6,
+     "Wayfarer’s Grace",
+     "<p>Your travels have sharpened your instincts and awareness.</p><p>You gain proficiency in Acrobatics or Insight. If you already have proficiency in both skills, you instead gain Expertise in one of them.</p><p>Additionally, you have Advantage on Initiative rolls.</p>"
+    ],
+    [
+     10,
+     "Unforgiven",
+     "<p>You have learned to punish those who find themselves helpless against your blade.</p><p>Once per turn, when you hit a creature with a Windblade attack that has been moved at least 10 feet against its will, gained the Prone condition, or been lifted into the air by an effect since the end of your previous turn, you can expend 1 Momentum point to deal an extra 2d8 Force damage to that creature.</p>"
+    ],
+    [
+     14,
+     "Last Breath",
+     "<p>Your pursuit of an enemy becomes a relentless assault.</p><p>When you use Wanderer’s Pursuit, you can expend 1 additional Momentum point to make two additional melee attacks against the same target with your Windblade as part of the same Reaction.</p><p>These additional attacks don’t benefit from Wanderer’s Pursuit’s extra damage.</p><p>You can still use Unforgiven once per turn.</p>"
+    ]
+   ]
+  }
+ ]
+}
+;
+</script>
+<script src="../detail.js"></script>
+</body>
+</html>
