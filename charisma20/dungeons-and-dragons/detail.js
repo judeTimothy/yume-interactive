@@ -34,7 +34,7 @@ if(!C){
  }
  let rows="";for(let L=1;L<=20;L++)rows+=`<tr>${order.map(c=>`<td>${c.f(L)}</td>`).join("")}</tr>`;
  d+=`<h2 id="table">${n} Features Table</h2><div class="tw"><table><thead>${grow}<tr>${order.map(c=>`<th>${esc(c.name)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
- d+=`<h2 id="features">${n} Class Features</h2>`+feats.filter((f,i)=>!HIDE_BELOW.includes(f.name)||(KEEP_FIRST.includes(f.name)&&feats.findIndex(x=>x.name===f.name)===i)).map((f,i)=>`<h4 id="f${i}">Level ${f.level}: ${esc(f.name)}</h4>${body(f.html)}`).join("");
+ d+=`<h2 id="features">${n} Class Features</h2>`+feats.filter((f,i)=>(!HIDE_BELOW.includes(f.name)||(KEEP_FIRST.includes(f.name)&&feats.findIndex(x=>x.name===f.name)===i))&&!(!f.html&&feats.findIndex(x=>x.name===f.name)<i)).map((f,i)=>`<h4 id="f${i}">Level ${f.level}: ${esc(f.name)}</h4>${body(f.html)}`).join("");
  // Subclasses: a main "<Class> Subclasses" heading, then one sub-heading per entry in P.subclasses
  if((P.subclasses||[]).length)d+=`<h2 id="subclasses">${esc(P.subclassTitle||P.name+" Subclasses")}</h2>`+(P.subclassIntro?`<p>${P.subclassIntro}</p>`:"")+P.subclasses.map((s,si)=>`<h3 id="sub-${slug(s.slug||s.name)}">${esc(s.name)}</h3>`
   +(s.label?`<p class="sublabel">${esc(s.label)}</p>`:"")
