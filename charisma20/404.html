@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Page not found · Charisma20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12100f;--panel:#1d1a19;--line:#3a3331;--ink:#ece6df;--mute:#9b918a;--red:#c53131;--gold:#d8a94a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  display:flex;align-items:center;justify-content:center;
+  padding:24px 16px calc(24px + env(safe-area-inset-bottom,0px));
+  background:radial-gradient(1200px 600px at 50% -200px,#2a1614,var(--bg));
+  color:var(--ink);font:400 16px/1.5 'Roboto Condensed',sans-serif;
+}
+main{width:100%;max-width:520px;text-align:center}
+.die{width:132px;height:132px;margin:0 auto 8px;display:block;animation:wobble 2.4s ease-in-out 1}
+.die polygon,.die line{stroke:var(--gold);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.die .shell{fill:var(--panel)}
+.die text{font:800 26px 'Cinzel',serif;fill:var(--red)}
+.code{font:800 clamp(3.5rem,18vw,5.5rem) 'Cinzel',serif;letter-spacing:.06em;line-height:1;margin:0;color:var(--gold)}
+h1{font:800 1.4rem 'Cinzel',serif;letter-spacing:.04em;margin:12px 0 8px;color:var(--ink);text-shadow:0 0 8px rgba(197,49,49,.6),0 0 22px rgba(197,49,49,.35);animation:glow 3s ease-in-out infinite alternate}
+p{margin:0 auto 28px;max-width:38ch;color:var(--mute)}
+.ornate{position:relative;display:inline-block;padding:18px 46px;color:#fff;font:700 .95rem 'Roboto Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;z-index:0;
+ clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%)}
+.ornate::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#e7d29a,#f6e7bd 20%,#d9b86b 50%,#f6e7bd 80%,#e7d29a)}
+.ornate::after{content:"";position:absolute;inset:2px;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.22)),#e10600;
+ clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
+.ornate:hover,.ornate:focus-visible{filter:brightness(1.08);outline:none}
+@media(max-width:380px){.ornate{padding:16px 34px}}
+.rule{height:2px;width:72px;background:var(--red);margin:18px auto 0;border:0}
+@keyframes glow{from{text-shadow:0 0 6px rgba(197,49,49,.45),0 0 16px rgba(197,49,49,.25)}to{text-shadow:0 0 10px rgba(197,49,49,.75),0 0 26px rgba(197,49,49,.45)}}
+@keyframes wobble{
+  0%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(11deg)}
+  60%{transform:rotate(-7deg)}80%{transform:rotate(3deg)}100%{transform:rotate(0)}
+}
+@media (prefers-reduced-motion:reduce){.die{animation:none}h1{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <svg class="die" viewBox="0 0 100 100" role="img" aria-label="A twenty-sided die showing a 1">
+    <polygon class="shell" points="50,5 90,27.5 90,72.5 50,95 10,72.5 10,27.5"/>
+    <polygon fill="none" points="50,22 78,70 22,70"/>
+    <line x1="50" y1="22" x2="50" y2="5"/><line x1="50" y1="22" x2="90" y2="27.5"/><line x1="50" y1="22" x2="10" y2="27.5"/>
+    <line x1="78" y1="70" x2="90" y2="27.5"/><line x1="78" y1="70" x2="90" y2="72.5"/><line x1="78" y1="70" x2="50" y2="95"/>
+    <line x1="22" y1="70" x2="10" y2="27.5"/><line x1="22" y1="70" x2="10" y2="72.5"/><line x1="22" y1="70" x2="50" y2="95"/>
+    <text x="50" y="60" text-anchor="middle">1</text>
+  </svg>
+  <p class="code" aria-hidden="true">404</p>
+  <h1>Natural 1</h1>
+  <p>You rolled a critical fail. The page you’re looking for doesn’t exist, or it has moved.</p>
+  <a class="ornate" href="/charisma20/charisma20-home.html">Return to Charisma20</a>
+  <hr class="rule">
+</main>
+</body>
+</html>
