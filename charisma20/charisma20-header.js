@@ -22,11 +22,11 @@
   ];
 
   const css = `
-.oh{position:relative;z-index:50;background:#0c0a0a;border-bottom:2px solid var(--red,#c53131);font-family:'Roboto Condensed',sans-serif}
-.oh-in{display:flex;align-items:center;gap:8px;padding:10px 16px;min-height:56px}
+.oh{position:relative;box-sizing:border-box;min-width:100%;z-index:50;background:#0c0a0a;border-bottom:2px solid var(--red,#c53131);font-family:'Roboto Condensed',sans-serif}
+.oh-in{display:flex;align-items:center;gap:8px;padding:10px 16px;min-height:56px;box-sizing:border-box;max-width:var(--vw,100%)}
 .oh-title{font:800 1.15rem var(--font-head,'Cinzel',serif);letter-spacing:.04em;color:var(--ink,#ece6df);margin:0 12px 0 0;white-space:nowrap}
 .oh-nav{display:flex;align-items:center;gap:2px}
-.oh-link{display:block;background:none;border:0;border-bottom:2px solid transparent;font:700 .8rem 'Roboto Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mute,#9b918a);padding:10px 12px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.oh-link{box-sizing:border-box;display:block;background:none;border:0;border-bottom:2px solid transparent;font:700 .8rem 'Roboto Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mute,#9b918a);padding:10px 12px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .oh-link:hover,.oh-link:focus-visible{color:var(--ink,#ece6df)}
 .oh-link.on{color:var(--gold,#d8a94a);border-bottom-color:var(--red,#c53131)}
 .oh-dd{position:relative}
@@ -79,6 +79,19 @@
 </div></header>`);
 
   const hdr = document.querySelector(".oh"), burger = document.getElementById("ohBurger");
+  // Stretch the bar (and the mobile menu panel) across the whole page when the page is wider than the screen,
+  // while the title, burger and login stay inside the first screen width.
+  const fit = () => {
+    hdr.style.width = "";
+    const de = document.documentElement, vw = de.clientWidth, w = de.scrollWidth;
+    hdr.style.setProperty("--vw", vw + "px");
+    if (w > vw) hdr.style.width = w + "px";
+  };
+  fit();
+  addEventListener("resize", fit);
+  addEventListener("load", fit);
+  setTimeout(fit, 600);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
   const closeDds = except => hdr.querySelectorAll(".oh-dd.open").forEach(d => {
     if (d !== except) { d.classList.remove("open"); d.firstElementChild.setAttribute("aria-expanded", "false"); }
   });
