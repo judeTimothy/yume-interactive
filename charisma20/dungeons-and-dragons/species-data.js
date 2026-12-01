@@ -5,6 +5,7 @@ const C20_SPECIES = [
   { slug:"aasimar", name:"Aasimar", color:"#d8b84a", group:"core",
     tag:"Touched by the Divine",
     blurb:"Aasimar are mortals who carry a spark of the Upper Planes within their souls.",
+    link: "https://marketplace.dndbeyond.com/category/3709000?pid=DB3709000",
     traits:["Celestial Resistance","Darkvision","Healing Hands","Light Bearer","Celestial Revelation"] },
 
   { slug:"dragonborn", name:"Dragonborn", color:"#b8452f", group:"core",
