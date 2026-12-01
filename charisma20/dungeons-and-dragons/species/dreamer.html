@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Human | Charisma20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../detail.css">
+</head>
+<body>
+<script src="/charisma20/charisma20-header.js" data-title="Malverin"></script> 
+<div id="app"></div>
+<script>
+window.C20_PAGE=
+{
+ kind:"species", slug:"dreamer", name:"Dreamer", color:"#d0ff00",
+ source:"The World of Ossyra (2026)",
+ intro:[
+  "Dreamers are manufactured bodies inhabited by copied, transferred, or reconstructed minds. Unlike ordinary constructs, they possess genuine consciousness, memories, emotions, and individual identities. Their bodies are assembled rather than born, combining gnomish engineering, alchemy, and experimental techniques of consciousness preservation.",
+  "A Dreamer is not a mindless construct. It can experience pain, form attachments, develop its own personality, and fear the destruction of its body as keenly as any flesh-born creature. Some awaken with complete memories of their former lives, while others possess fragmented recollections or entirely reconstructed identities."
+ ],
+ stats:[["Creature Type","Humanoid"],["Size","Medium (about 5.5-6 feet tall)"],["Speed","30 feet"]],
+ features:[
+  {name:"Constructed Frame",
+  html:
+  `<p>Your body is manufactured rather than biological. You also count as a Construct for any prerequisite or effect that affects Constructs. You have Resistance to Poison damage, and you have Advantage on saving throws you make to avoid or end the Poisoned condition.</p>
+   <p>You don't need to breathe, eat, or drink, and you are immune to disease.</p>
+   <p>Your Unarmed Strikes deal 1d6 Bludgeoning damage on a hit. You can use Strength instead of the normal ability modifier for the attack and damage rolls of your Unarmed Strikes.</p>
+  `},
+  {name:"Synthetic Rest",
+  html:
+  `<p>Your consciousness requires periods of inactivity to recover, though your body does not require biological sleep. You enter a dormant state during which your consciousness experiences dreams.</p>
+   <p>You need only 6 hours to finish a Long Rest. When you finish a Long Rest, roll a d6 on the Dream Table to determine what you experience during your dormant state. Magic cannot put you to sleep.</p>
+   <div class="tw">
+    <table>
+      <thead>
+        <tr><th>d6</th><th>Experience</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>1</b></td><td><b><i>Borrowed Memory. </i></b>You experience a memory that doesn't belong to your current existence. You might see unfamiliar faces, visit a childhood home you've never known, or remember an event that happened before your body was constructed.</td></tr>
+        <tr><td><b>2</b></td><td><b><i>Unfinished Memory. </i></b>You dream of something left incomplete. Perhaps you're searching for someone, trying to reach a destination, or attempting to finish a task that never seems to end.</td></tr>
+        <tr><td><b>3</b></td><td><b><i>Familiar Memory. </i></b>Someone from your memories appears in your dream. It might be a loved one, a stranger, or someone whose identity you cannot quite recall. Their appearance may be accurate, distorted, or entirely imagined.</td></tr>
+        <tr><td><b>4</b></td><td><b><i>Alternate Memory. </i></b>You experience an alternate version of your existence. You might dream of having a biological body, growing old, having a family, or living a life that was never yours.</td></tr>
+        <tr><td><b>5</b></td><td><b><i>Silent Memory. </i></b>You experience an unusual absence of sensation. There are no voices, faces, or recognizable places. You simply exist in a vast, silent space until you awaken.</td></tr>
+        <tr><td><b>6</b></td><td><b><i>New Memory. </i></b>You dream of something that has never happened. You might meet someone you have yet to encounter, witness an unfamiliar place, or experience an event that seems to belong to your future.</td></tr>
+      </tbody>
+    </table>
+  </div>
+   `},
+  {name:"Assigned Function",
+  html:
+  `<p>Every Dreamer was originally constructed with a designated purpose. Whether that purpose was military, industrial, domestic, or exploratory, your original construction has left you with specialized capabilities.</p>
+   <p>You gain proficiency in one skill or tool of your choice.</p>
+  `},
+  {name:"Fleeting Dreams",
+  html:
+  `<p>Your mind contains fragments of another life. Whether copied from a living person, transferred from a dying individual, or reconstructed from incomplete memories, these fragments occasionally surface in your thoughts.</p>
+   <p>When you finish a Long Rest, you can choose one skill or tool proficiency to gain. This proficiency replaces any proficiency you previously gained through this feature.</p>
+  `},
+  {name:"Task Protocol",
+  html:
+  `<p>Your manufactured body contains specialized routines that assist you in performing tasks with precision.</p>
+   <p>When you make an ability check using a skill or tool in which you have proficiency, you can roll a d6 and add the number rolled to the ability check.</p>
+   <p>You can use this trait a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.</p>
+  `},
+  {name:"Long Death Immunity",
+  html:
+  `<p>Your artificial body contains no living organic matter for the Rot to infect. You cannot be afflicted by the Long Death and cannot accumulate Rot.</p>
+   <p>This immunity does not grant you general protection against Necrotic damage or other harmful effects. You remain susceptible to damage, including Necrotic damage, from all other sources.</p>
+  `},
+]
+};
+</script>
+<script src="../detail.js"></script>
+</body>
+</html>
