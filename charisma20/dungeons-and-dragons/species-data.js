@@ -74,6 +74,11 @@ const C20_SPECIES = [
     blurb:"The Lumi are a feline people native to the Pearl Isles of Namaris. They possess the familiar characteristics of domesticated cats, including expressive ears, whiskers, tails, retractable claws, and soft padded feet.",
     traits:["Darkvision", "Natural Claws", "Soft Padded Feet"]},
 
+  { slug:"orlun", name:"Orlun", color:"#7a3b00", group:"ossyran",
+    tag:"Rugged Dog-people",
+    blurb:"The Orlun are a canine humanoid people native to Therasia. Their appearance resembles that of domestic dogs, with considerable variation in their physical characteristics. Some have short muzzles and broad faces, while others have long, narrow snouts.",
+    traits:["Keen Senses", "Natural Bite", "Hot Pursuit", "Endurance", "Pack Instincts"]},
+
   /* ---------- Official Third Party Species (Eberron: Forge of the Artificer 2025) ---------- */
   // { slug:"example", name:"Example", color:"#4a8ad0", group:"thirdparty",
   //   label:"Optional source override",
