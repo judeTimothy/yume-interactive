@@ -65,6 +65,10 @@ input.q{width:190px}
 .app.off .side{display:none}
 .side-h{position:relative}
 .side-h .btn{position:absolute;right:12px;top:12px}
+.tot{margin-top:8px;padding:8px 10px;background:#0f0d0d;border:1px solid var(--line);border-radius:6px}
+.tot .k{display:block;font:700 .68rem 'Roboto Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.tot b{font:800 1.35rem 'Cinzel',serif}
+.tot small{color:var(--mute);margin-left:6px}
 .kv{display:grid;gap:1px}
 .kv .k{font:700 .68rem 'Roboto Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .stage{display:flex;flex-direction:column;min-width:0;min-height:0}
@@ -118,6 +122,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
             <button class="btn ghost sm" id="bSide2" title="Collapse panel" aria-label="Collapse panel">‹</button>
             <div class="eyebrow">The World of Ossyra</div>
             <h2>World Map</h2>
+            <div class="tot" id="tot"></div>
             <input class="q" id="q" placeholder="Search places…" aria-label="Search places" style="width:100%;margin-top:10px">
           </div>
           <div class="layers" id="layers"></div>
@@ -267,7 +272,14 @@ function remove(ref){
 }
 
 /* sidebar layers (like My Maps) */
+function renderTotal(){
+  let sum=0,n=0;
+  for(const p of gp){const x=+p.pop;if(p.pop!=null&&p.pop!==""&&isFinite(x)){sum+=x;n++}}
+  const t=$("tot");t.textContent="";
+  t.append(el("span","k","Total Population"),el("b","",sum.toLocaleString()),el("small","",n?"across "+n+(n===1?" place":" places"):"no population entered yet"));
+}
 function renderLayers(){
+  renderTotal();
   const L=$("layers"),st=L.scrollTop,q=$("q").value.trim().toLowerCase();L.textContent="";
   const groups=Object.keys(TYPES).map(k=>({key:k,name:TYPES[k][0],color:TYPES[k][1],items:gp.filter(p=>tk(p)===k),l:0}));
   if(me)groups.push({key:"mine",name:"My Pins (only you)",color:"#9fd0ff",items:lp,l:1});
