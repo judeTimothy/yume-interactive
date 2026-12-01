@@ -61,10 +61,16 @@ input.q{width:190px}
 .li.sel{background:var(--panel2);box-shadow:inset 3px 0 0 var(--red)}
 .li.e{cursor:default;color:var(--mute);font-size:.85rem}
 .li.e:hover{background:none}
+.app.off{grid-template-columns:0 minmax(0,1fr)}
+.app.off .side{display:none}
+.side-h{position:relative}
+.side-h .btn{position:absolute;right:12px;top:12px}
+.kv{display:grid;gap:1px}
+.kv .k{font:700 .68rem 'Roboto Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .stage{display:flex;flex-direction:column;min-width:0;min-height:0}
 .tb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:9px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
 .mapbox{position:relative;flex:1;min-height:0;overflow:hidden;background:#0c0a09;box-shadow:inset 0 0 40px rgba(0,0,0,.7)}
-@media(max-width:820px){.app{grid-template-columns:1fr;height:auto}.stage{order:-1}.mapbox{flex:none;height:64vh}.side{border-right:0;border-top:1px solid var(--line);max-height:340px}}
+@media(max-width:820px){.app,.app.off{grid-template-columns:1fr;height:auto}.stage{order:-1}.mapbox{flex:none;height:64vh}.side{border-right:0;border-top:1px solid var(--line);max-height:340px}}
 #map{position:absolute;inset:0;touch-action:none;cursor:grab}
 #map.add{cursor:crosshair}
 #w{position:absolute;left:0;top:0;transform-origin:0 0}
@@ -106,9 +112,10 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
 <section style="padding-top:34px">
   <div class="wrap">
     <div class="frame" style="padding:14px">
-      <div class="app">
+      <div class="app" id="app">
         <aside class="side">
           <div class="side-h">
+            <button class="btn ghost sm" id="bSide2" title="Collapse panel" aria-label="Collapse panel">‹</button>
             <div class="eyebrow">The World of Ossyra</div>
             <h2>World Map</h2>
             <input class="q" id="q" placeholder="Search places…" aria-label="Search places" style="width:100%;margin-top:10px">
@@ -117,6 +124,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
         </aside>
         <div class="stage">
           <div class="tb">
+            <button class="btn ghost" id="bSide" title="Show or hide the places panel">☰ Places</button>
             <button class="btn" id="bAdd">Add My Pin</button>
             <button class="btn ghost" id="bRoute">Travel Time</button>
             <button class="btn ghost hid" id="bCfg">Map Settings</button>
@@ -213,6 +221,7 @@ function drawPins(){
 const pos=e=>{const r=map.getBoundingClientRect();return{nx:(e.clientX-r.left-v.x)/v.s/W,ny:(e.clientY-r.top-v.y)/v.s/H}};
 
 /* card */
+function kv(k,v){const d=el("div","kv");d.append(el("span","k",k),el("span","",v));return d}
 function hideCard(){sel=null;$("card").classList.add("hid");drawPins()}
 function showCard(ref,edit){
   sel=ref;const {p,l}=ref,c=$("card");c.textContent="";c.classList.remove("hid");$("rt").classList.add("hid");
@@ -220,7 +229,9 @@ function showCard(ref,edit){
   const hd=el("h5","",edit?(p.name?"Edit Pin":"New Pin"):(p.name||"Unnamed"));c.append(hd);
   const body=el("div","in");c.append(body);
   if(!edit){
-    body.append(el("div","t",T[0]+" · "+(l?"Only visible to you":"World pin")));
+    body.append(el("div","t",T[0]+" - "+(l?"My Pin":"World Pin")));
+    if(p.pop!=null&&p.pop!==""&&!isNaN(+p.pop))body.append(kv("Population",(+p.pop).toLocaleString()));
+    if(p.demo)body.append(kv("Demographics",p.demo));
     if(p.desc)body.append(el("p","",p.desc));
     const r=el("div","row");
     const go=el("button","btn sm","Travel from here");go.onclick=()=>{route=[{nx:p.nx,ny:p.ny}];setMode("route",1);hideCard()};r.append(go);
@@ -232,9 +243,11 @@ function showCard(ref,edit){
     const n=el("input");n.value=p.name||"";n.placeholder="Name";n.maxLength=60;
     const t=el("select");for(const k in TYPES){const o=el("option","",TYPES[k][0]);o.value=k;t.append(o)}t.value=p.type||"other";
     const d=el("textarea");d.rows=4;d.value=p.desc||"";d.placeholder="Description / notes";d.maxLength=1000;
-    body.append(n,t,d);
+    const po=el("input");po.type="number";po.min=0;po.step=1;po.value=(p.pop===0||p.pop)?p.pop:"";po.placeholder="Population (number)";
+    const dg=el("input");dg.value=p.demo||"";dg.placeholder="Demographics, e.g. Human 58%, Elf 23%";dg.maxLength=200;
+    body.append(n,t,po,dg,d);
     const r=el("div","row");
-    const s=el("button","btn sm","Save");s.onclick=()=>{p.name=n.value.trim();p.type=t.value;p.desc=d.value;persist(ref);showCard(ref)};
+    const s=el("button","btn sm","Save");s.onclick=()=>{p.name=n.value.trim();p.type=t.value;p.pop=po.value===""?null:Math.max(0,Math.floor(+po.value));p.demo=dg.value.trim();p.desc=d.value;persist(ref);showCard(ref)};
     const del=el("button","btn ghost sm","Delete");del.onclick=()=>{if(confirm("Delete this pin?")){remove(ref);hideCard()}};
     const x=el("button","btn ghost sm","Cancel");x.onclick=()=>{if(!p.name&&!p.saved){remove(ref,1)}hideCard()};
     r.append(s,del,x);body.append(r);n.focus();
@@ -244,7 +257,7 @@ function showCard(ref,edit){
 function persist(ref){
   const {p,l}=ref;p.saved=1;
   if(l){if(!lp.includes(p))lp.push(p);saveLocal();drawPins()}
-  else setDoc(doc(db,PINS,p.id),{name:p.name||"",type:p.type||"other",desc:p.desc||"",nx:p.nx,ny:p.ny,by:p.by||me.uid,t:serverTimestamp()},{merge:true}).catch(e=>alert("Could not save pin: "+(e.message||e)));
+  else setDoc(doc(db,PINS,p.id),{name:p.name||"",type:p.type||"other",desc:p.desc||"",pop:p.pop==null?null:p.pop,demo:p.demo||"",nx:p.nx,ny:p.ny,by:p.by||me.uid,t:serverTimestamp()},{merge:true}).catch(e=>alert("Could not save pin: "+(e.message||e)));
 }
 function remove(ref){
   const {p,l}=ref;
@@ -301,6 +314,9 @@ function placeCard(){
   if(y-ch<10){y=py+32;below=true}
   c.style.left=x+"px";c.style.bottom="auto";c.style.top=y+"px";c.style.transform=below?"translate(-50%,0)":"translate(-50%,-100%)";
 }
+
+function toggleSide(){$("app").classList.toggle("off");requestAnimationFrame(()=>{apply();apply()})}
+$("bSide").onclick=$("bSide2").onclick=toggleSide;
 
 /* modes */
 function setMode(m,force){
@@ -386,7 +402,7 @@ function tap(e){
     return;
   }
   if(mode==="add"){
-    const p={id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:"",type:"other",desc:"",nx:at.nx,ny:at.ny};
+    const p={id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:"",type:"other",desc:"",pop:null,demo:"",nx:at.nx,ny:at.ny};
     const l=isDM?0:1;
     if(l)lp.push(p);else gp.push(p);
     setMode("view");showCard({p,l},1);
