@@ -69,6 +69,11 @@ const C20_SPECIES = [
     blurb:"Dreamers are manufactured bodies inhabited by copied, transferred, or reconstructed minds. Unlike ordinary constructs, they possess genuine consciousness, memories, emotions, and individual identities.",
     traits:["Constructed Frame", "Synthetic Rest", "Assigned Function", "Fleeting Dreams", "Long Death Immunity"]},
 
+  { slug:"lumi", name:"Lumi", color:"#79b6f7", group:"ossyran",
+    tag:"Traditional Catfolk",
+    blurb:"The Lumi are a feline people native to the Pearl Isles of Namaris. They possess the familiar characteristics of domesticated cats, including expressive ears, whiskers, tails, retractable claws, and soft padded feet.",
+    traits:["Darkvision", "Natural Claws", "Climbing Claws", "Soft Padded Feet"]},
+
   /* ---------- Official Third Party Species (Eberron: Forge of the Artificer 2025) ---------- */
   // { slug:"example", name:"Example", color:"#4a8ad0", group:"thirdparty",
   //   label:"Optional source override",
