@@ -273,10 +273,10 @@ function remove(ref){
 
 /* sidebar layers (like My Maps) */
 function renderTotal(){
-  let sum=0,n=0;
-  for(const p of gp){const x=+p.pop;if(p.pop!=null&&p.pop!==""&&isFinite(x)){sum+=x;n++}}
+  let sum=0,n=0,any=0;
+  for(const p of gp){const x=+p.pop;if(p.pop!=null&&p.pop!==""&&isFinite(x)){sum+=x;any=1;if(tk(p)!=="other")n++}}
   const t=$("tot");t.textContent="";
-  t.append(el("span","k","Total Population"),el("b","",sum.toLocaleString()),el("small","",n?"across "+n+(n===1?" place":" places"):"no population entered yet"));
+  t.append(el("span","k","Total Population"),el("b","",sum.toLocaleString()),el("small","",n?"across "+n+(n===1?" place":" places"):(any?"":"no population entered yet")));
 }
 function renderLayers(){
   renderTotal();
