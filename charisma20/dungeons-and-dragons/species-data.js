@@ -72,7 +72,7 @@ const C20_SPECIES = [
   { slug:"lumi", name:"Lumi", color:"#79b6f7", group:"ossyran",
     tag:"Traditional Catfolk",
     blurb:"The Lumi are a feline people native to the Pearl Isles of Namaris. They possess the familiar characteristics of domesticated cats, including expressive ears, whiskers, tails, retractable claws, and soft padded feet.",
-    traits:["Darkvision", "Natural Claws", "Climbing Claws", "Soft Padded Feet"]},
+    traits:["Darkvision", "Natural Claws", "Soft Padded Feet"]},
 
   /* ---------- Official Third Party Species (Eberron: Forge of the Artificer 2025) ---------- */
   // { slug:"example", name:"Example", color:"#4a8ad0", group:"thirdparty",
