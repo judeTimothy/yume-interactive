@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Human | Charisma20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../detail.css">
+</head>
+<body>
+<script src="/charisma20/charisma20-header.js" data-title="Malverin"></script> 
+<div id="app"></div>
+<script>
+window.C20_PAGE=
+{
+ kind:"species", slug:"orlun", name:"Orlun", color:"#7a3b00",
+ source:"The World of Ossyra (2026)",
+ intro:[
+  "Dreamers are manufactured bodies inhabited by copied, transferred, or reconstructed minds. Unlike ordinary constructs, they possess genuine consciousness, memories, emotions, and individual identities. Their bodies are assembled rather than born, combining gnomish engineering, alchemy, and experimental techniques of consciousness preservation.",
+  "A Dreamer is not a mindless construct. It can experience pain, form attachments, develop its own personality, and fear the destruction of its body as keenly as any flesh-born creature. Some awaken with complete memories of their former lives, while others possess fragmented recollections or entirely reconstructed identities."
+ ],
+ stats:[["Creature Type","Humanoid"],["Size","Small or Medium (about 3.5-6 feet tall)"],["Speed","30 feet"]],
+ features:[
+  {name:"Keen Senses", html: "<p>Your keen nose, sharp hearing, and attentive instincts allow you to notice details others might miss. You have Advantage on Wisdom (Perception) checks that rely on smell or hearing.</p>"},
+  {name:"Natural Bite",
+  html:
+  `<p>Your powerful jaws and sharp teeth are natural weapons that you can use to make Bite Attacks. On a hit, your Bite Attack deals 1d6 + Strength modifier piercing damage.</p>
+  <p>Immediately after hitting a creature with this attack, you can attempt to grapple it as part of the same attack. The target must be no more than one size larger than you, and you must have a mouth capable of biting it. The target must succeed on a Strength or Dexterity saving throw against a DC equal to 8 + your Strength modifier + your Proficiency Bonus or become Grappled.</p>
+  <p>While grappling a creature this way:</p>
+  <ul>
+    <li>You cannot use your Bite Attack against another creature.</li>
+    <li>You can move while holding the creature, but your Speed is halved unless the creature is Tiny or two or more sizes smaller than you. You bring the creature within 5 feet of you as you move.</li>
+    <li>The grapple ends if you release the creature (no action required), become Incapacitated, or the creature escapes.</li>
+    <li>The creature can use its action to make a Strength (Athletics) or Dexterity (Acrobatics) check against your grapple save DC, ending the grapple on a success.</li>
+  </ul>
+  `},
+  {name:"Hot Pursuit", html: "<p>When you take the Dash action, you gain an additional 30 feet of movement if you move directly toward a creature in a straight line, avoiding hazards whenever possible.</p>"},
+{name:"Endurance", html: "<p>You can ignore the first level of Exhaustion you would gain each day if it results from combat, exploration or physical labor.</p>"},
+{name:"Pack Instincts", html: "<p>Your companionship with others strengthens your resolve against fear. You and your allies have Advantage on saving throws against the Frightened condition while at least one other ally is within feat of you.</p>"},
+]
+};
+</script>
+<script src="../detail.js"></script>
+</body>
+</html>
