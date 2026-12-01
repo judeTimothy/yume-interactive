@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Human | Charisma20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../detail.css">
+</head>
+<body>
+<script src="/charisma20/charisma20-header.js" data-title="Malverin"></script> 
+<div id="app"></div>
+<script>
+window.C20_PAGE=
+{
+ kind:"species", slug:"lumi", name:"Lumi", color:"#79b6f7",
+ source:"The World of Ossyra (2026)",
+ intro:[
+  "Dreamers are manufactured bodies inhabited by copied, transferred, or reconstructed minds. Unlike ordinary constructs, they possess genuine consciousness, memories, emotions, and individual identities. Their bodies are assembled rather than born, combining gnomish engineering, alchemy, and experimental techniques of consciousness preservation.",
+  "A Dreamer is not a mindless construct. It can experience pain, form attachments, develop its own personality, and fear the destruction of its body as keenly as any flesh-born creature. Some awaken with complete memories of their former lives, while others possess fragmented recollections or entirely reconstructed identities."
+ ],
+ stats:[["Creature Type","Humanoid"],["Size","Small Medium (about 3.5-5 feet tall)"],["Speed","30 feet"]],
+ features:[
+  {name:"Darkvision",
+  html:
+  "<p>You have Darkvision with a range of 60 feet. You can see in Dim Light within that range as if it were Bright Light, and in Darkness as if it were Dim Light. You discern colors in Darkness as only shades of gray.</p>"},
+  {name:"Natural Claws",
+  html:
+  `<p>Your retractable claws are natural weapons that you can use to make Unarmed Strikes. When you hit with them, the strikes deals 1d6 + your Strength modifier slashing damage instead of the normal damage of an Unarmed Strike.</p>
+  <p> When retracted, you have a Climb Speed equal to your Speed. You cannot climb completely vertical smooth surfaces. </p>
+  <p>You can extend or retract your claws without using an action.</p>
+  `},
+  {name:"Soft Padded Feet",
+  html:
+  `<p>Your feet possess thick, soft pads that cushion your movements and absorb the impact of your landings. You have the following benefits:</p>
+   <ul>
+    <li><b><i>Soft Steps. </i></b>You have Advantage on Dexterity (Stealth) checks made to move silently. Additionally, you do not expend additional movement on Difficult terrain made by sand, mud, ice, or snow.</li>
+    <li><b><i>Gentle Landing. </i></b>When you fall 30 feet or less, you take no damage from the fall, and your landing makes no sound.</li>
+    <li><b><i>Feline Acrobatics. </i></b>When you fall from a height greater than 30 feet, you can take a Reaction to reduce the falling damage by an amount equal to five times your character level. Your landing also makes no sound.</li>
+  </ul>
+  `},
+]
+};
+</script>
+<script src="../detail.js"></script>
+</body>
+</html>
