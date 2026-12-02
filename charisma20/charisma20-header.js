@@ -2,6 +2,7 @@
   const NAV = [
     { label: "Home", href: "/charisma20/charisma20-home.html" },
     { label: "Play in Ossyra", children: [
+      { label: "My Characters", href: "/charisma20/dungeons-and-dragons/tools/dnd-character-sheet.html" },
       { label: "Choose Perks", href: "/charisma20/dungeons-and-dragons/tools/act2-perk-page.html" },
       { label: "Party View", href: "/charisma20/dungeons-and-dragons/tools/act2-perk-page.html#party" },
       { label: "Map", href: "/charisma20/dungeons-and-dragons/maps/world-map.html" }
@@ -17,7 +18,7 @@
     ]},
     { label: "Other Tools", children: [
       { label: "GMM Character Generator", href: "https://yume-interactive.site/charisma20/gmm/character-generator.html" },
-      { label: "GMM Campaign Tracker", href: "https://yume-interactive.site/charisma20/gmm/campaign-tracker.html" }
+      { label: "GMM Campaign Tracker", href: "https://yume-interactive.site/charisma20/gmm/campaign-tracker.html" },
     ]},
   ];
 
