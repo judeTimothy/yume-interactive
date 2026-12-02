@@ -55,7 +55,7 @@ input[type=number]{-moz-appearance:textfield}
 .msg{font-size:.85rem;color:var(--gold);min-height:1.2em}
 .muted{color:var(--mute);font-size:.8rem}
 .sheet{display:grid;gap:12px;grid-template-columns:210px minmax(0,1fr) 290px;grid-template-areas:"top top top" "ab ab ac" "sk tb rt"}
-.top{grid-area:top;display:grid;gap:12px;grid-template-columns:minmax(260px,.8fr) minmax(0,2fr)}#pAb{grid-area:ab}#pAc{grid-area:ac}#pSk{grid-area:sk}#pTb{grid-area:tb}#pRt{grid-area:rt;display:grid;gap:12px;align-content:start}
+.top{grid-area:top;display:grid;gap:12px;grid-template-columns:minmax(0,45fr) minmax(0,55fr)}#pAb{grid-area:ab}#pAc{grid-area:ac}#pSk{grid-area:sk}#pTb{grid-area:tb}#pRt{grid-area:rt;display:grid;gap:12px;align-content:start}
 .rr{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .rr b{font:800 1rem 'Cinzel',serif;text-align:center}
 .rr2{display:grid;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -84,7 +84,12 @@ details.edit summary{cursor:pointer;color:var(--gold);font-size:.8rem;text-trans
 .hbar{height:8px;background:#0f0d0d;border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .hbar i{display:block;height:100%;background:var(--green);transition:width .2s}
 .hprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-@media(min-width:1100px){.hprow{flex-wrap:nowrap}}
+@media(min-width:1040px){.hprow{flex-wrap:nowrap}}
+.hpmain{display:grid;gap:6px}
+.hpn{display:flex;align-items:center;gap:8px}
+.hpmain .muted,.dmgg input{width:0;min-width:100%}
+.dmgg,.stack{display:grid;gap:6px}
+.stack .btn{width:100%}
 .hprow .btn{white-space:nowrap;padding:8px 10px}
 .sl{font:800 1.3rem 'Cinzel',serif;color:var(--mute)}
 .sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
@@ -174,7 +179,7 @@ function shell(){
   <button class="btn ghost" id="new">New character</button></div><div class="msg" id="msg"></div></div></div>
   <div class="sheet"><div class="top"><section class="panel" id="pId"></section><section class="panel" id="pHp"></section></div><section class="panel" id="pAb"></section>
   <section class="panel" id="pAc"></section><section class="panel" id="pSk"></section><section class="panel" id="pTb"></section>
-  <div id="pRt"><section class="panel" id="pRes"></section><section class="panel" id="pDef"></section><section class="panel" id="pCond"></section><section class="panel" id="pPerks" hidden></section></div></div><dialog id="dlg"></dialog><dialog id="dlgEdit"></dialog>`;
+  <div id="pRt"><section class="panel" id="pRes"></section><section class="panel" id="pDef"></section><section class="panel" id="pCond"></section><section class="panel" id="pPerks" hidden></section></div></div><dialog id="dlg"></dialog><dialog id="dlgEdit"></dialog><dialog id="dlgRest"></dialog>`;
  $("#save").onclick=()=>save();$("#mine").onclick=openList;
  $("#new").onclick=()=>{if(confirm("Start a new character? Unsaved changes will be lost.")){C=blank();curId=null;okSet=null;drawAll();say("")}};
  el.oninput=el.onchange=h;el.onclick=clk;
@@ -201,23 +206,22 @@ function drawAll(){
    <div><label>Portrait image URL</label><input type="text" data-k="portraitUrl" value="${esc(C.portraitUrl)}" placeholder="https://"></div></div>
   <div><button class="btn" data-act="closeEdit">Done</button></div></div>`;
  $("#pHp").innerHTML=`<h2>Hit points</h2><div class="pad"><div class="hprow">
-  <div class="hpbox"><input type="number" min="0" data-k="hpCur" id="cur"><span>Current</span></div><span class="sl">/</span>
-  <div class="hpbox"><b id="hpv"></b><span>Max</span></div>
+  <div class="hpmain"><div class="hpn"><div class="hpbox"><input type="number" min="0" data-k="hpCur" id="cur"><span>Current</span></div><span class="sl">/</span><div class="hpbox"><b id="hpv"></b><span>Max</span></div></div>
+   <div class="hbar"><i id="hbar"></i></div><div class="muted" id="hdl"></div></div>
   <div class="hpbox"><input type="number" min="0" data-k="hpTemp" value="${C.hpTemp}"><span>Temp</span></div>
   <div class="sep"></div>
-  <input type="number" min="0" id="amt" class="amt" placeholder="Amount"><button class="btn" data-act="dmg">Damage</button><button class="btn ghost" data-act="heal">Heal</button>
+  <div class="dmgg"><input type="number" min="0" id="amt" placeholder="Amount"><div class="row2"><button class="btn" data-act="dmg">Damage</button><button class="btn ghost" data-act="heal">Heal</button></div></div>
   <div class="sep"></div>
-  <button class="btn ghost" data-act="short">Short rest</button><button class="btn ghost" data-act="long">Long rest</button></div>
-  <div class="hbar"><i id="hbar"></i></div><div class="muted" id="hdl"></div></div>`;
+  <div class="stack"><button class="btn ghost" data-act="short">Short rest</button><button class="btn ghost" data-act="long">Long rest</button></div></div></div>`;
  $("#pAc").innerHTML=`<h2>Armor and speed</h2><div class="pad"><div class="rowv"><label style="margin:0">Armor class</label><div class="shield"><input type="number" min="0" data-k="ac" value="${esc(C.ac)}"></div></div>
   <div class="rowv"><label style="margin:0">Speed (ft)</label><div class="shield" style="border-radius:8px"><input type="number" min="0" data-k="speed" value="${esc(C.speed)}"></div></div></div>`;
- $("#pSk").innerHTML=`<h2>Skills</h2><div class="pad"><div class="skl">${SK.map(([n,a],i)=>`<div class="skr"><button class="dot" id="d${i}" data-sk="${i}" title="Tap to cycle: none, proficient, expertise"></button><span>${n}<small>${a}</small></span><b id="k${i}"></b></div>`).join("")}</div></div>`;
+ $("#pSk").innerHTML=`<h2>Skills</h2><div class="pad"><div class="skl">${SK.map(([n,a],i)=>`<div class="skr"><button class="dot" id="d${i}" data-sk="${i}"></button><span>${n}<small>${a}</small></span><b id="k${i}"></b></div>`).join("")}</div></div>`;
  drawAbil();drawTabs();drawRight();paintPerks();
 }
 function drawAbil(){
  const card=a=>`<div class="ab"><h3>${a}</h3>${C.adv?`<input type="number" min="1" max="30" data-k="ab:${a}" value="${C.ab[a]}">`:`<select data-k="ab:${a}">${ARR.map(n=>`<option ${n===C.ab[a]?"selected":""}>${n}</option>`).join("")}</select>`}
-  <div class="sq" id="m-${a}"></div><div class="cap">Mod</div><button class="sq" id="s-${a}" data-sv="${a}" title="Tap to toggle save proficiency"></button><div class="cap">Save</div></div>`;
- $("#pAb").innerHTML=`<h2>Abilities</h2><div class="pad"><label style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:.8rem;cursor:pointer"><input type="checkbox" data-k="adv" ${C.adv?"checked":""}> Advanced: enter scores freely</label>
+  <div class="sq" id="m-${a}"></div><div class="cap">Mod</div><button class="sq" id="s-${a}" data-sv="${a}"></button><div class="cap">Save</div></div>`;
+ $("#pAb").innerHTML=`<h2>Abilities</h2><div class="pad"><label style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:.8rem;cursor:pointer"><input type="checkbox" data-k="adv" ${C.adv?"checked":""}> Advanced</label>
   <div class="abs">${AB.map(card).join("")}</div></div>`;
  refresh();
 }
@@ -230,7 +234,7 @@ const add=(k,t)=>`<div><button class="btn ghost" data-act="add:${k}">${t}</butto
 const spB=()=>C.spellAb?mod(C.ab[C.spellAb])+prof():null;
 function drawTabs(){
  let b;
- if(tab==="combat")b=`<div class="muted">Hit = ability modifier, plus proficiency if ticked.</div>${C.attacks.map((r,i)=>`<div class="rr">${inp("attacks",i,"n","Attack")}${inp("attacks",i,"range","Range")}${sel("attacks",i,"ab",AB)}<label class="chk"><input type="checkbox" data-r="attacks:${i}:prof" ${r.prof?"checked":""}> Prof</label>${inp("attacks",i,"dmg","Damage")}<b id="h-attacks-${i}"></b>${rm("attacks",i)}</div>`).join("")}${add("attacks","Add attack")}`;
+ if(tab==="combat")b=`${C.attacks.map((r,i)=>`<div class="rr">${inp("attacks",i,"n","Attack")}${inp("attacks",i,"range","Range")}${sel("attacks",i,"ab",AB)}<label class="chk"><input type="checkbox" data-r="attacks:${i}:prof" ${r.prof?"checked":""}> Prof</label>${inp("attacks",i,"dmg","Damage")}<b id="h-attacks-${i}"></b>${rm("attacks",i)}</div>`).join("")}${add("attacks","Add attack")}`;
  else if(tab==="spells")b=`<div class="row2"><div style="width:170px"><label>Spellcasting ability</label><select data-k="spellAb"><option value="">—</option>${AB.map(a=>`<option ${a===C.spellAb?"selected":""}>${a}</option>`).join("")}</select></div><b id="sps"></b></div>${C.spellList.map((r,i)=>`<div class="rr">${inp("spellList",i,"n","Spell")}${sel("spellList",i,"lvl",["Cantrip",1,2,3,4,5,6,7,8,9],0)}${inp("spellList",i,"range","Range")}${sel("spellList",i,"kind",["Attack","Save"],0)}${inp("spellList",i,"dmg","Damage or effect")}<b id="h-spl-${i}"></b>${rm("spellList",i)}</div>`).join("")}${add("spellList","Add spell")}<label>Spell notes</label><textarea data-k="spells" style="min-height:160px">${esc(C.spells)}</textarea>`;
  else if(tab==="inventory")b=`${C.items.map((r,i)=>`<div class="rr">${inp("items",i,"n","Item")}${inp("items",i,"q","Qty","number")}${rm("items",i)}</div>`).join("")}${add("items","Add item")}<label>Other notes</label><textarea data-k="inventory" style="min-height:160px">${esc(C.inventory)}</textarea>`;
  else b=`<textarea data-k="${tab}">${esc(C[tab])}</textarea>`;
@@ -239,11 +243,11 @@ function drawTabs(){
 }
 function hits(){
  C.attacks.forEach((r,i)=>{const e=$("#h-attacks-"+i);if(e)e.textContent=r.ab?sg(mod(C.ab[r.ab])+(r.prof?prof():0)):"—"});
- const sp=spB(),s=$("#sps");if(s)s.textContent=sp===null?"Choose an ability to see spell attack and save DC.":`Spell attack ${sg(sp)} · Save DC ${8+sp}`;
+ const sp=spB(),s=$("#sps");if(s)s.textContent=sp===null?"":`Spell attack ${sg(sp)} · Save DC ${8+sp}`;
  C.spellList.forEach((r,i)=>{const e=$("#h-spl-"+i);if(e)e.textContent=sp===null?"—":r.kind==="Save"?"DC "+(8+sp):sg(sp)});
 }
 function drawRight(){
- $("#pRes").innerHTML=`<h2>Resources</h2><div class="pad">${C.res.map((r,i)=>`<div class="rr2"><input type="text" data-r="res:${i}:n" value="${esc(r.n)}" placeholder="Name"><div class="row2"><button class="btn ghost" data-act="rc:${i}:-1">−</button><b>${r.cur} /</b><input type="number" min="1" data-r="res:${i}:max" value="${r.max}" style="width:60px"><button class="btn ghost" data-act="rc:${i}:1">+</button><button class="btn ghost" data-act="del:res:${i}">✕</button></div></div>`).join("")||'<p class="muted">Track Rot, charges, or anything that refills.</p>'}${add("res","Add resource")}<div class="muted">A long rest refills every resource.</div></div>`;
+ $("#pRes").innerHTML=`<h2>Resources</h2><div class="pad">${C.res.map((r,i)=>`<div class="rr2"><input type="text" data-r="res:${i}:n" value="${esc(r.n)}" placeholder="Name"><div class="row2"><button class="btn ghost" data-act="rc:${i}:-1">−</button><b>${r.cur} /</b><input type="number" min="1" data-r="res:${i}:max" value="${r.max}" style="width:60px"><button class="btn ghost" data-act="rc:${i}:1">+</button><button class="btn ghost" data-act="del:res:${i}">✕</button></div></div>`).join("")||''}${add("res","Add resource")}</div>`;
  $("#pDef").innerHTML=`<h2>Defenses</h2><div class="pad">${[["r","Resistances"],["v","Vulnerabilities"],["i","Immunities"],["c","Condition immunities"]].map(([k,t])=>`<div><label>${t}</label><input type="text" data-k="def:${k}" value="${esc(C.def[k])}"></div>`).join("")}</div>`;
  $("#pCond").innerHTML=`<h2>Conditions</h2><div class="pad"><div class="cdw">${COND.map(c=>`<button class="cd ${C.cond.includes(c)?"on":""}" data-cd="${c}">${c}</button>`).join("")}</div></div>`;
 }
@@ -252,7 +256,7 @@ function refresh(){
  $("#pb").textContent=sg(p);$("#ini").textContent="Initiative "+sg(mod(C.ab.DEX));
  AB.forEach(a=>{$("#m-"+a).textContent=sg(mod(C.ab[a]));const s=$("#s-"+a);s.textContent=sg(mod(C.ab[a])+(C.saves[a]?p:0));s.classList.toggle("on",!!C.saves[a])});
  SK.forEach(([n,a],i)=>{const v=+C.skills[n]||0;$("#k"+i).textContent=sg(mod(C.ab[a])+p*v);$("#d"+i).className="dot"+(v===1?" p":v===2?" e":"")});
- $("#idsub").innerHTML=esc([C.cls&&C.cls+" "+C.level,C.species,C.background].filter(Boolean).join(" · ")||"Open Edit details to choose a class, species and background.");
+ $("#idsub").innerHTML=esc([C.cls&&C.cls+" "+C.level,C.species,C.background].filter(Boolean).join(" · ")||"");
  const pt=$("#port");pt.innerHTML=(C.portraitUrl?`<img src="${esc(C.portraitUrl)}" alt="" onerror="this.remove()">`:esc((C.name.trim()[0]||"?").toUpperCase()))+`<div class="lvl">${C.level}</div>`;
  hpPaint();hits();
 }
@@ -266,17 +270,30 @@ function hpDo(k){
  if(k==="dmg"){const a=Math.min(C.hpTemp,n);C.hpTemp-=a;c=Math.max(0,c-(n-a));const t=$("[data-k=hpTemp]");if(t)t.value=C.hpTemp}
  if(k==="heal")c=Math.min(m,c+n);
  if(k==="long"){c=m;C.hdSpent=Math.max(0,C.hdSpent-Math.max(1,Math.floor(C.level/2)));C.res.forEach(r=>r.cur=r.max);drawRight()}
- if(k==="short"){if(C.hdSpent>=C.level)return say("No hit dice left to spend.");C.hdSpent++;c=Math.min(m,c+Math.max(0,Math.floor(C.hitDie/2)+1+mod(C.ab.CON)));say("Spent one hit die (average roll).")}
  C.hpCur=c;$("#amt").value="";hpPaint();dirty();
 }
+function spend(n){
+ const c=mod(C.ab.CON),rolls=[...Array(n)].map(()=>1+Math.floor(Math.random()*C.hitDie)),heal=rolls.reduce((t,r)=>t+Math.max(0,r+c),0);
+ C.hdSpent+=n;C.hpCur=Math.min(maxHp(),curHp()+heal);hpPaint();dirty();
+ say(`Spent ${n} hit ${n>1?"dice":"die"} (d${C.hitDie}${sg(c)}): rolled ${rolls.join(", ")}, healed ${heal}.`);
+}
+function shortRest(){
+ const rem=C.level-C.hdSpent;
+ if(rem<=0)return say("No hit dice left to spend.");
+ if(rem===1)return spend(1);
+ $("#dlgRest").innerHTML=`<h2>Short rest</h2><div class="pad"><div><label>Hit dice to spend (${rem} left, d${C.hitDie})</label><select id="rn">${[...Array(rem)].map((_,i)=>`<option>${i+1}</option>`).join("")}</select></div><div class="row2"><button class="btn" data-act="rest">Roll hit dice</button><button class="btn ghost" data-act="closeRest">Cancel</button></div></div>`;
+ $("#dlgRest").showModal();
+}
 function clk(e){
- if(e.target.id==="dlgEdit"){e.target.close();return}
+ if(e.target.id==="dlgEdit"||e.target.id==="dlgRest"){e.target.close();return}
  const b=e.target.closest("[data-tab],[data-sv],[data-sk],[data-act],[data-cd]");if(!b)return;const d=b.dataset;
  if(d.tab){tab=d.tab;drawTabs();return}
  if(d.cd){const i=C.cond.indexOf(d.cd);i<0?C.cond.push(d.cd):C.cond.splice(i,1);drawRight();dirty();return}
  const a=d.act||"";
  if(a==="edit"){$("#dlgEdit").showModal();return}
  if(a==="closeEdit"){$("#dlgEdit").close();return}
+ if(a==="rest"){const n=+$("#rn").value||1;$("#dlgRest").close();spend(n);return}
+ if(a==="closeRest"){$("#dlgRest").close();return}
  if(a.startsWith("add:")){const k=a.slice(4);C[k].push({...NEW[k]});k==="res"?drawRight():drawTabs();dirty();return}
  if(a.startsWith("del:")){const[,k,i]=a.split(":");C[k].splice(+i,1);k==="res"?drawRight():drawTabs();dirty();return}
  if(a.startsWith("rc:")){const[,i,n]=a.split(":"),r=C.res[+i];r.cur=Math.min(r.max,Math.max(0,r.cur+ +n));drawRight();dirty();return}
@@ -284,7 +301,8 @@ function clk(e){
  if(d.sk){const n=SK[d.sk][0];C.skills[n]=((+C.skills[n]||0)+1)%3;refresh();dirty();return}
  if(d.act==="insp"){C.inspiration=!C.inspiration;b.classList.toggle("on",C.inspiration);dirty()}
  if(d.act==="lvl"&&C.level<20){C.level++;drawAll();dirty()}
- if(["dmg","heal","short","long"].includes(d.act))hpDo(d.act);
+ if(["dmg","heal","long"].includes(d.act))hpDo(d.act);
+ if(d.act==="short")shortRest();
 }
 function h(e){
  const t=e.target,k=t.dataset.k;
@@ -325,7 +343,7 @@ function paintPerks(){
   const diff=perk.name!==C.name.trim()||perk.race!==C.species||perk.charClass!==C.cls;
   x+=`<div class="picked">${(perk.perks||[]).map(id=>`<span class="chip">${esc(pn(id))}</span>`).join("")||'<span class="muted">No perks picked</span>'}</div>
   <div class="muted">${esc(perk.points)} points left · ${perk.locked!==false?"Locked":"Unlocked"}</div>
-  ${diff?`<div class="msg">The perk record says ${esc(perk.name)}, ${esc(perk.race)}, ${esc(perk.charClass)}. It differs from this sheet. Ask the DM to unlock it if the record should change.</div>`:""}`;
+  ${diff?`<div class="msg">Perk record: ${esc(perk.name)}, ${esc(perk.race)}, ${esc(perk.charClass)}.</div>`:""}`;
  }
  p.innerHTML=x+`<div><a class="btn" href="${esc(PERK_PAGE_URL)}">${perk?"View perks":"Choose perks"}</a></div></div>`;
 }
@@ -342,7 +360,7 @@ async function save(quiet){
   const data={...C,name:C.name.trim(),ownerUid:user.uid,schemaVersion:2,updatedAt:serverTimestamp()};
   if(curId)await setDoc(doc(db,"dndCharacters",curId),data);
   else curId=(await addDoc(collection(db,"dndCharacters"),data)).id;
-  okSet=C.settingId;say(quiet?"Autosaved.":"Saved. Changes now autosave.");
+  okSet=C.settingId;say(quiet?"Autosaved.":"Saved.");
  }catch(e){say("Could not save: "+e.message)}
 }
 async function openList(){
@@ -371,7 +389,7 @@ async function openList(){
 async function paint(){
  const l=await myList();
  $("#lst").innerHTML=l.length?l.map(c=>`<div class="row"><span>${esc(c.name||"Unnamed")} <small class="muted">Level ${esc(c.level)} ${esc(c.species)} ${esc(c.cls)}</small></span>
-  <button class="btn ghost" data-a="load" data-id="${c.id}">Load</button><button class="btn ghost" data-a="dup" data-id="${c.id}">Duplicate</button><button class="btn ghost" data-a="del" data-id="${c.id}">Delete</button></div>`).join(""):'<p class="muted">No saved characters yet. Build one and select Save character.</p>';
+  <button class="btn ghost" data-a="load" data-id="${c.id}">Load</button><button class="btn ghost" data-a="dup" data-id="${c.id}">Duplicate</button><button class="btn ghost" data-a="del" data-id="${c.id}">Delete</button></div>`).join(""):'<p class="muted">No saved characters yet.</p>';
 }
 </script>
 </body>
