@@ -98,12 +98,28 @@ a{color:inherit;text-decoration:none}
 .lc:hover .go,.lc:focus-visible .go{transform:none}
 @media(hover:none){.go{transform:none;background:rgba(197,49,49,.9)}}
 
+.lc[data-ext] .gl{display:none}
+body.member .lc[data-ext] .gl{display:inline}
+body.member .lc[data-ext] .gx{display:none}
+  
 .none{display:none;text-align:center;padding:50px 0;font:800 1.4rem 'Cinzel',serif;color:var(--mute)}
 .none small{display:block;font:400 .95rem 'Roboto Condensed',sans-serif;margin-top:6px}
 .none.show{display:block}
 footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem}
 </style>
 </head>
+
+<script type="module">
+import {watchAccess} from "../c20-access.js";
+watchAccess(ok=>{
+ document.body.classList.toggle("member",ok);
+ document.querySelectorAll(".lc[data-ext]").forEach(a=>{
+  if(ok){a.href=a.dataset.local;a.removeAttribute("target");a.removeAttribute("rel")}
+  else{a.href=a.dataset.ext;a.target="_blank";a.rel="noopener"}
+ });
+});
+</script>
+  
 <body>
 <script src="../charisma20-header.js" data-title="Species"></script>
 <script src="species-data.js"></script>
@@ -134,7 +150,7 @@ const GROUPS=[
  {id:"ossyran",title:"Ossyran Classics",sub:"Species native to Ossyra",label:"The World of Ossyra (2026)"},
  {id:"thirdparty",title:"Official Third Party Species",sub:"Official Third Party Species",label:"Eberron: Forge of the Artificer (2025)"}
 ];
-const card=(c,g)=>`<a class="lc" id="${c.slug}" style="--c:${c.color}" href="species/${c.slug}.html" data-s="${esc((c.name+" "+g.title+" "+g.label+" "+(c.tag||"")+" "+(c.traits||[]).join(" ")).toLowerCase())}">
+const card=(c,g)=>`<a class="lc" id="${c.slug}" style="--c:${c.color}" href="${c.link?esc(c.link):`species/${c.slug}.html`}" ${c.link?`target="_blank" rel="noopener" data-ext="${esc(c.link)}" data-local="species/${c.slug}.html"`:""} data-s="${esc((c.name+" "+g.title+" "+g.label+" "+(c.tag||"")+" "+(c.traits||[]).join(" ")).toLowerCase())}">
  <span class="mono" aria-hidden="true">${esc(c.name[0])}</span>
  <img class="bg" src="${C20_IMG}${c.slug}.png" alt="" loading="lazy" onerror="this.remove()">
  <div class="lb">
@@ -144,7 +160,7 @@ const card=(c,g)=>`<a class="lc" id="${c.slug}" style="--c:${c.color}" href="spe
   <p class="trl">${(c.traits||[]).map(esc).join(", ")}</p>`
   :`<p>Full breakdown coming soon.</p>`}
  </div>
- <div class="go">View ${esc(c.name)} Details &rarr;</div></a>`;
+  <div class="go"><span class="gl">View ${esc(c.name)} Details &rarr;</span>${c.link?`<span class="gx">View on D&amp;D Beyond &nearr;</span>`:""}</div></a>`;
 
 $("#groups").innerHTML=GROUPS.map(g=>{
  const list=C20_SPECIES.filter(c=>c.group===g.id);
