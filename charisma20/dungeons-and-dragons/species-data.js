@@ -6,7 +6,6 @@ const C20_SPECIES = [
     link: "https://marketplace.dndbeyond.com/category/3709000?pid=DB3709000",
     tag:"Touched by the Upper Planes",
     blurb:"Aasimar are mortals who carry a spark of the Upper Planes within their souls.",
-    link: "https://marketplace.dndbeyond.com/category/3709000?pid=DB3709000",
     traits:["Celestial Resistance","Darkvision","Healing Hands","Light Bearer","Celestial Revelation"] },
 
   { slug:"dragonborn", name:"Dragonborn", color:"#b8452f", group:"core",
