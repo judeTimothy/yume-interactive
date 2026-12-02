@@ -3,7 +3,8 @@ const C20_IMG = "/charisma20/dungeons-and-dragons/images/species/";
 const C20_SPECIES = [
   /* ---------- Core Species (Player's Handbook 2024) ---------- */
   { slug:"aasimar", name:"Aasimar", color:"#d8b84a", group:"core",
-    tag:"Touched by the Divine",
+    link: "https://marketplace.dndbeyond.com/category/3709000?pid=DB3709000",
+    tag:"Touched by the Upper Planes",
     blurb:"Aasimar are mortals who carry a spark of the Upper Planes within their souls.",
     link: "https://marketplace.dndbeyond.com/category/3709000?pid=DB3709000",
     traits:["Celestial Resistance","Darkvision","Healing Hands","Light Bearer","Celestial Revelation"] },
