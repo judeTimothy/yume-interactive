@@ -127,6 +127,8 @@ button.sq{cursor:pointer}
 .chip{font-size:.8rem;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--panel2)}
 dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:0;width:min(560px,92vw)}
 dialog::backdrop{background:rgba(0,0,0,.6)}
+#dlgItem{width:min(700px,94vw);max-height:90vh;overflow:auto}
+.rad{display:flex;gap:14px;align-items:center;min-height:40px}
 dialog>h2{padding:10px 14px;font-size:.9rem;color:var(--gold);text-transform:uppercase;border-bottom:1px solid var(--line)}
 .row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
 .row span{flex:1;min-width:150px}
@@ -156,6 +158,10 @@ const AB=["STR","DEX","CON","INT","WIS","CHA"],ARR=[15,14,13,12,10,8];
 const SK=[["Acrobatics","DEX"],["Animal Handling","WIS"],["Arcana","INT"],["Athletics","STR"],["Deception","CHA"],["History","INT"],["Insight","WIS"],["Intimidation","CHA"],["Investigation","INT"],["Medicine","WIS"],["Nature","INT"],["Perception","WIS"],["Performance","CHA"],["Persuasion","CHA"],["Religion","INT"],["Sleight of Hand","DEX"],["Stealth","DEX"],["Survival","WIS"]];
 const TABS=[["combat","Combat"],["spells","Spells"],["inventory","Inventory"],["features","Features & Traits"],["notes","Notes"],["backstory","About"]];
 
+const WPN={"simple-melee":["Club","Dagger","Greatclub","Handaxe","Javelin","Light Hammer","Mace","Quarterstaff","Sickle","Spear"],"simple-ranged":["Dart","Light Crossbow","Shortbow","Sling"],"martial-melee":["Battleaxe","Flail","Glaive","Greataxe","Greatsword","Halberd","Lance","Longsword","Maul","Morningstar","Pike","Rapier","Scimitar","Shortsword","Trident","War Pick","Warhammer","Whip"],"martial-ranged":["Blowgun","Hand Crossbow","Heavy Crossbow","Longbow","Musket","Pistol"]};
+const ARM={Light:["Padded","Leather","Studded Leather"],Medium:["Hide","Chain Shirt","Scale Mail","Breastplate","Half Plate"],Heavy:["Ring Mail","Chain Mail","Splint","Plate"]};
+const TOOLS=["Alchemist’s Supplies","Brewer’s Supplies","Calligrapher’s Supplies","Carpenter’s Tools","Cartographer’s Tools","Cobbler’s Tools","Cook’s Utensils","Glassblower’s Tools","Jeweler’s Tools","Leatherworker’s Tools","Mason’s Tools","Painter’s Supplies","Potter’s Tools","Smith’s Tools","Tinker’s Tools","Weaver’s Tools","Woodcarver’s Tools","Disguise Kit","Forgery Kit","Gaming Set","Herbalism Kit","Musical Instrument","Navigator’s Tools","Poisoner’s Kit","Thieves’ Tools"];
+const DT=["Acid","Bludgeoning","Cold","Fire","Force","Lightning","Necrotic","Piercing","Poison","Psychic","Radiant","Slashing","Thunder"];
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=s=>document.querySelector(s),el=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -186,7 +192,7 @@ function shell(){
   <button class="btn ghost" id="new">New character</button></div><div class="msg" id="msg"></div></div></div>
   <div class="sheet"><div class="top"><section class="panel" id="pId"></section><section class="panel" id="pHp"></section></div><section class="panel" id="pAb"></section>
   <section class="panel" id="pAc"></section><section class="panel" id="pSk"></section><section class="panel" id="pTb"></section>
-  <div id="pRt"><section class="panel" id="pRes"></section><section class="panel" id="pDef"></section><section class="panel" id="pCond"></section><section class="panel" id="pPerks" hidden></section></div></div><dialog id="dlg"></dialog><dialog id="dlgEdit"></dialog><dialog id="dlgRest"></dialog>`;
+  <div id="pRt"><section class="panel" id="pRes"></section><section class="panel" id="pDef"></section><section class="panel" id="pCond"></section><section class="panel" id="pPerks" hidden></section></div></div><dialog id="dlg"></dialog><dialog id="dlgEdit"></dialog><dialog id="dlgRest"></dialog><dialog id="dlgItem"></dialog>`;
  $("#save").onclick=()=>save();$("#mine").onclick=openList;
  $("#new").onclick=()=>{if(confirm("Start a new character? Unsaved changes will be lost.")){C=blank();curId=null;okSet=null;drawAll();say("")}};
  el.oninput=el.onchange=h;el.onclick=clk;
@@ -241,14 +247,57 @@ const add=(k,t)=>`<div><button class="btn ghost" data-act="add:${k}">${t}</butto
 const spB=()=>C.spellAb?mod(C.ab[C.spellAb])+prof():null;
 function drawTabs(){
  let b;
- if(tab==="combat")b=`${C.attacks.map((r,i)=>`<div class="rr">${inp("attacks",i,"n","Attack")}${inp("attacks",i,"range","Range")}${sel("attacks",i,"ab",AB)}<label class="chk"><input type="checkbox" data-r="attacks:${i}:prof" ${r.prof?"checked":""}> Prof</label>${inp("attacks",i,"dmg","Damage")}<b id="h-attacks-${i}"></b>${rm("attacks",i)}</div>`).join("")}${add("attacks","Add attack")}`;
+ if(tab==="combat")b=`${C.items.map((r,i)=>r.type==="Weapon"&&r.eq?`<div class="rr"><b style="text-align:left">${esc(r.aName||r.n||"Attack")}</b><span class="muted">${r.aKind==="ranged"?"Ranged":"Melee"}</span><b id="h-w-${i}"></b><span id="d-w-${i}"></span></div>`:"").join("")}${C.attacks.map((r,i)=>`<div class="rr">${inp("attacks",i,"n","Attack")}${inp("attacks",i,"range","Range")}${sel("attacks",i,"ab",AB)}<label class="chk"><input type="checkbox" data-r="attacks:${i}:prof" ${r.prof?"checked":""}> Prof</label>${inp("attacks",i,"dmg","Damage")}<b id="h-attacks-${i}"></b>${rm("attacks",i)}</div>`).join("")}${add("attacks","Add attack")}`;
  else if(tab==="spells")b=`<div class="row2"><div style="width:170px"><label>Spellcasting ability</label><select data-k="spellAb"><option value="">—</option>${AB.map(a=>`<option ${a===C.spellAb?"selected":""}>${a}</option>`).join("")}</select></div><b id="sps"></b></div>${C.spellList.map((r,i)=>`<div class="rr">${inp("spellList",i,"n","Spell")}${sel("spellList",i,"lvl",["Cantrip",1,2,3,4,5,6,7,8,9],0)}${inp("spellList",i,"range","Range")}${sel("spellList",i,"kind",["Attack","Save"],0)}${inp("spellList",i,"dmg","Damage or effect")}<b id="h-spl-${i}"></b>${rm("spellList",i)}</div>`).join("")}${add("spellList","Add spell")}<label>Spell notes</label><textarea data-k="spells" style="min-height:160px">${esc(C.spells)}</textarea>`;
- else if(tab==="inventory")b=`<div class="rr"><b style="text-align:left">Gold</b><input type="number" min="0" data-k="gold" value="${esc(C.gold)}"></div>${C.items.map((r,i)=>`<div class="rr">${inp("items",i,"n","Item")}${inp("items",i,"q","Qty","number")}${rm("items",i)}</div>`).join("")}${add("items","Add item")}<label>Other notes</label><textarea data-k="inventory" style="min-height:160px">${esc(C.inventory)}</textarea>`;
+ else if(tab==="inventory")b=`<div class="rr"><b style="text-align:left">Gold</b><input type="number" min="0" data-k="gold" value="${esc(C.gold)}"></div>${C.items.map((r,i)=>`<div class="rr"><b style="text-align:left">${esc(r.n||"Unnamed")}</b><span class="muted">${esc(r.type||"Basic")}</span><span class="muted">×${esc(r.q)} · ${(+r.w||0)*(+r.q||0)} lb</span>${["Weapon","Armor","Shield"].includes(r.type)?`<button class="btn ${r.eq?"":"ghost"}" data-eq="${i}">${r.eq?"Equipped":"Equip"}</button>`:"<span></span>"}<button class="btn ghost" data-act="itemedit:${i}">Edit</button>${rm("items",i)}</div>`).join("")}<div class="muted">Weight carried: ${C.items.reduce((t,r)=>t+(+r.w||0)*(+r.q||0),0)} lb</div><div><button class="btn ghost" data-act="itemnew">Add item</button></div><label>Other notes</label><textarea data-k="inventory" style="min-height:160px">${esc(C.inventory)}</textarea>`;
  else b=`<textarea data-k="${tab}">${esc(C[tab])}</textarea>`;
  $("#pTb").innerHTML=`<div class="tabs">${TABS.map(([k,t])=>`<button class="${k===tab?"on":""}" data-tab="${k}">${t}</button>`).join("")}</div><div class="pad">${b}</div>`;
  hits();
 }
+let D=null,Di=-1;
+const newItem=()=>({id:Math.random().toString(36).slice(2,10),n:"",type:"Basic",q:1,w:0,desc:"",eq:false,wCat:"simple",wRange:"melee",wType:"",aName:"",aKind:"melee",aAb:"STR",aBonus:0,aProf:"Proficient",d1t:"",d1ab:"",d1ty:"",d2t:"",d2ab:"",d2ty:"",aCat:"Light",str:0,aType:"",ac:10,cap:"",stealth:false,sac:2,other:0,tool:""});
+const wHit=r=>mod(C.ab[r.aAb])+(+r.aBonus||0)+({Untrained:0,Proficient:1,Expert:2}[r.aProf]||0)*prof();
+const wDmg=r=>[1,2].map(n=>{const t=r["d"+n+"t"];if(!t)return"";const a=r["d"+n+"ab"];return(t+(a?" "+sg(mod(C.ab[a])):"")+" "+(r["d"+n+"ty"]||"")).trim()}).filter(Boolean).join(" + ");
+function acVal(){
+ const a=C.items.find(x=>x.type==="Armor"&&x.eq),sh=C.items.find(x=>x.type==="Shield"&&x.eq);
+ if(!a&&!sh)return null;
+ const dx=mod(C.ab.DEX);let v=10+dx;
+ if(a){const c=a.cap;v=(+a.ac||0)+(c===""||c==null?dx:(+c===0?0:Math.min(dx,+c)))}
+ if(sh)v+=(+sh.sac||0)+(+sh.other||0);
+ return v;
+}
+function acSync(){
+ const v=acVal(),i=$("[data-k=ac]");if(!i)return;
+ if(v!==null){C.ac=v;i.value=v;i.readOnly=true}else i.readOnly=false;
+}
+const fi=(f,ph,t="text")=>`<input type="${t}" data-d="${f}" value="${esc(D[f])}" placeholder="${ph}">`;
+const fs=(f,o,b=0)=>`<select data-d="${f}">${b?'<option value="">—</option>':""}${o.map(x=>`<option ${x==D[f]?"selected":""}>${esc(x)}</option>`).join("")}</select>`;
+const fr=(f,o)=>`<div class="rad">${o.map(([v,l])=>`<label class="chk"><input type="radio" name="${f}" data-d="${f}" value="${v}" ${D[f]===v?"checked":""}> ${l}</label>`).join("")}</div>`;
+const fl=(l,x)=>`<div><label>${l}</label>${x}</div>`;
+function drawItemForm(){
+ const T=D.type;
+ let x=`<div class="g2">${fl("Name",fi("n","Item name"))}${fl("Type",fs("type",["Basic","Weapon","Armor","Shield","Potion","Tool"]))}</div>`;
+ if(T==="Weapon")x+=`<div class="g2">${fl("Range",fr("wRange",[["melee","Melee"],["ranged","Ranged"]]))}${fl("Category",fr("wCat",[["simple","Simple"],["martial","Martial"]]))}${fl("Weapon type",fs("wType",[...(WPN[D.wCat+"-"+D.wRange]||[]),"Other"],1))}</div>
+  <div class="g2">${fl("Attack name",fi("aName","Attack name"))}${fl("Attack",fr("aKind",[["melee","Melee"],["ranged","Ranged"]]))}</div>
+  <div class="g2">${fl("Attack ability",fs("aAb",AB))}${fl("Bonus",fi("aBonus","0","number"))}${fl("Proficiency",fs("aProf",["Untrained","Proficient","Expert"]))}</div>
+  ${[1,2].map(n=>`<div class="g2">${fl("Damage "+n,fi("d"+n+"t","2d6+3"))}${fl("Add modifier",fs("d"+n+"ab",AB,1))}${fl("Damage type",fs("d"+n+"ty",DT,1))}</div>`).join("")}`;
+ if(T==="Armor")x+=`<div class="g2">${fl("Category",fs("aCat",["Light","Medium","Heavy"]))}${fl("Strength minimum",fi("str","0","number"))}${fl("Armor type",fs("aType",[...(ARM[D.aCat]||[]),"Other"],1))}</div>
+  <div class="g2">${fl("Base AC",fi("ac","10","number"))}${fl("Dex bonus cap",fi("cap","No cap","number"))}<label class="chk"><input type="checkbox" data-d="stealth" ${D.stealth?"checked":""}> Stealth disadvantage</label></div>`;
+ if(T==="Shield")x+=`<div class="g2">${fl("Base AC bonus",fi("sac","2","number"))}${fl("Other bonus",fi("other","0","number"))}</div>`;
+ if(T==="Tool")x+=`<div class="g2">${fl("Tool",fs("tool",TOOLS,1))}</div>`;
+ x+=`<div class="g2">${fl("Quantity",fi("q","1","number"))}${fl("Unit weight (lb)",fi("w","0","number"))}</div><div><label>Description</label><textarea data-d="desc" style="min-height:90px">${esc(D.desc)}</textarea></div>`;
+ $("#dlgItem").innerHTML=`<h2>${Di<0?"Add item":"Edit item"}</h2><div class="pad">${x}<div class="row2"><button class="btn" data-act="itemsave">${Di<0?"Add item":"Save item"}</button><button class="btn ghost" data-act="itemcancel">Cancel</button></div></div>`;
+}
+function openItem(i){Di=i;D=i>=0?{...newItem(),...C.items[i]}:newItem();drawItemForm();$("#dlgItem").showModal()}
+function saveItem(){
+ if(!String(D.n).trim()){$("#dlgItem [data-d=n]").focus();return}
+ D.n=String(D.n).trim();
+ if(Di<0)C.items.push({...D});else C.items[Di]={...D};
+ if(D.eq&&(D.type==="Armor"||D.type==="Shield"))C.items.forEach(o=>{if(o.id!==D.id&&o.type===D.type)o.eq=false});
+ $("#dlgItem").close();drawTabs();refresh();dirty();
+}
 function hits(){
+ C.items.forEach((r,i)=>{if(r.type!=="Weapon")return;const h=$("#h-w-"+i),d=$("#d-w-"+i);if(h)h.textContent=sg(wHit(r));if(d)d.textContent=wDmg(r)});
  C.attacks.forEach((r,i)=>{const e=$("#h-attacks-"+i);if(e)e.textContent=r.ab?sg(mod(C.ab[r.ab])+(r.prof?prof():0)):"—"});
  const sp=spB(),s=$("#sps");if(s)s.textContent=sp===null?"":`Spell attack ${sg(sp)} · Save DC ${8+sp}`;
  C.spellList.forEach((r,i)=>{const e=$("#h-spl-"+i);if(e)e.textContent=sp===null?"—":r.kind==="Save"?"DC "+(8+sp):sg(sp)});
@@ -265,7 +314,7 @@ function refresh(){
  SK.forEach(([n,a],i)=>{const v=+C.skills[n]||0;$("#k"+i).textContent=sg(mod(C.ab[a])+p*v);$("#d"+i).className="dot"+(v===1?" p":v===2?" e":"")});
  $("#idsub").innerHTML=esc([C.cls&&C.cls+" "+C.level,C.species,C.background].filter(Boolean).join(" · ")||"");
  const pt=$("#port");pt.innerHTML=(C.portraitUrl?`<img src="${esc(C.portraitUrl)}" alt="" onerror="this.remove()">`:esc((C.name.trim()[0]||"?").toUpperCase()))+`<div class="lvl">${C.level}</div>`;
- hpPaint();hits();
+ hpPaint();hits();acSync();
 }
 function hpPaint(){
  const m=maxHp(),c=curHp();
@@ -292,17 +341,22 @@ function shortRest(){
  $("#dlgRest").showModal();
 }
 function clk(e){
- if(e.target.id==="dlgEdit"||e.target.id==="dlgRest"){e.target.close();return}
- const b=e.target.closest("[data-tab],[data-sv],[data-sk],[data-act],[data-cd]");if(!b)return;const d=b.dataset;
+ if(["dlgEdit","dlgRest","dlgItem"].includes(e.target.id)){e.target.close();return}
+ const b=e.target.closest("[data-tab],[data-sv],[data-sk],[data-act],[data-cd],[data-eq]");if(!b)return;const d=b.dataset;
  if(d.tab){tab=d.tab;drawTabs();return}
+ if(d.eq!==undefined){const it=C.items[+d.eq];it.eq=!it.eq;if(it.eq&&(it.type==="Armor"||it.type==="Shield"))C.items.forEach(o=>{if(o!==it&&o.type===it.type)o.eq=false});drawTabs();refresh();dirty();return}
  if(d.cd){const i=C.cond.indexOf(d.cd);i<0?C.cond.push(d.cd):C.cond.splice(i,1);drawRight();dirty();return}
  const a=d.act||"";
  if(a==="edit"){$("#dlgEdit").showModal();return}
+ if(a==="itemnew"){openItem(-1);return}
+ if(a.startsWith("itemedit:")){openItem(+a.split(":")[1]);return}
+ if(a==="itemsave"){saveItem();return}
+ if(a==="itemcancel"){$("#dlgItem").close();return}
  if(a==="closeEdit"){$("#dlgEdit").close();return}
  if(a==="rest"){const n=+$("#rn").value||1;$("#dlgRest").close();spend(n);return}
  if(a==="closeRest"){$("#dlgRest").close();return}
  if(a.startsWith("add:")){const k=a.slice(4);C[k].push({...NEW[k]});k==="res"?drawRight():drawTabs();dirty();return}
- if(a.startsWith("del:")){const[,k,i]=a.split(":");C[k].splice(+i,1);k==="res"?drawRight():drawTabs();dirty();return}
+ if(a.startsWith("del:")){const[,k,i]=a.split(":");C[k].splice(+i,1);k==="res"?drawRight():drawTabs();refresh();dirty();return}
  if(a.startsWith("rc:")){const[,i,n]=a.split(":"),r=C.res[+i];r.cur=Math.min(r.max,Math.max(0,r.cur+ +n));drawRight();dirty();return}
  if(d.sv){C.saves[d.sv]=!C.saves[d.sv];refresh();dirty();return}
  if(d.sk){const n=SK[d.sk][0];C.skills[n]=((+C.skills[n]||0)+1)%3;refresh();dirty();return}
@@ -313,6 +367,11 @@ function clk(e){
 }
 function h(e){
  const t=e.target,k=t.dataset.k;
+ if(t.dataset.d){
+  const f=t.dataset.d;D[f]=t.type==="checkbox"?t.checked:t.type==="number"?(t.value===""?"":+t.value):t.value;
+  if(["type","wCat","wRange","aCat"].includes(f)){if(f==="wCat"||f==="wRange")D.wType="";if(f==="aCat")D.aType="";drawItemForm()}
+  return;
+ }
  if(t.dataset.r){const[g,i,f]=t.dataset.r.split(":"),r=C[g][+i];if(!r)return;r[f]=t.type==="checkbox"?t.checked:t.type==="number"?(+t.value||0):t.value;hits();dirty();return}
  if(!k)return;
  if(k.startsWith("def:")){C.def[k.slice(4)]=t.value;dirty();return}
