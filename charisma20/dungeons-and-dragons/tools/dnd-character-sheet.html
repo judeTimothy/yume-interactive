@@ -55,8 +55,17 @@ input[type=number]{-moz-appearance:textfield}
 .msg{font-size:.85rem;color:var(--gold);min-height:1.2em}
 .muted{color:var(--mute);font-size:.8rem}
 .sheet{display:grid;gap:12px;grid-template-columns:210px minmax(0,1fr) 290px;grid-template-areas:"id id hp" "ab ab ac" "sk tb rt"}
-#pId{grid-area:id}#pHp{grid-area:hp}#pAb{grid-area:ab}#pAc{grid-area:ac}#pSk{grid-area:sk}#pTb{grid-area:tb}#pPerks{grid-area:rt;align-self:start}
-@media(min-width:901px){#pTb.wide{grid-area:3/2/4/4}}
+#pId{grid-area:id}#pHp{grid-area:hp}#pAb{grid-area:ab}#pAc{grid-area:ac}#pSk{grid-area:sk}#pTb{grid-area:tb}#pRt{grid-area:rt;display:grid;gap:12px;align-content:start}
+.rr{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.rr b{font:800 1rem 'Cinzel',serif;text-align:center}
+.rr2{display:grid;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.rr2 .row2 b{font:800 1rem 'Cinzel',serif}
+.rr2 .btn{padding:6px 10px}
+.chk{display:flex;gap:6px;align-items:center;margin:0;text-transform:none;letter-spacing:0;font-size:.85rem;cursor:pointer}
+.chk input{accent-color:var(--red)}
+.cdw{display:flex;flex-wrap:wrap;gap:6px}
+.cd{font:700 .72rem 'Roboto Condensed',sans-serif;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.cd.on{border-color:var(--red);background:#3a1514;color:#fff}
 @media(max-width:900px){.sheet{grid-template-columns:1fr;grid-template-areas:"id" "hp" "ab" "ac" "sk" "tb" "rt"}}
 .idrow{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
 .port{position:relative;width:96px;height:96px;flex:none;border:2px solid var(--gold);border-radius:4px;background:#0f0d0d;display:grid;place-items:center;font:800 2.4rem 'Cinzel',serif;color:var(--mute);margin-bottom:12px}
@@ -126,13 +135,13 @@ const lists=s=>s===OSSYRA?{sp:OSS_SPECIES,cl:OSS_CLASSES}:{sp:CORE_SPECIES,cl:CO
 const HIT={Barbarian:12,Bard:8,Cleric:8,Druid:8,Fighter:10,Monk:8,Paladin:10,Ranger:10,Rogue:8,Sorcerer:6,Warlock:8,Wizard:6,Artificer:8};
 const AB=["STR","DEX","CON","INT","WIS","CHA"],ARR=[15,14,13,12,10,8];
 const SK=[["Acrobatics","DEX"],["Animal Handling","WIS"],["Arcana","INT"],["Athletics","STR"],["Deception","CHA"],["History","INT"],["Insight","WIS"],["Intimidation","CHA"],["Investigation","INT"],["Medicine","WIS"],["Nature","INT"],["Perception","WIS"],["Performance","CHA"],["Persuasion","CHA"],["Religion","INT"],["Sleight of Hand","DEX"],["Stealth","DEX"],["Survival","WIS"]];
-const TABS=[["features","Features & Traits"],["spells","Spells"],["inventory","Inventory"],["notes","Notes"],["backstory","About"]];
+const TABS=[["combat","Combat"],["spells","Spells"],["inventory","Inventory"],["features","Features & Traits"],["notes","Notes"],["backstory","About"]];
 
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=s=>document.querySelector(s),el=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const blank=()=>({name:"",level:1,xp:"",species:"",cls:"",background:"",portraitUrl:"",hitDie:8,adv:false,ab:Object.fromEntries(AB.map((a,i)=>[a,ARR[i]])),saves:{},skills:{},ac:10,speed:30,hpOverride:"",hpCur:null,hpTemp:0,hdSpent:0,inspiration:false,features:"",spells:"",inventory:"",notes:"",backstory:"",settingId:"",campaignId:null});
-let C=blank(),curId=null,user=null,perk=null,unsubPerk=null,cache=[],tab="features",okSet=null,tm;
+const blank=()=>({name:"",level:1,xp:"",species:"",cls:"",background:"",portraitUrl:"",hitDie:8,adv:false,ab:Object.fromEntries(AB.map((a,i)=>[a,ARR[i]])),saves:{},skills:{},ac:10,speed:30,hpOverride:"",hpCur:null,hpTemp:0,hdSpent:0,inspiration:false,features:"",spells:"",inventory:"",notes:"",backstory:"",settingId:"",campaignId:null,attacks:[],spellAb:"",spellList:[],items:[],res:[],def:{r:"",v:"",i:"",c:""},cond:[]});
+let C=blank(),curId=null,user=null,perk=null,unsubPerk=null,cache=[],tab="combat",okSet=null,tm;
 const mod=s=>Math.floor((Number(s)-10)/2),sg=n=>n>=0?"+"+n:"−"+Math.abs(n);
 const prof=()=>2+Math.floor((C.level-1)/4);
 const maxHp=()=>{if(C.hpOverride!==""&&!isNaN(C.hpOverride))return +C.hpOverride;const c=mod(C.ab.CON),d=+C.hitDie;return Math.max(1,d+c+(C.level-1)*(Math.floor(d/2)+1+c))};
@@ -155,14 +164,12 @@ onAuthStateChanged(auth,u=>{
 function shell(){
  el.innerHTML=`<div class="panel"><div class="pad"><div class="row2">
   <button class="btn" id="save">Save character</button><button class="btn ghost" id="mine">My characters</button>
-  <button class="btn ghost" id="new">New character</button><button class="btn ghost" id="out">Sign out</button>
-  <span class="muted">${esc(user.email)}</span></div><div class="msg" id="msg"></div></div></div>
+  <button class="btn ghost" id="new">New character</button></div><div class="msg" id="msg"></div></div></div>
   <div class="sheet"><section class="panel" id="pId"></section><section class="panel" id="pHp"></section><section class="panel" id="pAb"></section>
   <section class="panel" id="pAc"></section><section class="panel" id="pSk"></section><section class="panel" id="pTb"></section>
-  <section class="panel" id="pPerks" hidden></section></div><dialog id="dlg"></dialog>`;
+  <div id="pRt"><section class="panel" id="pRes"></section><section class="panel" id="pDef"></section><section class="panel" id="pCond"></section><section class="panel" id="pPerks" hidden></section></div></div><dialog id="dlg"></dialog>`;
  $("#save").onclick=()=>save();$("#mine").onclick=openList;
  $("#new").onclick=()=>{if(confirm("Start a new character? Unsaved changes will be lost.")){C=blank();curId=null;okSet=null;drawAll();say("")}};
- $("#out").onclick=()=>signOut(auth);
  el.oninput=el.onchange=h;el.onclick=clk;
 }
 
@@ -195,7 +202,7 @@ function drawAll(){
  $("#pAc").innerHTML=`<h2>Armor and speed</h2><div class="pad"><div class="rowv"><label style="margin:0">Armor class</label><div class="shield"><input type="number" min="0" data-k="ac" value="${esc(C.ac)}"></div></div>
   <div class="rowv"><label style="margin:0">Speed (ft)</label><div class="shield" style="border-radius:8px"><input type="number" min="0" data-k="speed" value="${esc(C.speed)}"></div></div></div>`;
  $("#pSk").innerHTML=`<h2>Skills</h2><div class="pad"><div class="skl">${SK.map(([n,a],i)=>`<div class="skr"><button class="dot" id="d${i}" data-sk="${i}" title="Tap to cycle: none, proficient, expertise"></button><span>${n}<small>${a}</small></span><b id="k${i}"></b></div>`).join("")}</div></div>`;
- drawAbil();drawTabs();paintPerks();
+ drawAbil();drawTabs();drawRight();paintPerks();
 }
 function drawAbil(){
  const card=a=>`<div class="ab"><h3>${a}</h3>${C.adv?`<input type="number" min="1" max="30" data-k="ab:${a}" value="${C.ab[a]}">`:`<select data-k="ab:${a}">${ARR.map(n=>`<option ${n===C.ab[a]?"selected":""}>${n}</option>`).join("")}</select>`}
@@ -204,9 +211,31 @@ function drawAbil(){
   <div class="abs">${AB.map(card).join("")}</div></div>`;
  refresh();
 }
+const COND=["Blinded","Charmed","Deafened","Frightened","Grappled","Incapacitated","Invisible","Paralyzed","Petrified","Poisoned","Prone","Restrained","Stunned","Unconscious","Exhaustion"];
+const NEW={attacks:{n:"",range:"",ab:"",prof:false,dmg:""},spellList:{n:"",lvl:"Cantrip",range:"",kind:"Attack",dmg:""},items:{n:"",q:1},res:{n:"",cur:1,max:1}};
+const inp=(k,i,f,ph,t="text")=>`<input type="${t}" data-r="${k}:${i}:${f}" value="${esc(C[k][i][f])}" placeholder="${ph}">`;
+const sel=(k,i,f,o,b=1)=>`<select data-r="${k}:${i}:${f}">${b?'<option value="">—</option>':""}${o.map(x=>`<option ${x==C[k][i][f]?"selected":""}>${x}</option>`).join("")}</select>`;
+const rm=(k,i)=>`<button class="btn ghost" data-act="del:${k}:${i}">Remove</button>`;
+const add=(k,t)=>`<div><button class="btn ghost" data-act="add:${k}">${t}</button></div>`;
+const spB=()=>C.spellAb?mod(C.ab[C.spellAb])+prof():null;
 function drawTabs(){
- $("#pTb").innerHTML=`<div class="tabs">${TABS.map(([k,t])=>`<button class="${k===tab?"on":""}" data-tab="${k}">${t}</button>`).join("")}</div>
-  <div class="pad"><textarea data-k="${tab}">${esc(C[tab])}</textarea></div>`;
+ let b;
+ if(tab==="combat")b=`<div class="muted">Hit = ability modifier, plus proficiency if ticked.</div>${C.attacks.map((r,i)=>`<div class="rr">${inp("attacks",i,"n","Attack")}${inp("attacks",i,"range","Range")}${sel("attacks",i,"ab",AB)}<label class="chk"><input type="checkbox" data-r="attacks:${i}:prof" ${r.prof?"checked":""}> Prof</label>${inp("attacks",i,"dmg","Damage")}<b id="h-attacks-${i}"></b>${rm("attacks",i)}</div>`).join("")}${add("attacks","Add attack")}`;
+ else if(tab==="spells")b=`<div class="row2"><div style="width:170px"><label>Spellcasting ability</label><select data-k="spellAb"><option value="">—</option>${AB.map(a=>`<option ${a===C.spellAb?"selected":""}>${a}</option>`).join("")}</select></div><b id="sps"></b></div>${C.spellList.map((r,i)=>`<div class="rr">${inp("spellList",i,"n","Spell")}${sel("spellList",i,"lvl",["Cantrip",1,2,3,4,5,6,7,8,9],0)}${inp("spellList",i,"range","Range")}${sel("spellList",i,"kind",["Attack","Save"],0)}${inp("spellList",i,"dmg","Damage or effect")}<b id="h-spl-${i}"></b>${rm("spellList",i)}</div>`).join("")}${add("spellList","Add spell")}<label>Spell notes</label><textarea data-k="spells" style="min-height:160px">${esc(C.spells)}</textarea>`;
+ else if(tab==="inventory")b=`${C.items.map((r,i)=>`<div class="rr">${inp("items",i,"n","Item")}${inp("items",i,"q","Qty","number")}${rm("items",i)}</div>`).join("")}${add("items","Add item")}<label>Other notes</label><textarea data-k="inventory" style="min-height:160px">${esc(C.inventory)}</textarea>`;
+ else b=`<textarea data-k="${tab}">${esc(C[tab])}</textarea>`;
+ $("#pTb").innerHTML=`<div class="tabs">${TABS.map(([k,t])=>`<button class="${k===tab?"on":""}" data-tab="${k}">${t}</button>`).join("")}</div><div class="pad">${b}</div>`;
+ hits();
+}
+function hits(){
+ C.attacks.forEach((r,i)=>{const e=$("#h-attacks-"+i);if(e)e.textContent=r.ab?sg(mod(C.ab[r.ab])+(r.prof?prof():0)):"—"});
+ const sp=spB(),s=$("#sps");if(s)s.textContent=sp===null?"Choose an ability to see spell attack and save DC.":`Spell attack ${sg(sp)} · Save DC ${8+sp}`;
+ C.spellList.forEach((r,i)=>{const e=$("#h-spl-"+i);if(e)e.textContent=sp===null?"—":r.kind==="Save"?"DC "+(8+sp):sg(sp)});
+}
+function drawRight(){
+ $("#pRes").innerHTML=`<h2>Resources</h2><div class="pad">${C.res.map((r,i)=>`<div class="rr2"><input type="text" data-r="res:${i}:n" value="${esc(r.n)}" placeholder="Name"><div class="row2"><button class="btn ghost" data-act="rc:${i}:-1">−</button><b>${r.cur} /</b><input type="number" min="1" data-r="res:${i}:max" value="${r.max}" style="width:60px"><button class="btn ghost" data-act="rc:${i}:1">+</button><button class="btn ghost" data-act="del:res:${i}">✕</button></div></div>`).join("")||'<p class="muted">Track Rot, charges, or anything that refills.</p>'}${add("res","Add resource")}<div class="muted">A long rest refills every resource.</div></div>`;
+ $("#pDef").innerHTML=`<h2>Defenses</h2><div class="pad">${[["r","Resistances"],["v","Vulnerabilities"],["i","Immunities"],["c","Condition immunities"]].map(([k,t])=>`<div><label>${t}</label><input type="text" data-k="def:${k}" value="${esc(C.def[k])}"></div>`).join("")}</div>`;
+ $("#pCond").innerHTML=`<h2>Conditions</h2><div class="pad"><div class="cdw">${COND.map(c=>`<button class="cd ${C.cond.includes(c)?"on":""}" data-cd="${c}">${c}</button>`).join("")}</div></div>`;
 }
 function refresh(){
  const p=prof();
@@ -215,7 +244,7 @@ function refresh(){
  SK.forEach(([n,a],i)=>{const v=+C.skills[n]||0;$("#k"+i).textContent=sg(mod(C.ab[a])+p*v);$("#d"+i).className="dot"+(v===1?" p":v===2?" e":"")});
  $("#idsub").innerHTML=esc([C.cls&&C.cls+" "+C.level,C.species,C.background].filter(Boolean).join(" · ")||"Open Edit details to choose a class, species and background.");
  const pt=$("#port");pt.innerHTML=(C.portraitUrl?`<img src="${esc(C.portraitUrl)}" alt="" onerror="this.remove()">`:esc((C.name.trim()[0]||"?").toUpperCase()))+`<div class="lvl">${C.level}</div>`;
- hpPaint();
+ hpPaint();hits();
 }
 function hpPaint(){
  const m=maxHp(),c=curHp();
@@ -226,13 +255,18 @@ function hpDo(k){
  const n=Math.max(0,Math.floor(+$("#amt").value||0)),m=maxHp();let c=curHp();
  if(k==="dmg"){const a=Math.min(C.hpTemp,n);C.hpTemp-=a;c=Math.max(0,c-(n-a));const t=$("[data-k=hpTemp]");if(t)t.value=C.hpTemp}
  if(k==="heal")c=Math.min(m,c+n);
- if(k==="long"){c=m;C.hdSpent=Math.max(0,C.hdSpent-Math.max(1,Math.floor(C.level/2)))}
+ if(k==="long"){c=m;C.hdSpent=Math.max(0,C.hdSpent-Math.max(1,Math.floor(C.level/2)));C.res.forEach(r=>r.cur=r.max);drawRight()}
  if(k==="short"){if(C.hdSpent>=C.level)return say("No hit dice left to spend.");C.hdSpent++;c=Math.min(m,c+Math.max(0,Math.floor(C.hitDie/2)+1+mod(C.ab.CON)));say("Spent one hit die (average roll).")}
  C.hpCur=c;$("#amt").value="";hpPaint();dirty();
 }
 function clk(e){
- const b=e.target.closest("[data-tab],[data-sv],[data-sk],[data-act]");if(!b)return;const d=b.dataset;
+ const b=e.target.closest("[data-tab],[data-sv],[data-sk],[data-act],[data-cd]");if(!b)return;const d=b.dataset;
  if(d.tab){tab=d.tab;drawTabs();return}
+ if(d.cd){const i=C.cond.indexOf(d.cd);i<0?C.cond.push(d.cd):C.cond.splice(i,1);drawRight();dirty();return}
+ const a=d.act||"";
+ if(a.startsWith("add:")){const k=a.slice(4);C[k].push({...NEW[k]});k==="res"?drawRight():drawTabs();dirty();return}
+ if(a.startsWith("del:")){const[,k,i]=a.split(":");C[k].splice(+i,1);k==="res"?drawRight():drawTabs();dirty();return}
+ if(a.startsWith("rc:")){const[,i,n]=a.split(":"),r=C.res[+i];r.cur=Math.min(r.max,Math.max(0,r.cur+ +n));drawRight();dirty();return}
  if(d.sv){C.saves[d.sv]=!C.saves[d.sv];refresh();dirty();return}
  if(d.sk){const n=SK[d.sk][0];C.skills[n]=((+C.skills[n]||0)+1)%3;refresh();dirty();return}
  if(d.act==="insp"){C.inspiration=!C.inspiration;b.classList.toggle("on",C.inspiration);dirty()}
@@ -240,7 +274,10 @@ function clk(e){
  if(["dmg","heal","short","long"].includes(d.act))hpDo(d.act);
 }
 function h(e){
- const t=e.target,k=t.dataset.k;if(!k)return;
+ const t=e.target,k=t.dataset.k;
+ if(t.dataset.r){const[g,i,f]=t.dataset.r.split(":"),r=C[g][+i];if(!r)return;r[f]=t.type==="checkbox"?t.checked:t.type==="number"?(+t.value||0):t.value;hits();dirty();return}
+ if(!k)return;
+ if(k.startsWith("def:")){C.def[k.slice(4)]=t.value;dirty();return}
  if(k==="adv"){
   if(!t.checked&&Object.values(C.ab).sort((a,b)=>a-b).join()!==[...ARR].sort((a,b)=>a-b).join()){
    if(!confirm("Switching back to the standard array resets your ability scores. Continue?")){t.checked=true;return}
@@ -266,7 +303,6 @@ function h(e){
 }
 function paintPerks(){
  const p=$("#pPerks");if(!p)return;
- $("#pTb").classList.toggle("wide",C.settingId!==OSSYRA);
  if(C.settingId!==OSSYRA){p.hidden=true;return}
  p.hidden=false;
  const pn=id=>id.split("-").map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" ");
