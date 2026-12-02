@@ -69,8 +69,8 @@ input[type=number]{-moz-appearance:textfield}
 @media(max-width:900px){.sheet{grid-template-columns:1fr;grid-template-areas:"id" "hp" "ab" "ac" "sk" "tb" "rt"}}
 .idrow{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
 .port{position:relative;width:96px;height:96px;flex:none;border:2px solid var(--gold);border-radius:4px;background:#0f0d0d;display:grid;place-items:center;font:800 2.4rem 'Cinzel',serif;color:var(--mute);margin-bottom:12px}
-.port img{width:100%;height:100%;object-fit:cover}
-.lvl{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);width:36px;height:36px;background:var(--red);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);display:grid;place-items:center;font:800 1rem 'Cinzel',serif;color:#fff}
+.port img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:2px;display:block}
+.lvl{z-index:1;position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);width:36px;height:36px;background:var(--red);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);display:grid;place-items:center;font:800 1rem 'Cinzel',serif;color:#fff}
 .nm{font:800 1.4rem 'Cinzel',serif;text-transform:uppercase;letter-spacing:.04em;background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;padding:2px 0!important}
 .idinfo{flex:1;min-width:230px;display:grid;gap:6px}
 .sub{color:var(--mute);font-size:.9rem}
