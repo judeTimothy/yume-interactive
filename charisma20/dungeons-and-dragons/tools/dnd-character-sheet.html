@@ -1,27 +1,4 @@
 <!DOCTYPE html>
-<!--
-  CHARACTER SHEET v1 — add this block INSIDE your existing
-  `match /databases/{database}/documents { ... }` in the Firestore rules.
-  It is new and touches nothing that exists (perkSignedIn() is already defined there).
-
-    match /dndCharacters/{id} {
-      allow read: if request.auth != null
-        && (resource.data.ownerUid == request.auth.uid
-            || request.auth.uid == "hhTAJ5QXt9fmItaBonU6cAchWfZ2");
-      allow create: if perkSignedIn()
-        && request.resource.data.ownerUid == request.auth.uid
-        && request.resource.data.name is string
-        && request.resource.data.name.size() <= 40;
-      allow update: if perkSignedIn()
-        && resource.data.ownerUid == request.auth.uid
-        && request.resource.data.ownerUid == request.auth.uid
-        && request.resource.data.name is string
-        && request.resource.data.name.size() <= 40;
-      allow delete: if request.auth != null
-        && (resource.data.ownerUid == request.auth.uid
-            || request.auth.uid == "hhTAJ5QXt9fmItaBonU6cAchWfZ2");
-    }
--->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -83,7 +60,7 @@ import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut} f
 import {getFirestore,collection,doc,onSnapshot,addDoc,setDoc,deleteDoc,getDocs,query,where,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={apiKey:"AIzaSyCY0tkVIUqGjO_6ayWJWLHNcRUpDls5VZ8",authDomain:"grace-might-and-magicks.firebaseapp.com",projectId:"grace-might-and-magicks",appId:"1:449279853302:web:fdef6375c84605bcf5a2d7"};
-const PERK_PAGE_URL="perks.html"; // set this to the address of your perk page
+const PERK_PAGE_URL="/charisma20/dungeons-and-dragons/tools/act2-perk-page.html"; // set this to the address of your perk page
 const OSSYRA="ossyra-2026";
 const SETTINGS=[{id:"",label:"[None]"},{id:OSSYRA,label:"The World of Ossyra (2026)"}];
 const CORE_SPECIES=["Aasimar","Dragonborn","Dwarf","Elf","Gnome","Goliath","Halfling","Human","Orc","Tiefling","Other"];
