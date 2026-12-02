@@ -219,7 +219,7 @@ function drawAll(){
    <div><label>Portrait image URL</label><input type="text" data-k="portraitUrl" value="${esc(C.portraitUrl)}" placeholder="https://"></div></div>
   <div><button class="btn" data-act="closeEdit">Done</button></div></div>`;
  $("#pHp").innerHTML=`<h2>Hit points</h2><div class="pad"><div class="hprow">
-  <div class="hpmain"><div class="hpn"><div class="hpbox"><input type="number" min="0" data-k="hpCur" id="cur"><span>Current</span></div><span class="sl">/</span><div class="hpbox"><b id="hpv"></b><span>Max</span></div></div>
+  <div class="hpmain" style="justify-content: center; align-items: center"><div class="hpn"><div class="hpbox"><input type="number" min="0" data-k="hpCur" id="cur"><span>Current</span></div><span class="sl">/</span><div class="hpbox"><b id="hpv"></b><span>Max</span></div></div>
    <div class="hbar"><i id="hbar"></i></div><div class="muted" id="hdl"></div></div>
   <div class="hpbox"><input type="number" min="0" data-k="hpTemp" value="${C.hpTemp}"><span>Temp</span></div>
   <div class="sep"></div>
