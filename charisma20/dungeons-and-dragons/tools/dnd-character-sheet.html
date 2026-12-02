@@ -159,7 +159,7 @@ const TABS=[["combat","Combat"],["spells","Spells"],["inventory","Inventory"],["
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=s=>document.querySelector(s),el=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const blank=()=>({name:"",level:1,xp:"",species:"",cls:"",background:"",portraitUrl:"",hitDie:8,adv:false,ab:Object.fromEntries(AB.map((a,i)=>[a,ARR[i]])),saves:{},skills:{},ac:10,speed:30,hpOverride:"",hpCur:null,hpTemp:0,hdSpent:0,inspiration:false,features:"",spells:"",inventory:"",notes:"",backstory:"",settingId:"",campaignId:null,attacks:[],spellAb:"",spellList:[],items:[],res:[],def:{r:"",v:"",i:"",c:""},cond:[]});
+const blank=()=>({name:"",level:1,xp:"",species:"",cls:"",background:"",portraitUrl:"",hitDie:8,adv:false,ab:Object.fromEntries(AB.map((a,i)=>[a,ARR[i]])),saves:{},skills:{},ac:10,speed:30,hpOverride:"",hpCur:null,hpTemp:0,hdSpent:0,inspiration:false,features:"",spells:"",inventory:"",notes:"",backstory:"",settingId:"",campaignId:null,gold:0,attacks:[],spellAb:"",spellList:[],items:[],res:[],def:{r:"",v:"",i:"",c:""},cond:[]});
 let C=blank(),curId=null,user=null,perk=null,unsubPerk=null,cache=[],tab="combat",okSet=null,tm;
 const mod=s=>Math.floor((Number(s)-10)/2),sg=n=>n>=0?"+"+n:"−"+Math.abs(n);
 const prof=()=>2+Math.floor((C.level-1)/4);
@@ -243,7 +243,7 @@ function drawTabs(){
  let b;
  if(tab==="combat")b=`${C.attacks.map((r,i)=>`<div class="rr">${inp("attacks",i,"n","Attack")}${inp("attacks",i,"range","Range")}${sel("attacks",i,"ab",AB)}<label class="chk"><input type="checkbox" data-r="attacks:${i}:prof" ${r.prof?"checked":""}> Prof</label>${inp("attacks",i,"dmg","Damage")}<b id="h-attacks-${i}"></b>${rm("attacks",i)}</div>`).join("")}${add("attacks","Add attack")}`;
  else if(tab==="spells")b=`<div class="row2"><div style="width:170px"><label>Spellcasting ability</label><select data-k="spellAb"><option value="">—</option>${AB.map(a=>`<option ${a===C.spellAb?"selected":""}>${a}</option>`).join("")}</select></div><b id="sps"></b></div>${C.spellList.map((r,i)=>`<div class="rr">${inp("spellList",i,"n","Spell")}${sel("spellList",i,"lvl",["Cantrip",1,2,3,4,5,6,7,8,9],0)}${inp("spellList",i,"range","Range")}${sel("spellList",i,"kind",["Attack","Save"],0)}${inp("spellList",i,"dmg","Damage or effect")}<b id="h-spl-${i}"></b>${rm("spellList",i)}</div>`).join("")}${add("spellList","Add spell")}<label>Spell notes</label><textarea data-k="spells" style="min-height:160px">${esc(C.spells)}</textarea>`;
- else if(tab==="inventory")b=`${C.items.map((r,i)=>`<div class="rr">${inp("items",i,"n","Item")}${inp("items",i,"q","Qty","number")}${rm("items",i)}</div>`).join("")}${add("items","Add item")}<label>Other notes</label><textarea data-k="inventory" style="min-height:160px">${esc(C.inventory)}</textarea>`;
+ else if(tab==="inventory")b=`<div class="rr"><b style="text-align:left">Gold</b><input type="number" min="0" data-k="gold" value="${esc(C.gold)}"></div>${C.items.map((r,i)=>`<div class="rr">${inp("items",i,"n","Item")}${inp("items",i,"q","Qty","number")}${rm("items",i)}</div>`).join("")}${add("items","Add item")}<label>Other notes</label><textarea data-k="inventory" style="min-height:160px">${esc(C.inventory)}</textarea>`;
  else b=`<textarea data-k="${tab}">${esc(C[tab])}</textarea>`;
  $("#pTb").innerHTML=`<div class="tabs">${TABS.map(([k,t])=>`<button class="${k===tab?"on":""}" data-tab="${k}">${t}</button>`).join("")}</div><div class="pad">${b}</div>`;
  hits();
@@ -330,11 +330,11 @@ function h(e){
   dirty();return;
  }
  if(k==="hpCur")C.hpCur=t.value===""?null:Math.max(0,+t.value);
- else C[k]=["level","hitDie","ac","speed","hpTemp"].includes(k)?(+t.value||0):t.value;
+ else C[k]=["level","hitDie","ac","speed","hpTemp","gold"].includes(k)?(+t.value||0):t.value;
  if(k==="settingId"){drawAll();dirty();return}
  if(k==="cls"&&HIT[t.value]){C.hitDie=HIT[t.value];$("#hd").value=C.hitDie}
  if(k==="level")C.hdSpent=Math.min(C.hdSpent,C.level);
- if(!["xp","ac","speed","hpTemp","hpCur"].includes(k)&&!TABS.some(x=>x[0]===k))refresh();
+ if(!["xp","ac","speed","hpTemp","hpCur","gold"].includes(k)&&!TABS.some(x=>x[0]===k))refresh();
  else if(k==="hpCur")hpPaint();
  if(["name","species","cls"].includes(k))paintPerks();
  dirty();
