@@ -47,6 +47,7 @@ select{appearance:none;-webkit-appearance:none;min-height:40px;padding-right:34p
 select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 select option{background:#1d1a19;color:var(--ink)}
 input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .btn{font:700 .78rem 'Roboto Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--red);color:var(--ink);background:var(--red);padding:8px 13px;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-block}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--mute)}
 .btn.on{background:#3a2c0e;border-color:var(--gold);color:var(--gold);box-shadow:0 0 10px rgba(216,169,74,.35)}
@@ -94,12 +95,17 @@ details.edit summary{cursor:pointer;color:var(--gold);font-size:.8rem;text-trans
 .sl{font:800 1.3rem 'Cinzel',serif;color:var(--mute)}
 .sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
 input.amt{width:74px}
-.abs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-@media(max-width:600px){.abs{grid-template-columns:repeat(3,1fr)}}
+.abs{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
 .ab{text-align:center;display:grid;gap:6px;justify-items:center;padding:4px 2px;border-right:1px solid var(--line)}
 .ab:last-child{border-right:0}
 .ab h3{font-size:.8rem;color:var(--mute)}
-.ab input,.ab select{width:58px;min-height:30px;height:30px;padding:0 6px;text-align:center;font:700 .95rem 'Cinzel',serif}
+.ab select{width:68px;min-height:30px;height:30px;padding:0 24px 0 8px;background-position:right 7px center;background-size:12px;text-align:center;font:700 .95rem 'Cinzel',serif}
+.ab input{width:68px;height:30px;padding:0 4px;text-align:center;font:700 .95rem 'Cinzel',serif}
+.abh{display:flex;align-items:center;gap:8px}
+.msq{display:flex;gap:8px}
+.msq>div{display:grid;justify-items:center;gap:2px}
+#pAb,#pAc{display:flex;flex-direction:column}
+#pAb>.pad,#pAc>.pad{flex:1;align-content:center}
 .sq{display:grid;place-items:center;width:52px;height:42px;border:1px solid var(--line);border-radius:6px;background:#0f0d0d;color:var(--ink);font:800 1.15rem 'Cinzel',serif;cursor:default;padding:0}
 button.sq{cursor:pointer}
 .sq.on{border-color:var(--red);background:#3a1514;color:#fff}
@@ -138,6 +144,7 @@ import {getFirestore,collection,doc,onSnapshot,addDoc,setDoc,deleteDoc,getDocs,q
 const firebaseConfig={apiKey:"AIzaSyCY0tkVIUqGjO_6ayWJWLHNcRUpDls5VZ8",authDomain:"grace-might-and-magicks.firebaseapp.com",projectId:"grace-might-and-magicks",appId:"1:449279853302:web:fdef6375c84605bcf5a2d7"};
 const PERK_PAGE_URL="perks.html"; // set this to the address of your perk page
 const OSSYRA="ossyra-2026";
+const LONG_REST_HD=1; // share of spent hit dice regained on a long rest (1 = all, 0.5 = standard rules)
 const SETTINGS=[{id:"",label:"[None]"},{id:OSSYRA,label:"The World of Ossyra (2026)"}];
 const CORE_SPECIES=["Aasimar","Dragonborn","Dwarf","Elf","Gnome","Goliath","Halfling","Human","Orc","Tiefling","Other"];
 const CORE_CLASSES=["Artificer","Barbarian","Bard","Cleric","Druid","Fighter","Monk","Paladin","Ranger","Rogue","Sorcerer","Warlock","Wizard","Other"];
@@ -219,8 +226,8 @@ function drawAll(){
  drawAbil();drawTabs();drawRight();paintPerks();
 }
 function drawAbil(){
- const card=a=>`<div class="ab"><h3>${a}</h3>${C.adv?`<input type="number" min="1" max="30" data-k="ab:${a}" value="${C.ab[a]}">`:`<select data-k="ab:${a}">${ARR.map(n=>`<option ${n===C.ab[a]?"selected":""}>${n}</option>`).join("")}</select>`}
-  <div class="sq" id="m-${a}"></div><div class="cap">Mod</div><button class="sq" id="s-${a}" data-sv="${a}"></button><div class="cap">Save</div></div>`;
+ const card=a=>`<div class="ab"><div class="abh"><h3>${a}</h3>${C.adv?`<input type="number" min="1" max="30" data-k="ab:${a}" value="${C.ab[a]}">`:`<select data-k="ab:${a}">${ARR.map(n=>`<option ${n===C.ab[a]?"selected":""}>${n}</option>`).join("")}</select>`}</div>
+  <div class="msq"><div><div class="sq" id="m-${a}"></div><div class="cap">Mod</div></div><div><button class="sq" id="s-${a}" data-sv="${a}"></button><div class="cap">Save</div></div></div></div>`;
  $("#pAb").innerHTML=`<h2>Abilities</h2><div class="pad"><label style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:.8rem;cursor:pointer"><input type="checkbox" data-k="adv" ${C.adv?"checked":""}> Advanced</label>
   <div class="abs">${AB.map(card).join("")}</div></div>`;
  refresh();
@@ -269,7 +276,7 @@ function hpDo(k){
  const n=Math.max(0,Math.floor(+$("#amt").value||0)),m=maxHp();let c=curHp();
  if(k==="dmg"){const a=Math.min(C.hpTemp,n);C.hpTemp-=a;c=Math.max(0,c-(n-a));const t=$("[data-k=hpTemp]");if(t)t.value=C.hpTemp}
  if(k==="heal")c=Math.min(m,c+n);
- if(k==="long"){c=m;C.hdSpent=Math.max(0,C.hdSpent-Math.max(1,Math.floor(C.level/2)));C.res.forEach(r=>r.cur=r.max);drawRight()}
+ if(k==="long"){c=m;C.hdSpent=Math.max(0,C.hdSpent-Math.max(1,Math.floor(C.level*LONG_REST_HD)));C.res.forEach(r=>r.cur=r.max);drawRight()}
  C.hpCur=c;$("#amt").value="";hpPaint();dirty();
 }
 function spend(n){
