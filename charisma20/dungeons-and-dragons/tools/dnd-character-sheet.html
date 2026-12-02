@@ -1,4 +1,27 @@
 <!DOCTYPE html>
+<!--
+  CHARACTER SHEET v2 (builder layout, pass A).
+  Firestore rules: the same `dndCharacters` block from v1 is all that is needed (no new rules).
+  Paste it INSIDE your existing `match /databases/{database}/documents { ... }`:
+
+    match /dndCharacters/{id} {
+      allow read: if request.auth != null
+        && (resource.data.ownerUid == request.auth.uid
+            || request.auth.uid == "hhTAJ5QXt9fmItaBonU6cAchWfZ2");
+      allow create: if perkSignedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 40;
+      allow update: if perkSignedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 40;
+      allow delete: if request.auth != null
+        && (resource.data.ownerUid == request.auth.uid
+            || request.auth.uid == "hhTAJ5QXt9fmItaBonU6cAchWfZ2");
+    }
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -12,42 +35,74 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:radial-gradient(1200px 600px at 50% -200px,#2a1614,var(--bg));color:var(--ink);font:400 16px/1.4 'Roboto Condensed',sans-serif;min-height:100%;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-h2{font-family:'Cinzel',serif;margin:0;letter-spacing:.04em}
-main{max-width:1000px;margin:0 auto;padding:16px;display:grid;gap:16px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.panel>h2{font-size:.9rem;padding:10px 14px;background:var(--panel2);border-bottom:1px solid var(--line);color:var(--gold);text-transform:uppercase}
-.pad{padding:14px;display:grid;gap:12px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);display:block;margin-bottom:4px}
-input[type=text],input[type=number],textarea,select{width:100%;background:#0f0d0d;border:1px solid var(--line);border-bottom:2px solid var(--red);color:var(--ink);padding:10px;font:inherit;font-size:1.05rem;border-radius:3px}
-textarea{min-height:110px;resize:vertical;font-size:.95rem}
-select{appearance:none;-webkit-appearance:none;min-height:44px;padding-right:38px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d8a94a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
-select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(216,169,74,.15)}
+h2,h3{font-family:'Cinzel',serif;margin:0;letter-spacing:.04em}
+main{max-width:1180px;margin:0 auto;padding:16px;display:grid;gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.panel>h2{font-size:.85rem;padding:9px 14px;background:var(--panel2);border-bottom:1px solid var(--line);color:var(--gold);text-transform:uppercase;border-radius:6px 6px 0 0}
+.pad{padding:12px 14px;display:grid;gap:10px}
+label{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);display:block;margin-bottom:3px}
+input[type=text],input[type=number],textarea,select{width:100%;background:#0f0d0d;border:1px solid var(--line);border-bottom:2px solid var(--red);color:var(--ink);padding:8px 10px;font:inherit;font-size:1rem;border-radius:3px}
+textarea{min-height:300px;resize:vertical;font-size:.95rem}
+select{appearance:none;-webkit-appearance:none;min-height:40px;padding-right:34px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d8a94a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 select option{background:#1d1a19;color:var(--ink)}
-.btn{font:700 .8rem 'Roboto Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--red);color:var(--ink);background:var(--red);padding:9px 14px;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-block}
+input[type=number]{-moz-appearance:textfield}
+.btn{font:700 .78rem 'Roboto Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--red);color:var(--ink);background:var(--red);padding:8px 13px;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-block}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--mute)}
+.btn.on{background:#3a2c0e;border-color:var(--gold);color:var(--gold);box-shadow:0 0 10px rgba(216,169,74,.35)}
 .btn:hover{border-color:var(--gold)}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .msg{font-size:.85rem;color:var(--gold);min-height:1.2em}
 .muted{color:var(--mute);font-size:.8rem}
-.vit{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
-.stat,.box{background:#0f0d0d;border:1px solid var(--line);border-radius:6px;text-align:center;padding:10px 8px;display:grid;gap:6px;align-content:start}
-.stat>span,.box>span{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
-.stat b,.box b{font:800 1.6rem 'Cinzel',serif}
-.abs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
-.chk{display:flex;gap:6px;align-items:center;justify-content:center;margin:0;text-transform:none;letter-spacing:0;font-size:.8rem;cursor:pointer}
-.chk input{accent-color:var(--red)}
-.skills{display:grid;gap:4px 14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-.sk{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:0;text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--ink);cursor:pointer}
-.sk small{color:var(--mute);font-size:.7rem}
-.sk input{accent-color:var(--red)}
+.sheet{display:grid;gap:12px;grid-template-columns:210px minmax(0,1fr) 290px;grid-template-areas:"id id hp" "ab ab ac" "sk tb rt"}
+#pId{grid-area:id}#pHp{grid-area:hp}#pAb{grid-area:ab}#pAc{grid-area:ac}#pSk{grid-area:sk}#pTb{grid-area:tb}#pPerks{grid-area:rt;align-self:start}
+@media(min-width:901px){#pTb.wide{grid-area:3/2/4/4}}
+@media(max-width:900px){.sheet{grid-template-columns:1fr;grid-template-areas:"id" "hp" "ab" "ac" "sk" "tb" "rt"}}
+.idrow{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.port{position:relative;width:96px;height:96px;flex:none;border:2px solid var(--gold);border-radius:4px;background:#0f0d0d;display:grid;place-items:center;font:800 2.4rem 'Cinzel',serif;color:var(--mute);margin-bottom:12px}
+.port img{width:100%;height:100%;object-fit:cover}
+.lvl{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);width:36px;height:36px;background:var(--red);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);display:grid;place-items:center;font:800 1rem 'Cinzel',serif;color:#fff}
+.nm{font:800 1.4rem 'Cinzel',serif;text-transform:uppercase;letter-spacing:.04em;background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;padding:2px 0!important}
+.idinfo{flex:1;min-width:230px;display:grid;gap:6px}
+.sub{color:var(--mute);font-size:.9rem}
+details.edit{border:1px solid var(--line);border-radius:4px;padding:6px 10px}
+details.edit summary{cursor:pointer;color:var(--gold);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+.g2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:10px}
+.hpnums{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hpbox{text-align:center}
+.hpbox input,.hpbox b{width:76px;height:44px;display:grid;place-items:center;text-align:center;font:800 1.4rem 'Cinzel',serif;background:#0f0d0d;border:1px solid var(--line);border-radius:4px;padding:0}
+.hpbox span{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+.hbar{height:8px;background:#0f0d0d;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.hbar i{display:block;height:100%;background:var(--green);transition:width .2s}
+.abs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media(max-width:600px){.abs{grid-template-columns:repeat(3,1fr)}}
+.ab{text-align:center;display:grid;gap:6px;justify-items:center;padding:4px 2px;border-right:1px solid var(--line)}
+.ab:last-child{border-right:0}
+.ab h3{font-size:.8rem;color:var(--mute)}
+.ab input,.ab select{width:58px;min-height:30px;height:30px;padding:0 6px;text-align:center;font:700 .95rem 'Cinzel',serif}
+.sq{display:grid;place-items:center;width:52px;height:42px;border:1px solid var(--line);border-radius:6px;background:#0f0d0d;color:var(--ink);font:800 1.15rem 'Cinzel',serif;cursor:default;padding:0}
+button.sq{cursor:pointer}
+.sq.on{border-color:var(--red);background:#3a1514;color:#fff}
+.cap{font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin-top:-3px}
+.shield{width:58px;height:64px;display:grid;place-items:center;background:#0f0d0d;border:2px solid var(--gold);border-radius:8px 8px 50% 50%}
+.shield input{width:46px;border:0;background:transparent;text-align:center;font:800 1.4rem 'Cinzel',serif;padding:0}
+.rowv{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.skl{display:grid;gap:2px}
+.skr{display:grid;grid-template-columns:18px 1fr 32px;gap:6px;align-items:center;padding:3px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.skr small{display:block;color:var(--mute);font-size:.65rem;letter-spacing:.06em}
+.skr b{font:800 .95rem 'Cinzel',serif;text-align:center;background:#0f0d0d;border:1px solid var(--line);border-radius:4px;padding:2px 0}
+.dot{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--mute);background:transparent;padding:0;cursor:pointer}
+.dot.p{background:var(--red);border-color:var(--red)}
+.dot.e{background:var(--gold);border-color:var(--gold)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;padding:8px 12px 0;border-bottom:1px solid var(--line)}
+.tabs button{background:transparent;border:0;border-bottom:2px solid transparent;color:var(--mute);font:700 .78rem 'Roboto Condensed',sans-serif;text-transform:uppercase;letter-spacing:.1em;padding:8px 10px;cursor:pointer}
+.tabs button.on{color:var(--gold);border-bottom-color:var(--gold)}
 .picked{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:.8rem;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--panel2)}
 dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:0;width:min(560px,92vw)}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 .row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
 .row span{flex:1;min-width:150px}
-@media print{body{background:#fff;color:#000}.no-print{display:none!important}.panel{border-color:#999;background:#fff}.panel>h2{background:#eee;color:#000}.stat,.box,input,select,textarea{background:#fff;color:#000;border-color:#999}.muted,.stat>span,.box>span,label{color:#444}}
 </style>
 </head>
 <body>
@@ -60,28 +115,30 @@ import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut} f
 import {getFirestore,collection,doc,onSnapshot,addDoc,setDoc,deleteDoc,getDocs,query,where,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={apiKey:"AIzaSyCY0tkVIUqGjO_6ayWJWLHNcRUpDls5VZ8",authDomain:"grace-might-and-magicks.firebaseapp.com",projectId:"grace-might-and-magicks",appId:"1:449279853302:web:fdef6375c84605bcf5a2d7"};
-const PERK_PAGE_URL="/charisma20/dungeons-and-dragons/tools/act2-perk-page.html"; // set this to the address of your perk page
+const PERK_PAGE_URL="perks.html"; // set this to the address of your perk page
 const OSSYRA="ossyra-2026";
 const SETTINGS=[{id:"",label:"[None]"},{id:OSSYRA,label:"The World of Ossyra (2026)"}];
 const CORE_SPECIES=["Aasimar","Dragonborn","Dwarf","Elf","Gnome","Goliath","Halfling","Human","Orc","Tiefling","Other"];
 const CORE_CLASSES=["Artificer","Barbarian","Bard","Cleric","Druid","Fighter","Monk","Paladin","Ranger","Rogue","Sorcerer","Warlock","Wizard","Other"];
-// Ossyra lists match the perk page exactly, so the sheet and the perk record agree.
 const OSS_SPECIES=["Human","Elf","Dwarf","Halfling","Tiefling","Dragonborn","Orc","Gnome","Aasimar","Aelyasari","Malverin","Other"];
 const OSS_CLASSES=["Barbarian","Bard","Cleric","Druid","Fighter","Monk","Paladin","Ranger","Rogue","Sorcerer","Warlock","Wizard","Windtalker","Chaos Shaper","Voidcaller","Veilbreaker","Artificer","Pugilist","Illrigger","Blood Hunter","Other"];
 const lists=s=>s===OSSYRA?{sp:OSS_SPECIES,cl:OSS_CLASSES}:{sp:CORE_SPECIES,cl:CORE_CLASSES};
 const HIT={Barbarian:12,Bard:8,Cleric:8,Druid:8,Fighter:10,Monk:8,Paladin:10,Ranger:10,Rogue:8,Sorcerer:6,Warlock:8,Wizard:6,Artificer:8};
 const AB=["STR","DEX","CON","INT","WIS","CHA"],ARR=[15,14,13,12,10,8];
 const SK=[["Acrobatics","DEX"],["Animal Handling","WIS"],["Arcana","INT"],["Athletics","STR"],["Deception","CHA"],["History","INT"],["Insight","WIS"],["Intimidation","CHA"],["Investigation","INT"],["Medicine","WIS"],["Nature","INT"],["Perception","WIS"],["Performance","CHA"],["Persuasion","CHA"],["Religion","INT"],["Sleight of Hand","DEX"],["Stealth","DEX"],["Survival","WIS"]];
+const TABS=[["features","Features & Traits"],["spells","Spells"],["inventory","Inventory"],["notes","Notes"],["backstory","About"]];
 
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=s=>document.querySelector(s),el=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const blank=()=>({name:"",level:1,species:"",cls:"",background:"",hitDie:8,adv:false,ab:Object.fromEntries(AB.map((a,i)=>[a,ARR[i]])),saves:{},skills:{},ac:10,hpOverride:"",features:"",spells:"",inventory:"",backstory:"",settingId:"",campaignId:null});
-let C=blank(),curId=null,user=null,perk=null,unsubPerk=null,cache=[];
+const blank=()=>({name:"",level:1,xp:"",species:"",cls:"",background:"",portraitUrl:"",hitDie:8,adv:false,ab:Object.fromEntries(AB.map((a,i)=>[a,ARR[i]])),saves:{},skills:{},ac:10,speed:30,hpOverride:"",hpCur:null,hpTemp:0,hdSpent:0,inspiration:false,features:"",spells:"",inventory:"",notes:"",backstory:"",settingId:"",campaignId:null});
+let C=blank(),curId=null,user=null,perk=null,unsubPerk=null,cache=[],tab="features",okSet=null,tm;
 const mod=s=>Math.floor((Number(s)-10)/2),sg=n=>n>=0?"+"+n:"−"+Math.abs(n);
 const prof=()=>2+Math.floor((C.level-1)/4);
-const hp=()=>{if(C.hpOverride!==""&&!isNaN(C.hpOverride))return +C.hpOverride;const c=mod(C.ab.CON),d=+C.hitDie;return Math.max(1,d+c+(C.level-1)*(Math.floor(d/2)+1+c))};
+const maxHp=()=>{if(C.hpOverride!==""&&!isNaN(C.hpOverride))return +C.hpOverride;const c=mod(C.ab.CON),d=+C.hitDie;return Math.max(1,d+c+(C.level-1)*(Math.floor(d/2)+1+c))};
+const curHp=()=>Math.min(C.hpCur??maxHp(),maxHp());
 const say=t=>{const m=$("#msg");if(m)m.textContent=t};
+const dirty=()=>{clearTimeout(tm);if(curId)tm=setTimeout(()=>save(true),3000)};
 
 const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>alert(e.message));
 onAuthStateChanged(auth,u=>{
@@ -91,84 +148,125 @@ onAuthStateChanged(auth,u=>{
   el.innerHTML=`<section class="panel"><h2>Create your character</h2><div class="pad"><p class="muted">Sign in with Google to create and save characters.</p><div><button class="btn" id="g">Sign in with Google</button></div></div></section>`;
   $("#g").onclick=login;return;
  }
- C=blank();curId=null;shell();drawAll();
+ C=blank();curId=null;okSet=null;shell();drawAll();
  unsubPerk=onSnapshot(doc(db,"perkCharacters",user.uid),s=>{perk=s.exists()?s.data():null;paintPerks()},()=>{});
 });
 
 function shell(){
- el.innerHTML=`<div class="panel no-print"><div class="pad"><div class="bar">
+ el.innerHTML=`<div class="panel"><div class="pad"><div class="row2">
   <button class="btn" id="save">Save character</button><button class="btn ghost" id="mine">My characters</button>
-  <button class="btn ghost" id="new">New character</button><button class="btn ghost" id="prt">Print</button>
-  <button class="btn ghost" id="out">Sign out</button></div>
-  <div class="msg" id="msg"></div><div class="muted">${esc(user.email)}</div></div></div>
-  <section class="panel" id="pId"></section><section class="panel" id="pVit"></section><section class="panel" id="pAb"></section>
-  <section class="panel" id="pNotes"></section><section class="panel" id="pPerks" hidden></section><dialog id="dlg"></dialog>`;
- $("#save").onclick=save;$("#mine").onclick=openList;$("#prt").onclick=()=>print();
- $("#new").onclick=()=>{if(confirm("Start a new character? Unsaved changes will be lost.")){C=blank();curId=null;drawAll();say("")}};
+  <button class="btn ghost" id="new">New character</button><button class="btn ghost" id="out">Sign out</button>
+  <span class="muted">${esc(user.email)}</span></div><div class="msg" id="msg"></div></div></div>
+  <div class="sheet"><section class="panel" id="pId"></section><section class="panel" id="pHp"></section><section class="panel" id="pAb"></section>
+  <section class="panel" id="pAc"></section><section class="panel" id="pSk"></section><section class="panel" id="pTb"></section>
+  <section class="panel" id="pPerks" hidden></section></div><dialog id="dlg"></dialog>`;
+ $("#save").onclick=()=>save();$("#mine").onclick=openList;
+ $("#new").onclick=()=>{if(confirm("Start a new character? Unsaved changes will be lost.")){C=blank();curId=null;okSet=null;drawAll();say("")}};
  $("#out").onclick=()=>signOut(auth);
- el.oninput=el.onchange=h;
+ el.oninput=el.onchange=h;el.onclick=clk;
 }
 
 const opt=(a,v,ph)=>`<option value="">${ph}</option>`+(v&&!a.includes(v)?[...a,v]:a).map(x=>`<option ${x===v?"selected":""}>${esc(x)}</option>`).join("");
 function drawAll(){
  const L=lists(C.settingId);
- $("#pId").innerHTML=`<h2>Identity</h2><div class="pad g2">
-  <div><label>Campaign setting</label><select data-k="settingId">${SETTINGS.map(s=>`<option value="${s.id}" ${s.id===C.settingId?"selected":""}>${esc(s.label)}</option>`).join("")}</select></div>
-  <div><label>Character name</label><input type="text" maxlength="40" data-k="name" value="${esc(C.name)}" placeholder="Enter a name"></div>
-  <div><label>Species</label><select data-k="species">${opt(L.sp,C.species,"Select species")}</select></div>
-  <div><label>Class</label><select data-k="cls">${opt(L.cl,C.cls,"Select class")}</select></div>
-  <div><label>Background</label><input type="text" maxlength="60" data-k="background" value="${esc(C.background)}"></div></div>`;
- $("#pVit").innerHTML=`<h2>Vitals</h2><div class="pad"><div class="vit">
-  <div class="box"><span>Level</span><select data-k="level">${[...Array(20)].map((_,i)=>`<option ${C.level==i+1?"selected":""}>${i+1}</option>`).join("")}</select></div>
-  <div class="box"><span>Hit die</span><select data-k="hitDie" id="hd">${[6,8,10,12].map(d=>`<option value="${d}" ${C.hitDie==d?"selected":""}>d${d}</option>`).join("")}</select></div>
-  <div class="box"><span>Proficiency</span><b id="pb"></b></div>
-  <div class="box"><span>Max HP</span><b id="hpv"></b><input type="number" min="1" data-k="hpOverride" value="${esc(C.hpOverride)}" placeholder="Override"></div>
-  <div class="box"><span>Armor Class</span><input type="number" min="0" data-k="ac" value="${esc(C.ac)}"></div>
-  <div class="box"><span>Initiative</span><b id="ini"></b></div></div>
-  <div class="muted">Max HP uses the average of the hit die. Enter an override for homebrew classes or rolled HP.</div></div>`;
- drawAbil();
- $("#pNotes").innerHTML=`<h2>Features, spells and notes</h2><div class="pad g2">
-  ${[["features","Features and traits"],["spells","Spells"],["inventory","Inventory"],["backstory","Backstory"]].map(([k,t])=>`<div><label>${t}</label><textarea data-k="${k}">${esc(C[k])}</textarea></div>`).join("")}</div>`;
- paintPerks();
+ $("#pId").innerHTML=`<div class="pad"><div class="idrow">
+  <div class="port" id="port"></div>
+  <div class="idinfo"><input class="nm" type="text" maxlength="40" data-k="name" value="${esc(C.name)}" placeholder="Character name">
+   <div class="sub" id="idsub"></div>
+   <div class="row2"><span class="muted">XP</span><input type="text" data-k="xp" value="${esc(C.xp)}" style="width:110px" placeholder="0">
+    <span class="muted">Proficiency bonus <b id="pb"></b></span></div>
+   <div class="row2"><button class="btn ghost ${C.inspiration?"on":""}" data-act="insp">Inspiration</button><button class="btn" id="ini" data-act="none">Initiative</button><button class="btn ghost" data-act="lvl">Level up</button></div></div></div>
+  <details class="edit"><summary>Edit details</summary><div class="g2">
+   <div><label>Campaign setting</label><select data-k="settingId">${SETTINGS.map(s=>`<option value="${s.id}" ${s.id===C.settingId?"selected":""}>${esc(s.label)}</option>`).join("")}</select></div>
+   <div><label>Species</label><select data-k="species">${opt(L.sp,C.species,"Select species")}</select></div>
+   <div><label>Class</label><select data-k="cls">${opt(L.cl,C.cls,"Select class")}</select></div>
+   <div><label>Background</label><input type="text" maxlength="60" data-k="background" value="${esc(C.background)}"></div>
+   <div><label>Level</label><select data-k="level">${[...Array(20)].map((_,i)=>`<option ${C.level==i+1?"selected":""}>${i+1}</option>`).join("")}</select></div>
+   <div><label>Hit die</label><select data-k="hitDie" id="hd">${[6,8,10,12].map(d=>`<option value="${d}" ${C.hitDie==d?"selected":""}>d${d}</option>`).join("")}</select></div>
+   <div><label>Max HP override</label><input type="number" min="1" data-k="hpOverride" value="${esc(C.hpOverride)}" placeholder="Auto"></div>
+   <div><label>Portrait image URL</label><input type="text" data-k="portraitUrl" value="${esc(C.portraitUrl)}" placeholder="https://"></div></div></details></div>`;
+ $("#pHp").innerHTML=`<h2>Hit points</h2><div class="pad"><div class="hpnums">
+  <div class="hpbox"><input type="number" min="0" data-k="hpCur" id="cur"><span>Current</span></div>
+  <div class="hpbox"><b id="hpv"></b><span>Max</span></div>
+  <div class="hpbox"><input type="number" min="0" data-k="hpTemp" value="${C.hpTemp}"><span>Temp</span></div></div>
+  <div class="hbar"><i id="hbar"></i></div>
+  <div class="row2"><input type="number" min="0" id="amt" placeholder="Amount" style="width:90px"><button class="btn" data-act="dmg">Damage</button><button class="btn ghost" data-act="heal">Heal</button></div>
+  <div class="row2"><button class="btn ghost" data-act="short">Short rest</button><button class="btn ghost" data-act="long">Long rest</button><span class="muted" id="hdl"></span></div></div>`;
+ $("#pAc").innerHTML=`<h2>Armor and speed</h2><div class="pad"><div class="rowv"><label style="margin:0">Armor class</label><div class="shield"><input type="number" min="0" data-k="ac" value="${esc(C.ac)}"></div></div>
+  <div class="rowv"><label style="margin:0">Speed (ft)</label><div class="shield" style="border-radius:8px"><input type="number" min="0" data-k="speed" value="${esc(C.speed)}"></div></div></div>`;
+ $("#pSk").innerHTML=`<h2>Skills</h2><div class="pad"><div class="skl">${SK.map(([n,a],i)=>`<div class="skr"><button class="dot" id="d${i}" data-sk="${i}" title="Tap to cycle: none, proficient, expertise"></button><span>${n}<small>${a}</small></span><b id="k${i}"></b></div>`).join("")}</div></div>`;
+ drawAbil();drawTabs();paintPerks();
 }
 function drawAbil(){
- const card=a=>`<div class="stat"><span>${a}</span>${C.adv?`<input type="number" min="1" max="30" data-k="ab:${a}" value="${C.ab[a]}">`:`<select data-k="ab:${a}">${ARR.map(n=>`<option ${n===C.ab[a]?"selected":""}>${n}</option>`).join("")}</select>`}
-  <b id="m-${a}"></b><label class="chk"><input type="checkbox" data-k="saves:${a}" ${C.saves[a]?"checked":""}> Save <i id="s-${a}"></i></label></div>`;
- $("#pAb").innerHTML=`<h2>Ability scores and skills</h2><div class="pad">
-  <label class="chk" style="justify-content:flex-start"><input type="checkbox" data-k="adv" ${C.adv?"checked":""}> Advanced: enter scores freely</label>
-  <div class="abs">${AB.map(card).join("")}</div>
-  <div class="skills">${SK.map(([n,a],i)=>`<label class="sk"><input type="checkbox" data-k="skills:${n}" ${C.skills[n]?"checked":""}><span>${n} <small>${a}</small></span><b id="k${i}"></b></label>`).join("")}</div></div>`;
+ const card=a=>`<div class="ab"><h3>${a}</h3>${C.adv?`<input type="number" min="1" max="30" data-k="ab:${a}" value="${C.ab[a]}">`:`<select data-k="ab:${a}">${ARR.map(n=>`<option ${n===C.ab[a]?"selected":""}>${n}</option>`).join("")}</select>`}
+  <div class="sq" id="m-${a}"></div><div class="cap">Mod</div><button class="sq" id="s-${a}" data-sv="${a}" title="Tap to toggle save proficiency"></button><div class="cap">Save</div></div>`;
+ $("#pAb").innerHTML=`<h2>Abilities</h2><div class="pad"><label style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:.8rem;cursor:pointer"><input type="checkbox" data-k="adv" ${C.adv?"checked":""}> Advanced: enter scores freely</label>
+  <div class="abs">${AB.map(card).join("")}</div></div>`;
  refresh();
+}
+function drawTabs(){
+ $("#pTb").innerHTML=`<div class="tabs">${TABS.map(([k,t])=>`<button class="${k===tab?"on":""}" data-tab="${k}">${t}</button>`).join("")}</div>
+  <div class="pad"><textarea data-k="${tab}">${esc(C[tab])}</textarea></div>`;
 }
 function refresh(){
  const p=prof();
- $("#pb").textContent=sg(p);$("#hpv").textContent=hp();$("#ini").textContent=sg(mod(C.ab.DEX));
- AB.forEach(a=>{$("#m-"+a).textContent=sg(mod(C.ab[a]));$("#s-"+a).textContent=sg(mod(C.ab[a])+(C.saves[a]?p:0))});
- SK.forEach(([n,a],i)=>$("#k"+i).textContent=sg(mod(C.ab[a])+(C.skills[n]?p:0)));
+ $("#pb").textContent=sg(p);$("#ini").textContent="Initiative "+sg(mod(C.ab.DEX));
+ AB.forEach(a=>{$("#m-"+a).textContent=sg(mod(C.ab[a]));const s=$("#s-"+a);s.textContent=sg(mod(C.ab[a])+(C.saves[a]?p:0));s.classList.toggle("on",!!C.saves[a])});
+ SK.forEach(([n,a],i)=>{const v=+C.skills[n]||0;$("#k"+i).textContent=sg(mod(C.ab[a])+p*v);$("#d"+i).className="dot"+(v===1?" p":v===2?" e":"")});
+ $("#idsub").innerHTML=esc([C.cls&&C.cls+" "+C.level,C.species,C.background].filter(Boolean).join(" · ")||"Open Edit details to choose a class, species and background.");
+ const pt=$("#port");pt.innerHTML=(C.portraitUrl?`<img src="${esc(C.portraitUrl)}" alt="" onerror="this.remove()">`:esc((C.name.trim()[0]||"?").toUpperCase()))+`<div class="lvl">${C.level}</div>`;
+ hpPaint();
+}
+function hpPaint(){
+ const m=maxHp(),c=curHp();
+ $("#hpv").textContent=m;$("#cur").value=c;$("#hbar").style.width=Math.min(100,100*c/m)+"%";
+ $("#hdl").textContent=`Hit dice d${C.hitDie}: ${Math.max(0,C.level-C.hdSpent)} / ${C.level}`;
+}
+function hpDo(k){
+ const n=Math.max(0,Math.floor(+$("#amt").value||0)),m=maxHp();let c=curHp();
+ if(k==="dmg"){const a=Math.min(C.hpTemp,n);C.hpTemp-=a;c=Math.max(0,c-(n-a));const t=$("[data-k=hpTemp]");if(t)t.value=C.hpTemp}
+ if(k==="heal")c=Math.min(m,c+n);
+ if(k==="long"){c=m;C.hdSpent=Math.max(0,C.hdSpent-Math.max(1,Math.floor(C.level/2)))}
+ if(k==="short"){if(C.hdSpent>=C.level)return say("No hit dice left to spend.");C.hdSpent++;c=Math.min(m,c+Math.max(0,Math.floor(C.hitDie/2)+1+mod(C.ab.CON)));say("Spent one hit die (average roll).")}
+ C.hpCur=c;$("#amt").value="";hpPaint();dirty();
+}
+function clk(e){
+ const b=e.target.closest("[data-tab],[data-sv],[data-sk],[data-act]");if(!b)return;const d=b.dataset;
+ if(d.tab){tab=d.tab;drawTabs();return}
+ if(d.sv){C.saves[d.sv]=!C.saves[d.sv];refresh();dirty();return}
+ if(d.sk){const n=SK[d.sk][0];C.skills[n]=((+C.skills[n]||0)+1)%3;refresh();dirty();return}
+ if(d.act==="insp"){C.inspiration=!C.inspiration;b.classList.toggle("on",C.inspiration);dirty()}
+ if(d.act==="lvl"&&C.level<20){C.level++;drawAll();dirty()}
+ if(["dmg","heal","short","long"].includes(d.act))hpDo(d.act);
 }
 function h(e){
  const t=e.target,k=t.dataset.k;if(!k)return;
  if(k==="adv"){
-  if(!t.checked&&[...Object.values(C.ab)].sort((a,b)=>a-b).join()!==[...ARR].sort((a,b)=>a-b).join()){
+  if(!t.checked&&Object.values(C.ab).sort((a,b)=>a-b).join()!==[...ARR].sort((a,b)=>a-b).join()){
    if(!confirm("Switching back to the standard array resets your ability scores. Continue?")){t.checked=true;return}
    AB.forEach((a,i)=>C.ab[a]=ARR[i]);
   }
-  C.adv=t.checked;drawAbil();return;
+  C.adv=t.checked;drawAbil();dirty();return;
  }
- if(t.type==="checkbox"){const[g,i]=k.split(":");C[g][i]=t.checked;refresh();return}
  if(k.startsWith("ab:")){
-  const a=k.slice(3);let v=Math.min(30,Math.max(1,+t.value||10));
-  if(!C.adv){const o=AB.find(x=>x!==a&&C.ab[x]===v);if(o)C.ab[o]=C.ab[a];C.ab[a]=v;drawAbil();return}
-  C.ab[a]=v;refresh();return;
+  const a=k.slice(3),v=Math.min(30,Math.max(1,+t.value||10));
+  if(!C.adv){const o=AB.find(x=>x!==a&&C.ab[x]===v);if(o)C.ab[o]=C.ab[a];C.ab[a]=v;drawAbil()}
+  else{C.ab[a]=v;refresh()}
+  dirty();return;
  }
- C[k]=["level","hitDie","ac"].includes(k)?(+t.value||0):t.value;
- if(k==="settingId"){drawAll();return}
+ if(k==="hpCur")C.hpCur=t.value===""?null:Math.max(0,+t.value);
+ else C[k]=["level","hitDie","ac","speed","hpTemp"].includes(k)?(+t.value||0):t.value;
+ if(k==="settingId"){drawAll();dirty();return}
  if(k==="cls"&&HIT[t.value]){C.hitDie=HIT[t.value];$("#hd").value=C.hitDie}
- refresh();
+ if(k==="level")C.hdSpent=Math.min(C.hdSpent,C.level);
+ if(!["xp","ac","speed","hpTemp","hpCur"].includes(k)&&!TABS.some(x=>x[0]===k))refresh();
+ else if(k==="hpCur")hpPaint();
  if(["name","species","cls"].includes(k))paintPerks();
+ dirty();
 }
 function paintPerks(){
  const p=$("#pPerks");if(!p)return;
+ $("#pTb").classList.toggle("wide",C.settingId!==OSSYRA);
  if(C.settingId!==OSSYRA){p.hidden=true;return}
  p.hidden=false;
  const pn=id=>id.split("-").map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" ");
@@ -184,29 +282,29 @@ function paintPerks(){
 }
 
 const myList=async()=>{const s=await getDocs(query(collection(db,"dndCharacters"),where("ownerUid","==",user.uid)));return cache=s.docs.map(d=>({id:d.id,...d.data()}))};
-async function save(){
- if(!C.name.trim())return say("Enter a character name before saving.");
- say("Saving…");
+async function save(quiet){
+ if(!C.name.trim())return quiet?0:say("Enter a character name before saving.");
+ say(quiet?"":"Saving…");
  try{
-  if(C.settingId===OSSYRA){
+  if(C.settingId===OSSYRA&&okSet!==OSSYRA){
    const o=(await myList()).find(c=>c.id!==curId&&c.settingId===OSSYRA);
    if(o)return say(`You already have an Ossyra character (${o.name}). Each account can have one for now.`);
   }
-  const data={...C,name:C.name.trim(),ownerUid:user.uid,schemaVersion:1,updatedAt:serverTimestamp()};
+  const data={...C,name:C.name.trim(),ownerUid:user.uid,schemaVersion:2,updatedAt:serverTimestamp()};
   if(curId)await setDoc(doc(db,"dndCharacters",curId),data);
   else curId=(await addDoc(collection(db,"dndCharacters"),data)).id;
-  say("Saved.");
+  okSet=C.settingId;say(quiet?"Autosaved.":"Saved. Changes now autosave.");
  }catch(e){say("Could not save: "+e.message)}
 }
 async function openList(){
  const d=$("#dlg");
- d.innerHTML=`<h2>My characters</h2><div class="pad" id="lst">Loading…</div><div class="pad"><button class="btn ghost" id="cls">Close</button></div>`;
+ d.innerHTML=`<h2 style="padding:10px 14px;color:var(--gold)">My characters</h2><div class="pad" id="lst">Loading…</div><div class="pad"><button class="btn ghost" id="cls">Close</button></div>`;
  d.showModal();$("#cls").onclick=()=>d.close();
  $("#lst").onclick=async e=>{
   const b=e.target.closest("button[data-a]");if(!b)return;
   const c=cache.find(x=>x.id===b.dataset.id);if(!c)return;
   try{
-   if(b.dataset.a==="load"){C={...blank(),...c};delete C.id;curId=c.id;drawAll();d.close();say("Loaded "+(c.name||"character")+".");return}
+   if(b.dataset.a==="load"){C={...blank(),...c};delete C.id;curId=c.id;okSet=c.settingId;drawAll();d.close();say("Loaded "+(c.name||"character")+".");return}
    if(b.dataset.a==="dup"){
     const {id,...copy}=c;copy.name=(c.name||"Unnamed")+" (copy)";copy.updatedAt=serverTimestamp();
     if(copy.settingId===OSSYRA){copy.settingId="";say("The copy has no setting, because each account can have one Ossyra character.")}
