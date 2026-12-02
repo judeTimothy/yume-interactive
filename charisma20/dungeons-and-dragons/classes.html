@@ -103,9 +103,9 @@ a{color:inherit;text-decoration:none}
 .lc:hover .go,.lc:focus-visible .go{transform:none}
 @media(hover:none){.go{transform:none;background:rgba(197,49,49,.9)}}
 
-.lc[data-ext] .gl{display:none}
-body.member .lc[data-ext] .gl{display:inline}
-body.member .lc[data-ext] .gx{display:none}
+.lc[data-ext] .go-l{display:none}
+body.member .lc[data-ext] .go-l{display:inline}
+body.member .lc[data-ext] .go-x{display:none}
   
 .none{display:none;text-align:center;padding:50px 0;font:800 1.4rem 'Cinzel',serif;color:var(--mute)}
 .none small{display:block;font:400 .95rem 'Roboto Condensed',sans-serif;margin-top:6px}
@@ -164,7 +164,7 @@ const card=(c,g)=>`<a class="lc" id="${c.slug}" style="--c:${c.color}" href="${c
   <div class="stat"><b>Primary Ability:</b> ${esc(c.primary)}<br><b>Hit Point Die:</b> ${esc(c.hd)}<br><b>Saves:</b> ${esc(c.saves)}</div>`
   :`<p>Full breakdown coming soon.</p>`}
  </div>
- <div class="go"><span class="gl">View ${esc(c.name)} Details &rarr;</span>${c.link?`<span class="gx">View on D&amp;D Beyond &nearr;</span>`:""}</div></a>`;
+ <div class="go"><span class="go-l">View ${esc(c.name)} Details &rarr;</span>${c.link?`<span class="go-x">View on D&amp;D Beyond &nearr;</span>`:""}</div></a>`;
 
 $("#groups").innerHTML=GROUPS.map(g=>{
  const list=C20_CLASSES.filter(c=>c.group===g.id);
