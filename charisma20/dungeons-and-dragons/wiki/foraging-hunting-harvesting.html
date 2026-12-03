@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foraging, Hunting &amp; Harvesting | Charisma20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../detail.css">
+</head>
+<body>
+<script src="/charisma20/charisma20-header.js" data-title="Foraging, Hunting &amp; Harvesting"></script>
+<div id="app"></div>
+<script>
+// Helpers: T = table, R = run-in header paragraph
+const T=(h,r)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const R=(t,x)=>`<p><b><i>${t}.</i></b> ${x}</p>`;
+const ENV=["Abundant","Normal","Sparse","Harsh","Barren","Unnatural"];
+const DISC=["Common Forage","Fresh Water and Local Resources","Useful Ingredients and Materials","Uncommon Resources and Trivial Hunts","Opportunity Hunts","Wildlife Signs"];
+window.C20_PAGE=
+{
+ kind:"wiki",
+ slug:"foraging-hunting-harvesting",
+ name:"Foraging, Hunting & Harvesting",
+ category:"Rules",
+ color:"#5b8a3c",
+ intro:[
+  "The wilderness provides food, useful materials, and opportunities for discovery. Your party can search its surroundings for resources, hunt creatures for their meat and other materials, and harvest a quarry after a successful Hunt. These activities help you prepare for long journeys and gather materials for crafting and other purposes."
+ ],
+ sections:[
+  ["Environmental Checks",
+   `<p>An Environmental Check is the party’s collective search of its surroundings for food, water, useful materials, and signs of wildlife. The party makes one cumulative check using either Wisdom (Survival) or Intelligence (Investigation), choosing the skill that fits its approach.</p>
+    <p>Each participating character makes an ability check with the chosen skill. Add the results together to get the party’s cumulative result, and compare that total to the DC thresholds for the environment (see Environmental Discoveries). The party finds every discovery whose threshold the total meets or exceeds.</p>
+    <p>The party can make one Environmental Check per journey, or one during downtime before a Short Rest or Long Rest. The party chooses when to make it.</p>
+    <p>The party must travel at a Slow or Normal pace to make an Environmental Check. It can’t make one while traveling at a Fast pace, during a forced march, or through dangerous terrain that demands its full attention. The DM can allow a search without slowing travel when the surroundings are familiar, safe, or particularly abundant.</p>
+    <p>The DM decides which resources and creatures are present in a location. You can search the same area again, but the DM can raise the DC when the party has already searched there. Resources don’t replenish just because you search again.</p>`,
+   [
+    ["Base Foraging Yield",
+     `<p>The party gains Food Points (FP) from the environment without making a check, provided the resources are accessible and haven’t been depleted. PB is your Proficiency Bonus.</p>`
+     +T(["Environment","Terrain","Base Yield"],[
+      ["Abundant","Lush forests, fertile plains, riverbanks","2d6 + PB FP"],
+      ["Normal","Common woodlands, grasslands, coasts","1d8 + PB FP"],
+      ["Sparse","Hills, swamps, sparse forests","1d6 + PB FP"],
+      ["Harsh","Mountains, badlands, deep caves","1d4 + PB FP"],
+      ["Barren","Deserts, tundras, wastelands","No guaranteed yield"],
+      ["Unnatural","Blighted, cursed, or otherwise unnatural lands","No guaranteed yield"]])
+     +`<p>The DM can reduce or eliminate the base yield when resources are depleted, inaccessible, or otherwise unavailable, and can increase it in particularly abundant locations.</p>`],
+    ["Environmental Discoveries",
+     `<p>Each environment has its own cumulative DC thresholds. Meeting a threshold reveals that discovery and every discovery with a lower threshold.</p>`
+     +T(["Discovery","What the Party Finds"],[
+      ["Common Forage","Common edible plants and other readily available food sources"],
+      ["Fresh Water and Local Resources","Sources of fresh water and useful resources in the surrounding area"],
+      ["Useful Ingredients and Materials","Ingredients, plants, and materials with practical or culinary uses"],
+      ["Uncommon Resources","Less common food sources; also reveals Trivial Hunts"],
+      ["Opportunity Hunts","Wildlife that can be taken with a single decisive attack"],
+      ["Wildlife Signs","Evidence of nearby creatures, revealing possible Full Hunts or signs that the party is being Hunted"]])
+     +`<p><b><i>Cumulative DCs.</i></b> Find the column for the environment you’re searching.</p>`
+     +T(["Discovery",...ENV],DISC.map((n,i)=>[n,...ENV.map((_,j)=>i==5&&j==5?"80+":40+4*(i+j))]))],
+    ["Suggested Full Hunt Quarry",
+     `<p>These creature types are suggestions for Full Hunts. The DM decides which creatures are actually present, and the party can suggest quarry when the DM hasn’t already decided.</p>`
+     +T(["Environment","Creature Types"],[
+      ["Abundant","Beasts, Fey, Plants, and Monstrosities"],
+      ["Normal","Beasts, Fey, Monstrosities, and Dragons"],
+      ["Sparse","Beasts, Fey, Plants, Monstrosities, Oozes, and Aberrations"],
+      ["Harsh","Beasts, Dragons, Giants, Elementals, Monstrosities, and Aberrations"],
+      ["Barren","Beasts, Dragons, Elementals, Giants, Monstrosities, and Undead"],
+      ["Unnatural","Aberrations, Undead, Fiends, Oozes, Monstrosities, and Plants"]])]
+   ]],
+  ["Hunting",
+   `<p>Hunting is the process of locating and then capturing or killing wildlife for its harvestable materials. Environmental Checks reveal Hunts, which come in three kinds: Trivial, Opportunity, and Full.</p>`,
+   [
+    ["Trivial Hunts",
+     `<p>A Trivial Hunt involves a small or easily caught creature, such as a squirrel, frog, or chicken. The party makes one check against the creature’s Hunt DC. On a success, the party catches the creature and can harvest its normal materials. On a failure, the creature escapes.</p>`],
+    ["Opportunity Hunts",
+     `<p>An Opportunity Hunt involves a creature the party can take with one decisive attack, such as a deer, goat, cow, or boar. The party makes one attack against the creature, usually with a ranged weapon. On a hit, the attack kills or Incapacitates the creature, and the party can harvest it. On a miss, the creature is spooked and escapes.</p>
+      <p>An Opportunity Hunt doesn’t call for Initiative or begin combat. Extra Attack and similar features don’t grant additional attempts.</p>`],
+    ["Full Hunts",
+     `<p>A Full Hunt is a complete hunting encounter that can involve tracking, investigation, observation, and combat. Wildlife Signs can reveal a Full Hunt, or reveal that something is hunting the party instead.</p>
+      <p>A Full Hunt begins when the party finds its quarry. The DM describes the creature’s surroundings, behavior, and condition, and the party decides how to proceed.</p>
+      <p>If the creature is unaware of the party, asleep, or Incapacitated, the party can attack first (an unaware creature is Surprised and has Disadvantage on its Initiative roll), withdraw, or observe it. If the creature is alert, the party can confront it, flee, pursue it, or try something else.</p>`],
+    ["Tracking",
+     `<p>Tracking lets the party follow a creature by examining the evidence it leaves behind, such as footprints, broken branches, disturbed vegetation, droppings, fur, feathers, blood, and territorial markings.</p>
+      <p>A character can make a Wisdom (Survival) check to follow a creature’s trail. The DM sets the DC based on the trail’s age, the terrain, the weather, the creature’s size and behavior, and any concealment or disturbances. On a failed check, the party might lose the trail, follow it the wrong way, or spend extra time searching. Other ability checks and tool proficiencies can help examine evidence or identify the creature responsible.</p>
+      <p>Tracking is part of a Full Hunt. Discovering Wildlife Signs doesn’t reveal where a creature is.</p>`]
+   ]],
+  ["Harvesting",
+   `<p>Harvesting lets the party recover useful materials from a creature it has killed or Incapacitated. Each creature has a harvesting table based on its anatomy, listing the materials available from it and the cumulative DC thresholds for recovering them.</p>`,
+   [
+    ["Creature Type Materials",
+     `<p>Every creature has baseline materials set by its creature type, and its anatomy determines what else it can provide. A creature’s harvesting table includes only materials its anatomy actually has, so two creatures of the same type can have different tables.</p>`
+     +T(["Creature Type","Baseline Materials"],[
+      ["Beast","Meat, Hide, Bones"],["Dragon","Meat, Hide or Scales, Bones, Potent Essence"],["Aberration","Meat, Bones, Potent Essence"],
+      ["Monstrosity","Meat, Hide, Bones"],["Plant","Fibers, Sap, Seeds"],["Undead","Bones or other remains, if applicable"],
+      ["Construct","Scrap"],["Elemental","Potent Essence"],["Fiend","Potent Essence"],["Celestial","Potent Essence"],
+      ["Fey","Natural materials and Potent Essence, if applicable"],["Giant","Meat, Hide, Bones"],["Ooze","Potent Essence"],["Humanoid","Meat, Hide, Bones"]])
+     +`<p><b><i>Potent Essence.</i></b> This covers magical essence, elemental residue, infernal or celestial remains, alchemical residue, and any other unusual remains that no other material fits.</p>`],
+    ["Harvesting Yield",
+     `<p>A creature’s size determines how many harvest units it provides.</p>`
+     +T(["Creature Size","Harvest Yield"],[
+      ["Tiny","1 vial of blood or another bodily fluid"],
+      ["Small","Half the number of available material types (round down)"],
+      ["Medium","1 harvest unit of each available material type"],
+      ["Large","2d4 harvest units"],["Huge","5d4 harvest units"],["Gargantuan","10d4 harvest units"]])
+     +`<p>For a Large, Huge, or Gargantuan creature, roll the listed d4s. The total is the creature’s harvest pool, and the party divides those units among the creature’s available materials. For example, a Huge Beast whose roll totals 16 could provide 5 Meat, 5 Bones, and 6 Hide.</p>`],
+    ["Harvesting Checks",
+     `<p>Tiny, Small, and Medium creatures require no harvesting rolls. A Large creature requires 2 harvesting rolls, a Huge creature 5, and a Gargantuan creature 10. Each roll adds to a cumulative total. A character can add their Proficiency Bonus to that total only once per creature.</p>
+      <p>The cumulative total determines the base yield and any additional yields from higher thresholds in the creature’s harvesting table. These thresholds are separate from the harvest dice for the creature’s size.</p>
+      <p>A harvesting table lists its materials in a fixed extraction order, and the party follows that order. Players don’t choose it. For example, a table might look like this:</p>`
+     +T(["Material","Cumulative DC"],[
+      ["Eyes","15"],["Additional Scales, up to the number available","17"],["Additional Teeth, up to the number available","19"],
+      ["Additional Claws, up to the number available","20"],["Potent Essence","30"],["Fat","35"]])
+     +`<p>The creature’s anatomy determines which entries appear in its table and how many of each material are available.</p>`],
+    ["Meat Quality",
+     `<p>The quality of harvested Meat determines its FP value. Each creature has a maximum Meat Quality, which the DM sets based on the creature’s diet, habitat, age, magical nature, and circumstances.</p>`
+     +T(["Quality","FP Multiplier"],[["Common","×1"],["Good","×2"],["Excellent","×4"],["Exceptional","×8"],["Premium","×20"]])
+     +`<p>Multiply the Meat’s harvest units by the quality multiplier to get its FP value. For example, 5 harvest units of Good Meat provide 10 FP.</p>`],
+    ["Material Degradation",
+     `<p>Damage dealt to a creature during a Hunt can damage or destroy its harvestable materials. Track each instance of damage during the Hunt.</p>
+      <p>Fire and Cold damage reduce the affected materials by 1 yield per hit, to a minimum of 1. Every other damage type applies its effect only once per creature per Hunt, no matter how many times the creature takes that damage. Different damage types stack when they affect the same material.</p>
+      <p>Apply degradation in this order: (1) Fire, Cold, Lightning, Poison, Radiant, Thunder, and Psychic; (2) Acid; (3) Necrotic; (4) Force.</p>`
+     +T(["Damage Type","Affected Materials","Effect"],[
+      ["Fire","Meat, Hide, Organs, Fibers, Seeds","Reduces each affected material’s yield by 1 per hit, to a minimum of 1."],
+      ["Cold","Meat, Organs, Sap","Reduces each affected material’s yield by 1 per hit, to a minimum of 1."],
+      ["Acid","Meat, Hide, Organs, Fibers, Seeds, Sap","Halves each affected material’s yield (round down). This can reduce a yield to 0."],
+      ["Lightning","Organs, Sap, Potent Essence","Halves each affected material’s yield (round up), to a minimum of 1."],
+      ["Necrotic","Meat, Hide, Organs, Bones, Fibers, Sap, Seeds","Reduces each affected material’s yield to 0."],
+      ["Radiant","Meat, Organs, Potent Essence","Converts each affected material into its Radiant variant."],
+      ["Poison","Meat, Organs","Converts each affected material into its Poisoned variant."],
+      ["Psychic","None","No effect on harvesting yields."],
+      ["Thunder","Organs, Bones, Scrap","Halves each affected material’s yield (round up), to a minimum of 1."],
+      ["Force","All materials in the creature’s harvesting table","Reduces every listed material’s yield to 0."]])
+     +`<p>A material reduced to 0 provides no yield. Radiant and Poisoned materials keep their identity but gain the properties of their variant.</p>`]
+   ]]
+ ]
+}
+;
+</script>
+<script src="../wiki.js"></script>
+</body>
+</html>
