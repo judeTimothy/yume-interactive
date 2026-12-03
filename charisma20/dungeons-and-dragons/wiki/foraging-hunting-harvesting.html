@@ -18,7 +18,7 @@ const T=(h,r)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).jo
 const R=(t,x)=>`<p><b><i>${t}.</i></b> ${x}</p>`;
 const ENV=["Abundant","Normal","Sparse","Harsh","Barren","Unnatural"];
 const DISC=["Common Forage","Fresh Water and Local Resources","Useful Ingredients and Materials","Uncommon Resources and Trivial Hunts","Opportunity Hunts","Wildlife Signs"];
-// Extra anatomy: [material, DC per harvesting roll, found on]. Cumulative DC = value x number of rolls.
+// Extra anatomy: [material, DC per harvesting roll, found on]. Cumulative DC = value x 2 (Large), x 4 (Huge), or x 6 (Gargantuan).
 const X=[
  ["Fur",11,"Furred creatures"],["Hair",11,"Creatures with hair or a mane"],
  ["Feathers",12,"Feathered creatures"],["Husk",12,"Creatures with a dry, fibrous outer layer"],
@@ -123,7 +123,7 @@ window.C20_PAGE=
     ["Extra Anatomy",
      `<p>Large or larger creatures can provide extra anatomy beyond their baseline materials. The party can harvest an entry once its cumulative total meets or exceeds the DC for the creature’s size.</p>
       <p>Every creature uses this table. Skip any entry the creature doesn’t have. Entries marked Additional give more of a material the creature already provides as a baseline material. The DM decides how many of each part the creature has and can add a row for unusual anatomy. The party harvests from the lowest DC to the highest, and players don’t choose the order.</p>`
-     +T(["Material","Large (2 rolls)","Huge (5 rolls)","Gargantuan (10 rolls)","Found On"],X.map(([n,r,f])=>[n,r*2,r*5,r*10,f]))],
+     +T(["Material","Large (2 rolls)","Huge (5 rolls)","Gargantuan (10 rolls)","Found On"],X.map(([n,r,f])=>[n,r*2,r*4,r*6,f]))],
     ["Meat Quality",
      `<p>The quality of harvested Meat determines its FP value. Each creature has a maximum Meat Quality, which the DM sets based on the creature’s diet, habitat, age, magical nature, and circumstances. Its Meat starts at that quality, and Material Degradation can then lower it.</p>`
      +T(["Quality","FP Multiplier"],[["Common","×1"],["Good","×2"],["Excellent","×4"],["Exceptional","×8"],["Premium","×20"]])
@@ -137,12 +137,12 @@ window.C20_PAGE=
       ["Cold","Meat, Organs, Sap, Eyes, Wing Membrane","Reduces each affected material’s yield by 1 per hit, to a minimum of 1."],
       ["Acid","Meat, Hide, Organs, Fibers, Seeds, Sap, Fur, Hair, Feathers, Husk, Wing Membrane, Eyes, Fat, Poison Sac, Fire Sac","Halves each affected material’s yield (round down). This can reduce a yield to 0."],
       ["Lightning","Organs, Sap, Potent Essence, Eyes","Halves each affected material’s yield (round up), to a minimum of 1."],
-      ["Necrotic","Meat, Hide, Organs, Bones, Fibers, Sap, Seeds, Fur, Hair, Feathers, Husk, Eyes, Fat, Finger, Appendage, Wing Membrane, Horns, Teeth, Claws, Fangs","Reduces each affected material’s yield to 0."],
+      ["Necrotic","Meat, Hide, Organs, Bones, Fibers, Sap, Seeds, Fur, Hair, Feathers, Husk, Eyes, Fat, Finger, Appendage, Wing Membrane, Horns, Teeth, Claws, Fangs","Halves each affected material’s yield (round down). This can reduce a yield to 0."],
       ["Radiant","Meat, Organs, Potent Essence, Eyes, Fat","Gives each affected material its Radiant variant."],
       ["Poison","Meat, Organs, Fat","Gives each affected material its Poisoned variant."],
       ["Psychic","None","No effect on harvesting yields."],
       ["Thunder","Organs, Bones, Scrap, Eyes, Horns, Teeth, Fangs, Shell, Carapace","Halves each affected material’s yield (round up), to a minimum of 1."],
-      ["Force","All of the creature’s materials","Reduces every material’s yield to 0."]])
+      ["Force","All of the creature’s materials","Halves every material’s yield (round down). This can reduce a yield to 0."]])
      +`<p>A material reduced to 0 provides no yield. Radiant and Poisoned materials keep their identity but gain the properties of their variant, and a material that has both has the properties of both.</p>`]
    ]]
  ]
