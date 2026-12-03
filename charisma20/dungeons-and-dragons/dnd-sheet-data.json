@@ -1,0 +1,1058 @@
+{
+ "meta": {"name": "dnd-sheet-data","version": 2,"edition": "2024","note": "Names and levels only; no book text. Add Ossyra classes with the same shape and a setting id."},
+ "classes": [
+  {
+   "id": "barbarian",
+   "name": "Barbarian",
+   "source": "PHB 2024",
+   "hitDie": 12,
+   "saves": [
+    "STR",
+    "CON"
+   ],
+   "primary": [
+    "STR"
+   ],
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Animal Handling",
+     "Athletics",
+     "Intimidation",
+     "Nature",
+     "Perception",
+     "Survival"
+    ]
+   },
+   "armor": [
+    "Light",
+    "Medium",
+    "Shield"
+   ],
+   "weapons": [
+    "Simple",
+    "Martial"
+   ],
+   "spellcasting": null,
+   "subclassLevel": 3,
+   "acFeat": "barb",
+   "subclasses": [
+    {"id": "path-of-the-berserker","name": "Path of the Berserker","source": "PHB 2024"},
+    {"id": "path-of-the-wild-heart","name": "Path of the Wild Heart","source": "PHB 2024"},
+    {"id": "path-of-the-world-tree","name": "Path of the World Tree","source": "PHB 2024"},
+    {"id": "path-of-the-zealot","name": "Path of the Zealot","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Rage"},
+    {"level": 1,"name": "Unarmored Defense"},
+    {"level": 1,"name": "Weapon Mastery"},
+    {"level": 2,"name": "Danger Sense"},
+    {"level": 2,"name": "Reckless Attack"},
+    {"level": 3,"name": "Barbarian Subclass","subclass": true},
+    {"level": 3,"name": "Primal Knowledge"},
+    {"level": 4,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 5,"name": "Extra Attack"},
+    {"level": 5,"name": "Fast Movement"},
+    {"level": 6,"name": "Subclass Feature","subclass": true},
+    {"level": 7,"name": "Feral Instinct"},
+    {"level": 7,"name": "Instinctive Pounce"},
+    {"level": 8,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 9,"name": "Brutal Strike"},
+    {"level": 10,"name": "Subclass Feature","subclass": true},
+    {"level": 11,"name": "Relentless Rage"},
+    {"level": 12,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 13,"name": "Improved Brutal Strike"},
+    {"level": 14,"name": "Subclass Feature","subclass": true},
+    {"level": 15,"name": "Persistent Rage"},
+    {"level": 16,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 17,"name": "Improved Brutal Strike"},
+    {"level": 18,"name": "Indomitable Might"},
+    {"level": 19,"name": "Epic Boon","cat": "Other"},
+    {"level": 20,"name": "Primal Champion"}
+   ]
+  },
+  {
+   "id": "bard",
+   "name": "Bard",
+   "source": "PHB 2024",
+   "hitDie": 8,
+   "saves": [
+    "DEX",
+    "CHA"
+   ],
+   "primary": [
+    "CHA"
+   ],
+   "skills": {
+    "choose": 3,
+    "from": [
+     "Acrobatics",
+     "Animal Handling",
+     "Arcana",
+     "Athletics",
+     "Deception",
+     "History",
+     "Insight",
+     "Intimidation",
+     "Investigation",
+     "Medicine",
+     "Nature",
+     "Perception",
+     "Performance",
+     "Persuasion",
+     "Religion",
+     "Sleight of Hand",
+     "Stealth",
+     "Survival"
+    ]
+   },
+   "armor": [
+    "Light"
+   ],
+   "weapons": [
+    "Simple"
+   ],
+   "spellcasting": {"type": "full","ability": "CHA"},
+   "subclassLevel": 3,
+   "subclasses": [
+    {"id": "college-of-dance","name": "College of Dance","source": "PHB 2024","acFeat": "dance"},
+    {"id": "college-of-glamour","name": "College of Glamour","source": "PHB 2024"},
+    {"id": "college-of-lore","name": "College of Lore","source": "PHB 2024"},
+    {"id": "college-of-valor","name": "College of Valor","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Bardic Inspiration"},
+    {"level": 1,"name": "Spellcasting"},
+    {"level": 2,"name": "Expertise"},
+    {"level": 2,"name": "Jack of All Trades"},
+    {"level": 3,"name": "Bard Subclass","subclass": true},
+    {"level": 4,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 5,"name": "Font of Inspiration"},
+    {"level": 6,"name": "Subclass Feature","subclass": true},
+    {"level": 7,"name": "Countercharm"},
+    {"level": 8,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 9,"name": "Expertise"},
+    {"level": 10,"name": "Magical Secrets"},
+    {"level": 12,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 14,"name": "Subclass Feature","subclass": true},
+    {"level": 16,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 18,"name": "Superior Inspiration"},
+    {"level": 19,"name": "Epic Boon","cat": "Other"},
+    {"level": 20,"name": "Words of Creation"}
+   ]
+  },
+  {
+   "id": "cleric",
+   "name": "Cleric",
+   "source": "PHB 2024",
+   "hitDie": 8,
+   "saves": [
+    "WIS",
+    "CHA"
+   ],
+   "primary": [
+    "WIS"
+   ],
+   "skills": {
+    "choose": 2,
+    "from": [
+     "History",
+     "Insight",
+     "Medicine",
+     "Persuasion",
+     "Religion"
+    ]
+   },
+   "armor": [
+    "Light",
+    "Medium",
+    "Shield"
+   ],
+   "weapons": [
+    "Simple"
+   ],
+   "spellcasting": {"type": "full","ability": "WIS"},
+   "subclassLevel": 3,
+   "subclasses": [
+    {"id": "life-domain","name": "Life Domain","source": "PHB 2024"},
+    {"id": "light-domain","name": "Light Domain","source": "PHB 2024"},
+    {"id": "trickery-domain","name": "Trickery Domain","source": "PHB 2024"},
+    {"id": "war-domain","name": "War Domain","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Spellcasting"},
+    {"level": 1,"name": "Divine Order"},
+    {"level": 2,"name": "Channel Divinity"},
+    {"level": 3,"name": "Cleric Subclass","subclass": true},
+    {"level": 4,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 5,"name": "Sear Undead"},
+    {"level": 6,"name": "Subclass Feature","subclass": true},
+    {"level": 7,"name": "Blessed Strikes"},
+    {"level": 8,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 10,"name": "Divine Intervention"},
+    {"level": 12,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 14,"name": "Improved Blessed Strikes"},
+    {"level": 16,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 17,"name": "Subclass Feature","subclass": true},
+    {"level": 19,"name": "Epic Boon","cat": "Other"},
+    {"level": 20,"name": "Greater Divine Intervention"}
+   ]
+  },
+  {
+   "id": "druid",
+   "name": "Druid",
+   "source": "PHB 2024",
+   "hitDie": 8,
+   "saves": [
+    "INT",
+    "WIS"
+   ],
+   "primary": [
+    "WIS"
+   ],
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Animal Handling",
+     "Arcana",
+     "Insight",
+     "Medicine",
+     "Nature",
+     "Perception",
+     "Religion",
+     "Survival"
+    ]
+   },
+   "armor": [
+    "Light",
+    "Shield"
+   ],
+   "weapons": [
+    "Simple"
+   ],
+   "spellcasting": {"type": "full","ability": "WIS"},
+   "subclassLevel": 3,
+   "subclasses": [
+    {"id": "circle-of-the-land","name": "Circle of the Land","source": "PHB 2024"},
+    {"id": "circle-of-the-moon","name": "Circle of the Moon","source": "PHB 2024"},
+    {"id": "circle-of-the-sea","name": "Circle of the Sea","source": "PHB 2024"},
+    {"id": "circle-of-the-stars","name": "Circle of the Stars","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Spellcasting"},
+    {"level": 1,"name": "Druidic"},
+    {"level": 1,"name": "Primal Order"},
+    {"level": 2,"name": "Wild Shape"},
+    {"level": 2,"name": "Wild Companion"},
+    {"level": 3,"name": "Druid Subclass","subclass": true},
+    {"level": 4,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 5,"name": "Wild Resurgence"},
+    {"level": 6,"name": "Subclass Feature","subclass": true},
+    {"level": 7,"name": "Elemental Fury"},
+    {"level": 8,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 10,"name": "Subclass Feature","subclass": true},
+    {"level": 12,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 14,"name": "Subclass Feature","subclass": true},
+    {"level": 15,"name": "Improved Elemental Fury"},
+    {"level": 16,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 18,"name": "Beast Spells"},
+    {"level": 19,"name": "Epic Boon","cat": "Other"},
+    {"level": 20,"name": "Archdruid"}
+   ]
+  },
+  {
+   "id": "fighter",
+   "name": "Fighter",
+   "source": "PHB 2024",
+   "hitDie": 10,
+   "saves": [
+    "STR",
+    "CON"
+   ],
+   "primary": [
+    "STR",
+    "DEX"
+   ],
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Acrobatics",
+     "Animal Handling",
+     "Athletics",
+     "History",
+     "Insight",
+     "Intimidation",
+     "Persuasion",
+     "Perception",
+     "Survival"
+    ]
+   },
+   "armor": [
+    "Light",
+    "Medium",
+    "Heavy",
+    "Shield"
+   ],
+   "weapons": [
+    "Simple",
+    "Martial"
+   ],
+   "spellcasting": null,
+   "subclassLevel": 3,
+   "subclasses": [
+    {"id": "battle-master","name": "Battle Master","source": "PHB 2024"},
+    {"id": "champion","name": "Champion","source": "PHB 2024"},
+    {
+     "id": "eldritch-knight",
+     "name": "Eldritch Knight",
+     "source": "PHB 2024",
+     "spellcasting": {"type": "third","ability": "INT"}
+    },
+    {"id": "psi-warrior","name": "Psi Warrior","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Fighting Style"},
+    {"level": 1,"name": "Second Wind"},
+    {"level": 1,"name": "Weapon Mastery"},
+    {"level": 2,"name": "Action Surge"},
+    {"level": 2,"name": "Tactical Mind"},
+    {"level": 3,"name": "Fighter Subclass","subclass": true},
+    {"level": 4,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 5,"name": "Extra Attack"},
+    {"level": 5,"name": "Tactical Shift"},
+    {"level": 6,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 7,"name": "Subclass Feature","subclass": true},
+    {"level": 8,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 9,"name": "Indomitable"},
+    {"level": 9,"name": "Tactical Master"},
+    {"level": 10,"name": "Subclass Feature","subclass": true},
+    {"level": 11,"name": "Two Extra Attacks"},
+    {"level": 12,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 13,"name": "Studied Attacks"},
+    {"level": 14,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 15,"name": "Subclass Feature","subclass": true},
+    {"level": 16,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 18,"name": "Subclass Feature","subclass": true},
+    {"level": 19,"name": "Epic Boon","cat": "Other"},
+    {"level": 20,"name": "Three Extra Attacks"}
+   ]
+  },
+  {
+   "id": "monk",
+   "name": "Monk",
+   "source": "PHB 2024",
+   "hitDie": 8,
+   "saves": [
+    "STR",
+    "DEX"
+   ],
+   "primary": [
+    "DEX",
+    "WIS"
+   ],
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Acrobatics",
+     "Athletics",
+     "History",
+     "Insight",
+     "Religion",
+     "Stealth"
+    ]
+   },
+   "armor": [],
+   "weapons": [
+    "Simple",
+    "Martial (Light)"
+   ],
+   "spellcasting": null,
+   "subclassLevel": 3,
+   "acFeat": "monk",
+   "subclasses": [
+    {"id": "warrior-of-mercy","name": "Warrior of Mercy","source": "PHB 2024"},
+    {"id": "warrior-of-shadow","name": "Warrior of Shadow","source": "PHB 2024"},
+    {"id": "warrior-of-the-elements","name": "Warrior of the Elements","source": "PHB 2024"},
+    {"id": "warrior-of-the-open-hand","name": "Warrior of the Open Hand","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Martial Arts"},
+    {"level": 1,"name": "Unarmored Defense"},
+    {"level": 2,"name": "Monk’s Focus"},
+    {"level": 2,"name": "Unarmored Movement"},
+    {"level": 2,"name": "Uncanny Metabolism"},
+    {"level": 3,"name": "Deflect Attacks"},
+    {"level": 3,"name": "Monk Subclass","subclass": true},
+    {"level": 4,"name": "Slow Fall"},
+    {"level": 4,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 5,"name": "Extra Attack"},
+    {"level": 5,"name": "Stunning Strike"},
+    {"level": 6,"name": "Empowered Strikes"},
+    {"level": 6,"name": "Subclass Feature","subclass": true},
+    {"level": 7,"name": "Evasion"},
+    {"level": 8,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 9,"name": "Acrobatic Movement"},
+    {"level": 10,"name": "Heightened Focus"},
+    {"level": 10,"name": "Self-Restoration"},
+    {"level": 11,"name": "Subclass Feature","subclass": true},
+    {"level": 12,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 13,"name": "Deflect Energy"},
+    {"level": 14,"name": "Disciplined Survivor"},
+    {"level": 15,"name": "Perfect Focus"},
+    {"level": 16,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 17,"name": "Subclass Feature","subclass": true},
+    {"level": 18,"name": "Superior Defense"},
+    {"level": 19,"name": "Epic Boon","cat": "Other"},
+    {"level": 20,"name": "Body and Mind"}
+   ]
+  },
+  {
+   "id": "paladin",
+   "name": "Paladin",
+   "source": "PHB 2024",
+   "hitDie": 10,
+   "saves": [
+    "WIS",
+    "CHA"
+   ],
+   "primary": [
+    "STR",
+    "CHA"
+   ],
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Athletics",
+     "Insight",
+     "Intimidation",
+     "Medicine",
+     "Persuasion",
+     "Religion"
+    ]
+   },
+   "armor": [
+    "Light",
+    "Medium",
+    "Heavy",
+    "Shield"
+   ],
+   "weapons": [
+    "Simple",
+    "Martial"
+   ],
+   "spellcasting": {"type": "half","ability": "CHA"},
+   "subclassLevel": 3,
+   "subclasses": [
+    {"id": "oath-of-devotion","name": "Oath of Devotion","source": "PHB 2024"},
+    {"id": "oath-of-glory","name": "Oath of Glory","source": "PHB 2024"},
+    {"id": "oath-of-the-ancients","name": "Oath of the Ancients","source": "PHB 2024"},
+    {"id": "oath-of-vengeance","name": "Oath of Vengeance","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Lay On Hands"},
+    {"level": 1,"name": "Spellcasting"},
+    {"level": 1,"name": "Weapon Mastery"},
+    {"level": 2,"name": "Fighting Style"},
+    {"level": 2,"name": "Paladin’s Smite"},
+    {"level": 3,"name": "Channel Divinity"},
+    {"level": 3,"name": "Paladin Subclass","subclass": true},
+    {"level": 4,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 5,"name": "Extra Attack"},
+    {"level": 5,"name": "Faithful Steed"},
+    {"level": 6,"name": "Aura of Protection"},
+    {"level": 7,"name": "Subclass Feature","subclass": true},
+    {"level": 8,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 9,"name": "Abjure Foes"},
+    {"level": 10,"name": "Aura of Courage"},
+    {"level": 11,"name": "Radiant Strikes"},
+    {"level": 12,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 14,"name": "Restoring Touch"},
+    {"level": 15,"name": "Subclass Feature","subclass": true},
+    {"level": 16,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 18,"name": "Aura Expansion"},
+    {"level": 19,"name": "Epic Boon","cat": "Other"},
+    {"level": 20,"name": "Subclass Feature","subclass": true}
+   ]
+  },
+  {
+   "id": "ranger",
+   "name": "Ranger",
+   "source": "PHB 2024",
+   "hitDie": 10,
+   "saves": [
+    "STR",
+    "DEX"
+   ],
+   "primary": [
+    "DEX",
+    "WIS"
+   ],
+   "skills": {
+    "choose": 3,
+    "from": [
+     "Animal Handling",
+     "Athletics",
+     "Insight",
+     "Investigation",
+     "Nature",
+     "Perception",
+     "Stealth",
+     "Survival"
+    ]
+   },
+   "armor": [
+    "Light",
+    "Medium",
+    "Shield"
+   ],
+   "weapons": [
+    "Simple",
+    "Martial"
+   ],
+   "spellcasting": {"type": "half","ability": "WIS"},
+   "subclassLevel": 3,
+   "subclasses": [
+    {"id": "beast-master","name": "Beast Master","source": "PHB 2024"},
+    {"id": "fey-wanderer","name": "Fey Wanderer","source": "PHB 2024"},
+    {"id": "gloom-stalker","name": "Gloom Stalker","source": "PHB 2024"},
+    {"id": "hunter","name": "Hunter","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Spellcasting"},
+    {"level": 1,"name": "Favored Enemy"},
+    {"level": 1,"name": "Weapon Mastery"},
+    {"level": 2,"name": "Deft Explorer"},
+    {"level": 2,"name": "Fighting Style"},
+    {"level": 3,"name": "Ranger Subclass","subclass": true},
+    {"level": 4,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 5,"name": "Extra Attack"},
+    {"level": 6,"name": "Roving"},
+    {"level": 7,"name": "Subclass Feature","subclass": true},
+    {"level": 8,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 9,"name": "Expertise"},
+    {"level": 10,"name": "Tireless"},
+    {"level": 11,"name": "Subclass Feature","subclass": true},
+    {"level": 12,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 13,"name": "Relentless Hunter"},
+    {"level": 14,"name": "Nature’s Veil"},
+    {"level": 15,"name": "Subclass Feature","subclass": true},
+    {"level": 16,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 17,"name": "Precise Hunter"},
+    {"level": 18,"name": "Feral Senses"},
+    {"level": 19,"name": "Epic Boon","cat": "Other"},
+    {"level": 20,"name": "Foe Slayer"}
+   ]
+  },
+  {
+   "id": "rogue",
+   "name": "Rogue",
+   "source": "PHB 2024",
+   "hitDie": 8,
+   "saves": [
+    "DEX",
+    "INT"
+   ],
+   "primary": [
+    "DEX"
+   ],
+   "skills": {
+    "choose": 4,
+    "from": [
+     "Acrobatics",
+     "Athletics",
+     "Deception",
+     "Insight",
+     "Intimidation",
+     "Investigation",
+     "Perception",
+     "Persuasion",
+     "Sleight of Hand",
+     "Stealth"
+    ]
+   },
+   "armor": [
+    "Light"
+   ],
+   "weapons": [
+    "Simple",
+    "Martial (Finesse or Light)"
+   ],
+   "spellcasting": null,
+   "subclassLevel": 3,
+   "subclasses": [
+    {
+     "id": "arcane-trickster",
+     "name": "Arcane Trickster",
+     "source": "PHB 2024",
+     "spellcasting": {"type": "third","ability": "INT"}
+    },
+    {"id": "assassin","name": "Assassin","source": "PHB 2024"},
+    {"id": "soulknife","name": "Soulknife","source": "PHB 2024"},
+    {"id": "thief","name": "Thief","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Expertise"},
+    {"level": 1,"name": "Sneak Attack"},
+    {"level": 1,"name": "Thieves’ Cant"},
+    {"level": 1,"name": "Weapon Mastery"},
+    {"level": 2,"name": "Cunning Action"},
+    {"level": 3,"name": "Rogue Subclass","subclass": true},
+    {"level": 3,"name": "Steady Aim"},
+    {"level": 4,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 5,"name": "Cunning Strike"},
+    {"level": 5,"name": "Uncanny Dodge"},
+    {"level": 6,"name": "Expertise"},
+    {"level": 7,"name": "Evasion"},
+    {"level": 7,"name": "Reliable Talent"},
+    {"level": 8,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 9,"name": "Subclass Feature","subclass": true},
+    {"level": 10,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 11,"name": "Improved Cunning Strike"},
+    {"level": 12,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 13,"name": "Subclass Feature","subclass": true},
+    {"level": 14,"name": "Devious Strikes"},
+    {"level": 15,"name": "Slippery Mind"},
+    {"level": 16,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 17,"name": "Subclass Feature","subclass": true},
+    {"level": 18,"name": "Elusive"},
+    {"level": 19,"name": "Epic Boon","cat": "Other"},
+    {"level": 20,"name": "Stroke of Luck"}
+   ]
+  },
+  {
+   "id": "sorcerer",
+   "name": "Sorcerer",
+   "source": "PHB 2024",
+   "hitDie": 6,
+   "saves": [
+    "CON",
+    "CHA"
+   ],
+   "primary": [
+    "CHA"
+   ],
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Arcana",
+     "Deception",
+     "Insight",
+     "Intimidation",
+     "Persuasion",
+     "Religion"
+    ]
+   },
+   "armor": [],
+   "weapons": [
+    "Simple"
+   ],
+   "spellcasting": {"type": "full","ability": "CHA"},
+   "subclassLevel": 3,
+   "subclasses": [
+    {"id": "aberrant-sorcery","name": "Aberrant Sorcery","source": "PHB 2024"},
+    {"id": "clockwork-sorcery","name": "Clockwork Sorcery","source": "PHB 2024"},
+    {"id": "draconic-sorcery","name": "Draconic Sorcery","source": "PHB 2024","acFeat": "draco"},
+    {"id": "wild-magic-sorcery","name": "Wild Magic Sorcery","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Spellcasting"},
+    {"level": 1,"name": "Innate Sorcery"},
+    {"level": 2,"name": "Font of Magic"},
+    {"level": 2,"name": "Metamagic"},
+    {"level": 3,"name": "Sorcerer Subclass","subclass": true},
+    {"level": 4,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 5,"name": "Sorcerous Restoration"},
+    {"level": 6,"name": "Subclass Feature","subclass": true},
+    {"level": 7,"name": "Sorcery Incarnate"},
+    {"level": 8,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 12,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 14,"name": "Subclass Feature","subclass": true},
+    {"level": 16,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 18,"name": "Subclass Feature","subclass": true},
+    {"level": 19,"name": "Epic Boon","cat": "Other"},
+    {"level": 20,"name": "Arcane Apotheosis"}
+   ]
+  },
+  {
+   "id": "warlock",
+   "name": "Warlock",
+   "source": "PHB 2024",
+   "hitDie": 8,
+   "saves": [
+    "WIS",
+    "CHA"
+   ],
+   "primary": [
+    "CHA"
+   ],
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Arcana",
+     "Deception",
+     "History",
+     "Intimidation",
+     "Investigation",
+     "Nature",
+     "Religion"
+    ]
+   },
+   "armor": [
+    "Light"
+   ],
+   "weapons": [
+    "Simple"
+   ],
+   "spellcasting": {"type": "pact","ability": "CHA"},
+   "subclassLevel": 3,
+   "subclasses": [
+    {"id": "archfey-patron","name": "Archfey Patron","source": "PHB 2024"},
+    {"id": "celestial-patron","name": "Celestial Patron","source": "PHB 2024"},
+    {"id": "fiend-patron","name": "Fiend Patron","source": "PHB 2024"},
+    {"id": "great-old-one-patron","name": "Great Old One Patron","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Eldritch Invocations"},
+    {"level": 1,"name": "Pact Magic"},
+    {"level": 2,"name": "Magical Cunning"},
+    {"level": 3,"name": "Warlock Subclass","subclass": true},
+    {"level": 4,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 6,"name": "Subclass Feature","subclass": true},
+    {"level": 8,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 9,"name": "Contact Patron"},
+    {"level": 10,"name": "Subclass Feature","subclass": true},
+    {"level": 11,"name": "Mystic Arcanum"},
+    {"level": 12,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 13,"name": "Mystic Arcanum"},
+    {"level": 14,"name": "Subclass Feature","subclass": true},
+    {"level": 15,"name": "Mystic Arcanum"},
+    {"level": 16,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 17,"name": "Mystic Arcanum"},
+    {"level": 19,"name": "Epic Boon","cat": "Other"},
+    {"level": 20,"name": "Eldritch Master"}
+   ]
+  },
+  {
+   "id": "wizard",
+   "name": "Wizard",
+   "source": "PHB 2024",
+   "hitDie": 6,
+   "saves": [
+    "INT",
+    "WIS"
+   ],
+   "primary": [
+    "INT"
+   ],
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Arcana",
+     "History",
+     "Insight",
+     "Investigation",
+     "Medicine",
+     "Nature",
+     "Religion"
+    ]
+   },
+   "armor": [],
+   "weapons": [
+    "Simple"
+   ],
+   "spellcasting": {"type": "full","ability": "INT"},
+   "subclassLevel": 3,
+   "subclasses": [
+    {"id": "abjurer","name": "Abjurer","source": "PHB 2024"},
+    {"id": "diviner","name": "Diviner","source": "PHB 2024"},
+    {"id": "evoker","name": "Evoker","source": "PHB 2024"},
+    {"id": "illusionist","name": "Illusionist","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Spellcasting"},
+    {"level": 1,"name": "Ritual Adept"},
+    {"level": 1,"name": "Arcane Recovery"},
+    {"level": 2,"name": "Scholar"},
+    {"level": 3,"name": "Wizard Subclass","subclass": true},
+    {"level": 4,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 5,"name": "Memorize Spell"},
+    {"level": 6,"name": "Subclass Feature","subclass": true},
+    {"level": 8,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 10,"name": "Subclass Feature","subclass": true},
+    {"level": 12,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 14,"name": "Subclass Feature","subclass": true},
+    {"level": 16,"name": "Ability Score Improvement","cat": "Other"},
+    {"level": 18,"name": "Spell Mastery"},
+    {"level": 19,"name": "Epic Boon","cat": "Other"},
+    {"level": 20,"name": "Signature Spells"}
+   ]
+  }
+ ],
+ "species": [
+  {
+   "id": "aasimar",
+   "name": "Aasimar",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": [
+    "Medium",
+    "Small"
+   ],
+   "speed": 30,
+   "darkvision": 60,
+   "resistances": [
+    "Necrotic",
+    "Radiant"
+   ],
+   "choices": [
+    {
+     "name": "Celestial Revelation",
+     "level": 3,
+     "options": [
+      "Heavenly Wings",
+      "Inner Radiance",
+      "Necrotic Shroud"
+     ]
+    }
+   ],
+   "traits": [
+    {"name": "Celestial Resistance"},
+    {"name": "Darkvision"},
+    {"name": "Healing Hands"},
+    {"name": "Light Bearer"},
+    {"name": "Celestial Revelation","level": 3}
+   ]
+  },
+  {
+   "id": "dragonborn",
+   "name": "Dragonborn",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": "Medium",
+   "speed": 30,
+   "darkvision": 60,
+   "choices": [
+    {
+     "name": "Draconic Ancestry",
+     "options": [
+      {"name": "Black","damage": "Acid"},
+      {"name": "Blue","damage": "Lightning"},
+      {"name": "Brass","damage": "Fire"},
+      {"name": "Bronze","damage": "Lightning"},
+      {"name": "Copper","damage": "Acid"},
+      {"name": "Gold","damage": "Fire"},
+      {"name": "Green","damage": "Poison"},
+      {"name": "Red","damage": "Fire"},
+      {"name": "Silver","damage": "Cold"},
+      {"name": "White","damage": "Cold"}
+     ]
+    }
+   ],
+   "traits": [
+    {"name": "Draconic Ancestry"},
+    {"name": "Breath Weapon"},
+    {"name": "Damage Resistance"},
+    {"name": "Darkvision"},
+    {"name": "Draconic Flight","level": 5}
+   ]
+  },
+  {
+   "id": "dwarf",
+   "name": "Dwarf",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": "Medium",
+   "speed": 30,
+   "darkvision": 120,
+   "resistances": [
+    "Poison"
+   ],
+   "hpPerLevel": 1,
+   "traits": [
+    {"name": "Darkvision"},
+    {"name": "Dwarven Resilience"},
+    {"name": "Dwarven Toughness"},
+    {"name": "Stonecunning"}
+   ]
+  },
+  {
+   "id": "elf",
+   "name": "Elf",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": "Medium",
+   "speed": 30,
+   "darkvision": 60,
+   "choices": [
+    {
+     "name": "Elven Lineage",
+     "options": [
+      {"name": "Drow","darkvision": 120},
+      {"name": "High Elf"},
+      {"name": "Wood Elf","speed": 35}
+     ]
+    }
+   ],
+   "traits": [
+    {"name": "Darkvision"},
+    {"name": "Elven Lineage"},
+    {"name": "Fey Ancestry"},
+    {"name": "Keen Senses"},
+    {"name": "Trance"}
+   ]
+  },
+  {
+   "id": "gnome",
+   "name": "Gnome",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": "Small",
+   "speed": 30,
+   "darkvision": 60,
+   "choices": [
+    {
+     "name": "Gnomish Lineage",
+     "options": [
+      "Forest Gnome",
+      "Rock Gnome"
+     ]
+    }
+   ],
+   "traits": [
+    {"name": "Darkvision"},
+    {"name": "Gnomish Cunning"},
+    {"name": "Gnomish Lineage"}
+   ]
+  },
+  {
+   "id": "goliath",
+   "name": "Goliath",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": "Medium",
+   "speed": 35,
+   "darkvision": 0,
+   "choices": [
+    {
+     "name": "Giant Ancestry",
+     "options": [
+      "Cloud’s Jaunt",
+      "Fire’s Burn",
+      "Frost’s Chill",
+      "Hill’s Tumble",
+      "Stone’s Endurance",
+      "Storm’s Thunder"
+     ]
+    }
+   ],
+   "traits": [
+    {"name": "Giant Ancestry"},
+    {"name": "Large Form","level": 5},
+    {"name": "Powerful Build"}
+   ]
+  },
+  {
+   "id": "halfling",
+   "name": "Halfling",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": "Small",
+   "speed": 30,
+   "darkvision": 0,
+   "traits": [
+    {"name": "Brave"},
+    {"name": "Halfling Nimbleness"},
+    {"name": "Luck"},
+    {"name": "Naturally Stealthy"}
+   ]
+  },
+  {
+   "id": "human",
+   "name": "Human",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": [
+    "Medium",
+    "Small"
+   ],
+   "speed": 30,
+   "darkvision": 0,
+   "traits": [
+    {"name": "Resourceful"},
+    {"name": "Skillful"},
+    {"name": "Versatile"}
+   ]
+  },
+  {
+   "id": "orc",
+   "name": "Orc",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": "Medium",
+   "speed": 30,
+   "darkvision": 120,
+   "traits": [
+    {"name": "Adrenaline Rush"},
+    {"name": "Darkvision"},
+    {"name": "Relentless Endurance"}
+   ]
+  },
+  {
+   "id": "tiefling",
+   "name": "Tiefling",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": [
+    "Small",
+    "Medium"
+   ],
+   "speed": 30,
+   "darkvision": 60,
+   "choices": [
+    {
+     "name": "Fiendish Legacy",
+     "options": [
+      {"name": "Abyssal","resistance": "Poison"},
+      {"name": "Chthonic","resistance": "Necrotic"},
+      {"name": "Infernal","resistance": "Fire"}
+     ]
+    }
+   ],
+   "traits": [
+    {"name": "Darkvision"},
+    {"name": "Fiendish Legacy"},
+    {"name": "Otherworldly Presence"}
+   ]
+  },
+  {
+   "id": "aelyasari",
+   "name": "Aelyasari",
+   "source": "Ossyra",
+   "setting": "ossyra-2026",
+   "creatureType": null,
+   "size": null,
+   "speed": null,
+   "darkvision": null,
+   "traits": []
+  },
+  {
+   "id": "malverin",
+   "name": "Malverin",
+   "source": "Ossyra",
+   "setting": "ossyra-2026",
+   "creatureType": null,
+   "size": null,
+   "speed": null,
+   "darkvision": null,
+   "traits": []
+  }
+ ],
+ "spells": [],
+ "equipment": {
+  "weapons": [],
+  "armor": [],
+  "tools": [],
+  "gear": []
+ },
+ "feats": []
+}
