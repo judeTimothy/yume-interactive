@@ -165,7 +165,7 @@ const DT=["Acid","Bludgeoning","Cold","Fire","Force","Lightning","Necrotic","Pie
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=s=>document.querySelector(s),el=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const blank=()=>({name:"",level:1,xp:"",species:"",cls:"",background:"",portraitUrl:"",hitDie:8,adv:false,ab:Object.fromEntries(AB.map((a,i)=>[a,ARR[i]])),saves:{},skills:{},ac:10,speed:30,hpOverride:"",hpCur:null,hpTemp:0,hdSpent:0,inspiration:false,features:"",spells:"",inventory:"",notes:"",backstory:"",settingId:"",campaignId:null,gold:0,attacks:[],spellAb:"",spellList:[],items:[],res:[],def:{r:"",v:"",i:"",c:""},cond:[]});
+const blank=()=>({name:"",level:1,xp:"",species:"",cls:"",background:"",portraitUrl:"",hitDie:8,adv:false,ab:Object.fromEntries(AB.map((a,i)=>[a,ARR[i]])),saves:{},skills:{},ac:10,speed:30,hpOverride:"",hpCur:null,hpTemp:0,hdSpent:0,inspiration:false,features:"",spells:"",inventory:"",notes:"",backstory:"",settingId:"",campaignId:null,gold:0,acFeat:"",acBonus:0,attacks:[],spellAb:"",spellList:[],items:[],res:[],def:{r:"",v:"",i:"",c:""},cond:[]});
 let C=blank(),curId=null,user=null,perk=null,unsubPerk=null,cache=[],tab="combat",okSet=null,tm;
 const mod=s=>Math.floor((Number(s)-10)/2),sg=n=>n>=0?"+"+n:"−"+Math.abs(n);
 const prof=()=>2+Math.floor((C.level-1)/4);
@@ -216,10 +216,12 @@ function drawAll(){
    <div><label>Level</label><select data-k="level">${[...Array(20)].map((_,i)=>`<option ${C.level==i+1?"selected":""}>${i+1}</option>`).join("")}</select></div>
    <div><label>Hit die</label><select data-k="hitDie" id="hd">${[6,8,10,12].map(d=>`<option value="${d}" ${C.hitDie==d?"selected":""}>d${d}</option>`).join("")}</select></div>
    <div><label>Max HP override</label><input type="number" min="1" data-k="hpOverride" value="${esc(C.hpOverride)}" placeholder="Auto"></div>
+   <div><label>Unarmored AC</label><select data-k="acFeat">${[["","Base: 10 + Dex"],["barb","Barbarian: Unarmored Defense (Con)"],["monk","Monk: Unarmored Defense (Wis), no shield"],["dance","Bard, College of Dance: Unarmored Defense (Cha), no shield"],["draco","Draconic Sorcerer: Draconic Resilience (Cha)"]].map(([v,l])=>`<option value="${v}" ${C.acFeat===v?"selected":""}>${l}</option>`).join("")}</select></div>
+   <div><label>Other AC bonus</label><input type="number" data-k="acBonus" value="${esc(C.acBonus)}"></div>
    <div><label>Portrait image URL</label><input type="text" data-k="portraitUrl" value="${esc(C.portraitUrl)}" placeholder="https://"></div></div>
   <div><button class="btn" data-act="closeEdit">Done</button></div></div>`;
- $("#pHp").innerHTML=`<h2>Hit points</h2><div class="pad" style="justify-content: center; align-items: center"><div class="hprow">
-  <div class="hpmain" ><div class="hpn"><div class="hpbox"><input type="number" min="0" data-k="hpCur" id="cur"><span>Current</span></div><span class="sl">/</span><div class="hpbox"><b id="hpv"></b><span>Max</span></div></div>
+ $("#pHp").innerHTML=`<h2>Hit points</h2><div class="pad"><div class="hprow">
+  <div class="hpmain"><div class="hpn"><div class="hpbox"><input type="number" min="0" data-k="hpCur" id="cur"><span>Current</span></div><span class="sl">/</span><div class="hpbox"><b id="hpv"></b><span>Max</span></div></div>
    <div class="hbar"><i id="hbar"></i></div><div class="muted" id="hdl"></div></div>
   <div class="hpbox"><input type="number" min="0" data-k="hpTemp" value="${C.hpTemp}"><span>Temp</span></div>
   <div class="sep"></div>
@@ -258,18 +260,21 @@ let D=null,Di=-1;
 const newItem=()=>({id:Math.random().toString(36).slice(2,10),n:"",type:"Basic",q:1,w:0,desc:"",eq:false,wCat:"simple",wRange:"melee",wType:"",aName:"",aKind:"melee",aAb:"STR",aBonus:0,aProf:"Proficient",d1t:"",d1ab:"",d1ty:"",d2t:"",d2ab:"",d2ty:"",aCat:"Light",str:0,aType:"",ac:10,cap:"",stealth:false,sac:2,other:0,tool:""});
 const wHit=r=>mod(C.ab[r.aAb])+(+r.aBonus||0)+({Untrained:0,Proficient:1,Expert:2}[r.aProf]||0)*prof();
 const wDmg=r=>[1,2].map(n=>{const t=r["d"+n+"t"];if(!t)return"";const a=r["d"+n+"ab"];return(t+(a?" "+sg(mod(C.ab[a])):"")+" "+(r["d"+n+"ty"]||"")).trim()}).filter(Boolean).join(" + ");
+const ACF={barb:["CON",1],monk:["WIS",0],dance:["CHA",0],draco:["CHA",1]}; // [ability, works with a shield]
 function acVal(){
- const a=C.items.find(x=>x.type==="Armor"&&x.eq),sh=C.items.find(x=>x.type==="Shield"&&x.eq);
- if(!a&&!sh)return null;
- const dx=mod(C.ab.DEX);let v=10+dx;
- if(a){const c=a.cap;v=(+a.ac||0)+(c===""||c==null?dx:(+c===0?0:Math.min(dx,+c)))}
+ const a=C.items.find(x=>x.type==="Armor"&&x.eq),sh=C.items.find(x=>x.type==="Shield"&&x.eq),dx=mod(C.ab.DEX);
+ let v;
+ if(a){
+  const c=a.cap!==""&&a.cap!=null?+a.cap:({Light:99,Medium:2,Heavy:0}[a.aCat]??99);
+  v=(+a.ac||0)+(c===0?0:Math.min(dx,c));
+ }else{
+  v=10+dx;const f=ACF[C.acFeat];
+  if(f&&(f[1]||!sh))v=Math.max(v,10+dx+mod(C.ab[f[0]]));
+ }
  if(sh)v+=(+sh.sac||0)+(+sh.other||0);
- return v;
+ return v+(+C.acBonus||0);
 }
-function acSync(){
- const v=acVal(),i=$("[data-k=ac]");if(!i)return;
- if(v!==null){C.ac=v;i.value=v;i.readOnly=true}else i.readOnly=false;
-}
+function acSync(){const i=$("[data-k=ac]");if(!i)return;const v=acVal();C.ac=v;i.value=v;i.readOnly=true}
 const fi=(f,ph,t="text")=>`<input type="${t}" data-d="${f}" value="${esc(D[f])}" placeholder="${ph}">`;
 const fs=(f,o,b=0)=>`<select data-d="${f}">${b?'<option value="">—</option>':""}${o.map(x=>`<option ${x==D[f]?"selected":""}>${esc(x)}</option>`).join("")}</select>`;
 const fr=(f,o)=>`<div class="rad">${o.map(([v,l])=>`<label class="chk"><input type="radio" name="${f}" data-d="${f}" value="${v}" ${D[f]===v?"checked":""}> ${l}</label>`).join("")}</div>`;
@@ -282,7 +287,7 @@ function drawItemForm(){
   <div class="g2">${fl("Attack ability",fs("aAb",AB))}${fl("Bonus",fi("aBonus","0","number"))}${fl("Proficiency",fs("aProf",["Untrained","Proficient","Expert"]))}</div>
   ${[1,2].map(n=>`<div class="g2">${fl("Damage "+n,fi("d"+n+"t","2d6+3"))}${fl("Add modifier",fs("d"+n+"ab",AB,1))}${fl("Damage type",fs("d"+n+"ty",DT,1))}</div>`).join("")}`;
  if(T==="Armor")x+=`<div class="g2">${fl("Category",fs("aCat",["Light","Medium","Heavy"]))}${fl("Strength minimum",fi("str","0","number"))}${fl("Armor type",fs("aType",[...(ARM[D.aCat]||[]),"Other"],1))}</div>
-  <div class="g2">${fl("Base AC",fi("ac","10","number"))}${fl("Dex bonus cap",fi("cap","No cap","number"))}<label class="chk"><input type="checkbox" data-d="stealth" ${D.stealth?"checked":""}> Stealth disadvantage</label></div>`;
+  <div class="g2">${fl("Base AC",fi("ac","10","number"))}${fl("Dex bonus cap",fi("cap","Auto","number"))}<label class="chk"><input type="checkbox" data-d="stealth" ${D.stealth?"checked":""}> Stealth disadvantage</label></div>`;
  if(T==="Shield")x+=`<div class="g2">${fl("Base AC bonus",fi("sac","2","number"))}${fl("Other bonus",fi("other","0","number"))}</div>`;
  if(T==="Tool")x+=`<div class="g2">${fl("Tool",fs("tool",TOOLS,1))}</div>`;
  x+=`<div class="g2">${fl("Quantity",fi("q","1","number"))}${fl("Unit weight (lb)",fi("w","0","number"))}</div><div><label>Description</label><textarea data-d="desc" style="min-height:90px">${esc(D.desc)}</textarea></div>`;
@@ -389,9 +394,10 @@ function h(e){
   dirty();return;
  }
  if(k==="hpCur")C.hpCur=t.value===""?null:Math.max(0,+t.value);
- else C[k]=["level","hitDie","ac","speed","hpTemp","gold"].includes(k)?(+t.value||0):t.value;
+ else C[k]=["level","hitDie","ac","speed","hpTemp","gold","acBonus"].includes(k)?(+t.value||0):t.value;
  if(k==="settingId"){drawAll();dirty();return}
  if(k==="cls"&&HIT[t.value]){C.hitDie=HIT[t.value];$("#hd").value=C.hitDie}
+ if(k==="cls"){if(t.value==="Barbarian"&&!C.acFeat)C.acFeat="barb";if(t.value==="Monk"&&!C.acFeat)C.acFeat="monk";const f=$("[data-k=acFeat]");if(f)f.value=C.acFeat}
  if(k==="level")C.hdSpent=Math.min(C.hdSpent,C.level);
  if(!["xp","ac","speed","hpTemp","hpCur","gold"].includes(k)&&!TABS.some(x=>x[0]===k))refresh();
  else if(k==="hpCur")hpPaint();
