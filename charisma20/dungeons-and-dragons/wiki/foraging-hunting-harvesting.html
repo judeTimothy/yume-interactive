@@ -18,6 +18,20 @@ const T=(h,r)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).jo
 const R=(t,x)=>`<p><b><i>${t}.</i></b> ${x}</p>`;
 const ENV=["Abundant","Normal","Sparse","Harsh","Barren","Unnatural"];
 const DISC=["Common Forage","Fresh Water and Local Resources","Useful Ingredients and Materials","Uncommon Resources and Trivial Hunts","Opportunity Hunts","Wildlife Signs"];
+// Extra anatomy: [material, DC per harvesting roll, found on]. Cumulative DC = value x number of rolls.
+const X=[
+ ["Fur",11,"Furred creatures"],["Hair",11,"Creatures with hair or a mane"],
+ ["Feathers",12,"Feathered creatures"],["Husk",12,"Creatures with a dry, fibrous outer layer"],
+ ["Shell",13,"Creatures with a shell"],["Carapace",13,"Creatures with a chitinous carapace"],
+ ["Horns",14,"Horned creatures"],["Eyes",14,"Creatures with harvestable eyes"],
+ ["Additional Scales",15,"Scaled creatures"],["Finger",15,"Creatures with fingers"],
+ ["Additional Teeth",15,"Creatures with teeth"],["Additional Claws",16,"Clawed creatures"],
+ ["Fangs",16,"Creatures with fangs"],["Appendage",16,"Creatures with a limb, tentacle, or similar appendage"],
+ ["Wing Membrane",17,"Creatures with membranous wings"],["Stinger",17,"Creatures with a stinger"],
+ ["Organs",17,"Creatures with usable organs"],["Poison Sac",18,"Creatures with a poison gland or sac"],
+ ["Acid Sac",18,"Creatures with an acid gland or sac"],["Fire Sac",18,"Creatures with a fire gland or sac"],
+ ["Additional Potent Essence",18,"Creatures with magical or unusual remains"],["Fat",19,"Creatures with significant fat reserves"]
+];
 window.C20_PAGE=
 {
  kind:"wiki",
@@ -32,13 +46,13 @@ window.C20_PAGE=
   ["Environmental Checks",
    `<p>An Environmental Check is the party’s collective search of its surroundings for food, water, useful materials, and signs of wildlife. The party makes one cumulative check using either Wisdom (Survival) or Intelligence (Investigation), choosing the skill that fits its approach.</p>
     <p>Each participating character makes an ability check with the chosen skill. Add the results together to get the party’s cumulative result, and compare that total to the DC thresholds for the environment (see Environmental Discoveries). The party finds every discovery whose threshold the total meets or exceeds.</p>
-    <p>The party can make one Environmental Check per journey, or one during downtime before a Short Rest or Long Rest. The party chooses when to make it.</p>
+    <p>The party can make one Environmental Check per day of travel, or one during downtime before a Short Rest or Long Rest. The party chooses when to make it.</p>
     <p>The party must travel at a Slow or Normal pace to make an Environmental Check. It can’t make one while traveling at a Fast pace, during a forced march, or through dangerous terrain that demands its full attention. The DM can allow a search without slowing travel when the surroundings are familiar, safe, or particularly abundant.</p>
     <p>The DM decides which resources and creatures are present in a location. You can search the same area again, but the DM can raise the DC when the party has already searched there. Resources don’t replenish just because you search again.</p>`,
    [
     ["Base Foraging Yield",
-     `<p>The party gains Food Points (FP) from the environment without making a check, provided the resources are accessible and haven’t been depleted. PB is your Proficiency Bonus.</p>`
-     +T(["Environment","Terrain","Base Yield"],[
+     `<p>Each character who forages rolls the die for the environment separately and adds their own Proficiency Bonus (PB). The party gains the combined total as Food Points (FP). This yield requires no check, provided the resources are accessible and haven’t been depleted.</p>`
+     +T(["Environment","Terrain","Base Yield per Forager"],[
       ["Abundant","Lush forests, fertile plains, riverbanks","2d6 + PB FP"],
       ["Normal","Common woodlands, grasslands, coasts","1d8 + PB FP"],
       ["Sparse","Hills, swamps, sparse forests","1d6 + PB FP"],
@@ -71,7 +85,7 @@ window.C20_PAGE=
    `<p>Hunting is the process of locating and then capturing or killing wildlife for its harvestable materials. Environmental Checks reveal Hunts, which come in three kinds: Trivial, Opportunity, and Full.</p>`,
    [
     ["Trivial Hunts",
-     `<p>A Trivial Hunt involves a small or easily caught creature, such as a squirrel, frog, or chicken. The party makes one check against the creature’s Hunt DC. On a success, the party catches the creature and can harvest its normal materials. On a failure, the creature escapes.</p>`],
+     `<p>A Trivial Hunt involves a small or easily caught creature, such as a squirrel, frog, or chicken. When the party meets the Uncommon Resources and Trivial Hunts threshold, the DM describes the creature, and the players decide whether to go after it. If they do, the party makes one DC 12 Wisdom (Survival) check. On a success, the party catches the creature and can harvest its normal materials. On a failure, the creature escapes.</p>`],
     ["Opportunity Hunts",
      `<p>An Opportunity Hunt involves a creature the party can take with one decisive attack, such as a deer, goat, cow, or boar. The party makes one attack against the creature, usually with a ranged weapon. On a hit, the attack kills or Incapacitates the creature, and the party can harvest it. On a miss, the creature is spooked and escapes.</p>
       <p>An Opportunity Hunt doesn’t call for Initiative or begin combat. Extra Attack and similar features don’t grant additional attempts.</p>`],
@@ -85,13 +99,13 @@ window.C20_PAGE=
       <p>Tracking is part of a Full Hunt. Discovering Wildlife Signs doesn’t reveal where a creature is.</p>`]
    ]],
   ["Harvesting",
-   `<p>Harvesting lets the party recover useful materials from a creature it has killed or Incapacitated. Each creature has a harvesting table based on its anatomy, listing the materials available from it and the cumulative DC thresholds for recovering them.</p>`,
+   `<p>Harvesting lets the party recover useful materials from a creature it has killed or Incapacitated. A creature’s anatomy determines which materials it provides. Baseline materials come from its creature type, and Large or larger creatures can also provide extra anatomy, such as Teeth or Fat.</p>`,
    [
     ["Creature Type Materials",
-     `<p>Every creature has baseline materials set by its creature type, and its anatomy determines what else it can provide. A creature’s harvesting table includes only materials its anatomy actually has, so two creatures of the same type can have different tables.</p>`
+     `<p>Every creature has baseline materials set by its creature type, and its anatomy determines what else it can provide. A creature provides only the materials its anatomy actually has, so two creatures of the same type can provide different materials.</p>`
      +T(["Creature Type","Baseline Materials"],[
-      ["Beast","Meat, Hide, Bones"],["Dragon","Meat, Hide or Scales, Bones, Potent Essence"],["Aberration","Meat, Bones, Potent Essence"],
-      ["Monstrosity","Meat, Hide, Bones"],["Plant","Fibers, Sap, Seeds"],["Undead","Bones or other remains, if applicable"],
+      ["Beast","Meat, Hide or Scales, Bones, Teeth, Claws"],["Dragon","Meat, Hide or Scales, Bones, Teeth, Claws, Potent Essence"],["Aberration","Meat, Bones, Potent Essence"],
+      ["Monstrosity","Meat, Hide or Scales, Bones, Teeth, Claws"],["Plant","Fibers, Sap, Seeds"],["Undead","Bones or other remains, if applicable"],
       ["Construct","Scrap"],["Elemental","Potent Essence"],["Fiend","Potent Essence"],["Celestial","Potent Essence"],
       ["Fey","Natural materials and Potent Essence, if applicable"],["Giant","Meat, Hide, Bones"],["Ooze","Potent Essence"],["Humanoid","Meat, Hide, Bones"]])
      +`<p><b><i>Potent Essence.</i></b> This covers magical essence, elemental residue, infernal or celestial remains, alchemical residue, and any other unusual remains that no other material fits.</p>`],
@@ -102,35 +116,34 @@ window.C20_PAGE=
       ["Small","Half the number of available material types (round down)"],
       ["Medium","1 harvest unit of each available material type"],
       ["Large","2d4 harvest units"],["Huge","5d4 harvest units"],["Gargantuan","10d4 harvest units"]])
-     +`<p>For a Large, Huge, or Gargantuan creature, roll the listed d4s. The total is the creature’s harvest pool, and the party divides those units among the creature’s available materials. For example, a Huge Beast whose roll totals 16 could provide 5 Meat, 5 Bones, and 6 Hide.</p>`],
+     +`<p>For a Large, Huge, or Gargantuan creature, roll the listed d4s. The total is the creature’s harvest pool, and the party divides those units among the creature’s baseline materials.</p><p>Extra anatomy, such as Teeth, Claws, Fat, and Eyes, doesn’t use up that pool. The party divides the full pool again among the extra anatomy whose cumulative DC it has reached, and a part can’t receive more units than the creature has of it.</p><p>For example, a Huge Beast whose roll totals 16 could provide 5 Meat, 5 Bones, and 6 Hide. If the creature has at least that many, the same 16 units could then provide 5 Teeth, 5 Claws, and 6 Fat.</p>`],
     ["Harvesting Checks",
-     `<p>Tiny, Small, and Medium creatures require no harvesting rolls. A Large creature requires 2 harvesting rolls, a Huge creature 5, and a Gargantuan creature 10. Each roll adds to a cumulative total. A character can add their Proficiency Bonus to that total only once per creature.</p>
-      <p>The cumulative total determines the base yield and any additional yields from higher thresholds in the creature’s harvesting table. These thresholds are separate from the harvest dice for the creature’s size.</p>
-      <p>A harvesting table lists its materials in a fixed extraction order, and the party follows that order. Players don’t choose it. For example, a table might look like this:</p>`
-     +T(["Material","Cumulative DC"],[
-      ["Eyes","15"],["Additional Scales, up to the number available","17"],["Additional Teeth, up to the number available","19"],
-      ["Additional Claws, up to the number available","20"],["Potent Essence","30"],["Fat","35"]])
-     +`<p>The creature’s anatomy determines which entries appear in its table and how many of each material are available.</p>`],
+     `<p>Tiny, Small, and Medium creatures require no harvesting rolls and provide no extra anatomy. A Large creature requires 2 harvesting rolls, a Huge creature 5, and a Gargantuan creature 10. Each roll adds to a cumulative total. A character can add their Proficiency Bonus to that total only once per creature.</p>
+      <p>The party harvests a creature’s baseline materials automatically, with no threshold. The cumulative total determines which extra anatomy the party can also harvest (see Extra Anatomy).</p>`],
+    ["Extra Anatomy",
+     `<p>Large or larger creatures can provide extra anatomy beyond their baseline materials. The party can harvest an entry once its cumulative total meets or exceeds the DC for the creature’s size.</p>
+      <p>Every creature uses this table. Skip any entry the creature doesn’t have. Entries marked Additional give more of a material the creature already provides as a baseline material. The DM decides how many of each part the creature has and can add a row for unusual anatomy. The party harvests from the lowest DC to the highest, and players don’t choose the order.</p>`
+     +T(["Material","Large (2 rolls)","Huge (5 rolls)","Gargantuan (10 rolls)","Found On"],X.map(([n,r,f])=>[n,r*2,r*5,r*10,f]))],
     ["Meat Quality",
-     `<p>The quality of harvested Meat determines its FP value. Each creature has a maximum Meat Quality, which the DM sets based on the creature’s diet, habitat, age, magical nature, and circumstances.</p>`
+     `<p>The quality of harvested Meat determines its FP value. Each creature has a maximum Meat Quality, which the DM sets based on the creature’s diet, habitat, age, magical nature, and circumstances. Its Meat starts at that quality, and Material Degradation can then lower it.</p>`
      +T(["Quality","FP Multiplier"],[["Common","×1"],["Good","×2"],["Excellent","×4"],["Exceptional","×8"],["Premium","×20"]])
-     +`<p>Multiply the Meat’s harvest units by the quality multiplier to get its FP value. For example, 5 harvest units of Good Meat provide 10 FP.</p>`],
+     +`<p><b><i>Demotion.</i></b> For every 2 different damage types that degrade the Meat during the Hunt, its quality drops by one step on the table above, to a minimum of Common.</p><p>After applying degradation and demotion, multiply the Meat’s harvest units by its final quality multiplier to get its FP value. For example, 5 harvest units of Good Meat provide 10 FP.</p>`],
     ["Material Degradation",
      `<p>Damage dealt to a creature during a Hunt can damage or destroy its harvestable materials. Track each instance of damage during the Hunt.</p>
       <p>Fire and Cold damage reduce the affected materials by 1 yield per hit, to a minimum of 1. Every other damage type applies its effect only once per creature per Hunt, no matter how many times the creature takes that damage. Different damage types stack when they affect the same material.</p>
-      <p>Apply degradation in this order: (1) Fire, Cold, Lightning, Poison, Radiant, Thunder, and Psychic; (2) Acid; (3) Necrotic; (4) Force.</p>`
+      <p>Apply degradation in this order: (1) Fire, Cold, Lightning, Poison, Radiant, Thunder, and Psychic; (2) Acid; (3) Necrotic; (4) Force. Each effect applies on top of the earlier ones, and none overwrites another.</p>`
      +T(["Damage Type","Affected Materials","Effect"],[
-      ["Fire","Meat, Hide, Organs, Fibers, Seeds","Reduces each affected material’s yield by 1 per hit, to a minimum of 1."],
-      ["Cold","Meat, Organs, Sap","Reduces each affected material’s yield by 1 per hit, to a minimum of 1."],
-      ["Acid","Meat, Hide, Organs, Fibers, Seeds, Sap","Halves each affected material’s yield (round down). This can reduce a yield to 0."],
-      ["Lightning","Organs, Sap, Potent Essence","Halves each affected material’s yield (round up), to a minimum of 1."],
-      ["Necrotic","Meat, Hide, Organs, Bones, Fibers, Sap, Seeds","Reduces each affected material’s yield to 0."],
-      ["Radiant","Meat, Organs, Potent Essence","Converts each affected material into its Radiant variant."],
-      ["Poison","Meat, Organs","Converts each affected material into its Poisoned variant."],
+      ["Fire","Meat, Hide, Organs, Fibers, Seeds, Fur, Hair, Feathers, Husk, Wing Membrane, Fat","Reduces each affected material’s yield by 1 per hit, to a minimum of 1."],
+      ["Cold","Meat, Organs, Sap, Eyes, Wing Membrane","Reduces each affected material’s yield by 1 per hit, to a minimum of 1."],
+      ["Acid","Meat, Hide, Organs, Fibers, Seeds, Sap, Fur, Hair, Feathers, Husk, Wing Membrane, Eyes, Fat, Poison Sac, Fire Sac","Halves each affected material’s yield (round down). This can reduce a yield to 0."],
+      ["Lightning","Organs, Sap, Potent Essence, Eyes","Halves each affected material’s yield (round up), to a minimum of 1."],
+      ["Necrotic","Meat, Hide, Organs, Bones, Fibers, Sap, Seeds, Fur, Hair, Feathers, Husk, Eyes, Fat, Finger, Appendage, Wing Membrane, Horns, Teeth, Claws, Fangs","Reduces each affected material’s yield to 0."],
+      ["Radiant","Meat, Organs, Potent Essence, Eyes, Fat","Gives each affected material its Radiant variant."],
+      ["Poison","Meat, Organs, Fat","Gives each affected material its Poisoned variant."],
       ["Psychic","None","No effect on harvesting yields."],
-      ["Thunder","Organs, Bones, Scrap","Halves each affected material’s yield (round up), to a minimum of 1."],
-      ["Force","All materials in the creature’s harvesting table","Reduces every listed material’s yield to 0."]])
-     +`<p>A material reduced to 0 provides no yield. Radiant and Poisoned materials keep their identity but gain the properties of their variant.</p>`]
+      ["Thunder","Organs, Bones, Scrap, Eyes, Horns, Teeth, Fangs, Shell, Carapace","Halves each affected material’s yield (round up), to a minimum of 1."],
+      ["Force","All of the creature’s materials","Reduces every material’s yield to 0."]])
+     +`<p>A material reduced to 0 provides no yield. Radiant and Poisoned materials keep their identity but gain the properties of their variant, and a material that has both has the properties of both.</p>`]
    ]]
  ]
 }
