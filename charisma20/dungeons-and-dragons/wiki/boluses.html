@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boluses | Charisma20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../detail.css">
+</head>
+<body>
+<script src="/charisma20/charisma20-header.js" data-title="Boluses"></script>
+<div id="app"></div>
+<script>
+const T=(h,r)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const R=(t,x)=>`<p><b><i>${t}.</i></b> ${x}</p>`;
+// B = one Bolus entry: title, save DC, component, what it protects against, failure effect
+const B=(title,dc,comp,prot,fail)=>({title,label:`DC ${dc} Constitution saving throw`,html:R("Component",comp)+R("Protects Against",prot)+R("Failure",fail)});
+window.C20_PAGE=
+{
+ kind:"wiki",
+ slug:"boluses",
+ name:"Boluses",
+ category:"Alchemy",
+ color:"#3f9b8f",
+ intro:[
+  "Boluses are alchemical preparations that grant lasting resistance to a particular threat by exposing you to a concentrated form of it. They don’t cure existing conditions, and consuming one is risky: on a failed save, you suffer the harmful properties of the preparation itself.",
+  "Boluses come in two kinds: Common and Greater."
+ ],
+ sections:[
+  ["Consuming a Bolus",
+   `<p>When you consume a Bolus, make a Constitution saving throw against its DC. The Bolus is expended whether you succeed or fail.</p>`
+   +R("Success","You have Advantage on saving throws against the threat the Bolus protects against (see Protects Against in its description) until you finish a Long Rest, and you gain a permanent +1 bonus to those saving throws. You can gain this bonus again from Boluses of the same type, up to a maximum bonus of +10.")
+   +R("Failure","You suffer the consequences in the Bolus’s description. Unless stated otherwise, they last until you finish a Long Rest.")
+   +R("Biological Adaptation","The permanent bonuses are lasting physiological changes, not magical effects, so they can’t be dispelled, suppressed, or removed by effects that end magic. The bonus and the Advantage apply only to saving throws against effects that impose the corresponding affliction, condition, or harmful consequence. They don’t apply to saving throws made only to avoid or reduce damage of the associated type.")],
+  ["Crafting Boluses",
+   `<p>A creature proficient with Alchemist’s Supplies can craft Boluses. Each Bolus requires its biological component, an alchemical binder, and crafting time. A binder is a mix of distilled alcohol, purified water, medicinal herbs, mineral salts, and stabilizing reagents, all available from alchemists and apothecaries.</p>`
+   +T(["Bolus","Crafting Time","Binder Cost"],[["Common Bolus","8 hours","25 GP"],["Greater Bolus (except Psychic)","3 days","100 GP"],["Psychic Bolus","5 days","250 GP"]])
+   +`<p>Each crafting produces one Bolus and consumes the component. A properly stored Bolus doesn’t lose its potency.</p>`],
+  ["Common Boluses",
+   `<p>Common Boluses use a DC of 13.</p>`,
+   [
+    B("Rot Bolus",13,"A portion of the flesh and organic mass of a Long Death victim. The preparation keeps the Rot’s infectious properties, allowing a controlled exposure.","Constitution saving throws against Rot infection and accumulation.","You gain 5 Rot. This Rot is permanent and follows the rules of the Long Death; finishing a Long Rest doesn’t remove it."),
+    B("Necrotic Bolus",13,"Necrotically infused remains, such as the remains of an Undead or Potent Essence carrying necrotic energy.","Saving throws against necrotic afflictions and other harmful consequences of necrotic energy.","You take 2d6 Necrotic damage and can’t regain Hit Points until you finish a Long Rest."),
+    B("Poison Bolus",13,"A venom gland, Poison Sac, or concentrated venom from a poisonous creature.","Saving throws against the Poisoned condition and other harmful effects of poison.","You take 2d6 Poison damage and have the Poisoned condition until you finish a Long Rest.")
+   ]],
+  ["Greater Boluses",
+   `<p>Greater Boluses require more potent components, and failure can leave you especially vulnerable to further harm. They use a DC of 15, except for the Psychic Bolus.</p>`,
+   [
+    B("Acid Bolus",15,"An Acid Sac or equivalent corrosive organ from a creature that produces concentrated acid.","Saving throws against corrosive afflictions and other harmful consequences of acid.","You take 2d6 Acid damage and have a −1 penalty to Constitution saving throws until you finish a Long Rest. The penalty stacks with itself."),
+    B("Cold Bolus",15,"The heart of a Dragon or Dragon Kin with an innate affinity for Cold.","Saving throws against harmful conditions and other consequences of Cold.","You take 2d6 Cold damage and have Vulnerability to Cold damage until you finish a Long Rest."),
+    B("Fire Bolus",15,"The heart of a Dragon or Dragon Kin with an innate affinity for Fire.","Saving throws against harmful conditions and other consequences of Fire.","You take 2d6 Fire damage and have Vulnerability to Fire damage until you finish a Long Rest."),
+    B("Lightning Bolus",15,"The heart of a Dragon or Dragon Kin with an innate affinity for Lightning.","Saving throws against harmful conditions and other consequences of Lightning.","You take 2d6 Lightning damage and have Vulnerability to Lightning damage until you finish a Long Rest."),
+    B("Psychic Bolus",18,"A portion of the brain of an Aberration. This is the most dangerous Bolus, and it carries traces of alien cognition.","Saving throws against mental afflictions and other harmful psychic consequences.","You fall into Madness and have a −1 penalty to Intelligence and Wisdom saving throws until you finish a Long Rest. The penalty stacks with itself.")
+   ]],
+  ["Notes on Ingredients",
+   `<p>Components must come from actual creatures or victims. Substitutes, synthesized ingredients, and commercial reagents can’t replace them. A component must also retain the properties of its source. For example, an ordinary heart can’t stand in for the heart of a Fire-affiliated Dragon Kin.</p>
+    <p>Dragon Kin are creatures with genuine draconic lineage or physiology. They needn’t be true Dragons, provided their hearts have the required elemental properties.</p>
+    <p>No Boluses exist yet for Force, Radiant, Thunder, Bludgeoning, Piercing, or Slashing damage.</p>`]
+ ]
+}
+;
+</script>
+<script src="../wiki.js"></script>
+</body>
+</html>
