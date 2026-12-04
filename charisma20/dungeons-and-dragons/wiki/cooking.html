@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cooking | Charisma20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../detail.css">
+</head>
+<body>
+<script src="/charisma20/charisma20-header.js" data-title="Cooking"></script>
+<div id="app"></div>
+<script>
+const T=(h,r)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const R=(t,x)=>`<p><b><i>${t}.</i></b> ${x}</p>`;
+const I=r=>T(["Ingredient","Quantity"],r);
+const O=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join("")}</ol>`;
+window.C20_PAGE=
+{
+ kind:"wiki",
+ slug:"cooking",
+ name:"Cooking",
+ category:"Rules",
+ color:"#c4702a",
+ intro:[
+  "Cooking turns harvested food and gathered ingredients into meals. A recipe lists the ingredients it requires, how to prepare and cook them, how many servings it produces, and any special effect the meal provides."
+ ],
+ sections:[
+  ["Food Points",
+   `<p>Food is measured in Food Points (FP). A creature needs a certain number of FP for a meal, based on its size.</p>`
+   +T(["Creature Size","Food Requirement"],[["Small","30 FP"],["Medium","40 FP"],["Large","70 FP"]])
+   +`<p>A recipe states the FP of each serving, or the total FP of a dish that can be divided among creatures.</p>`],
+  ["Ingredient Quality",
+   `<p>An ingredient’s quality sets its FP multiplier. Multiply the ingredient’s base FP by the multiplier to get its final FP.</p>`
+   +T(["Quality","FP Multiplier"],[["Common","×1"],["Good","×2"],["Excellent","×4"],["Exceptional","×8"],["Premium","×20"]])
+   +`<p>An ingredient’s quality is set when you harvest or acquire it. Harvested Meat is limited by the creature’s maximum Meat Quality (see Foraging, Hunting &amp; Harvesting).</p>`],
+  ["Preparing and Cooking",
+   `<p>Preparing ingredients and cooking meals are downtime activities. You can do them during a Short Rest or Long Rest if you have the ingredients, equipment, and time.</p>
+    <p>A recipe lists its preparation, cooking method, and any other conditions. Some ingredients must be prepared first, such as by soaking, cleaning, cutting, or seasoning, and this can take extra time beyond the cooking itself.</p>`],
+  ["Condiments",
+   `<p>Condiments are the seasonings and sauces some recipes require, much as an alchemical binder is required for a Bolus. Condiments provide no FP. A recipe lists the condiments it needs, and you pay the cost each time you cook it.</p>`
+   +T(["Condiment","Cost"],[["Salt","1 GP"],["Sauce","2 GP"]])
+   +`<p>The DM can allow the party to find condiments while foraging, which makes them free (see Foraging, Hunting &amp; Harvesting).</p>`],
+  ["Meal Effects",
+   `<p>Some recipes provide a benefit beyond nourishment. The recipe lists the effect, its duration, and any conditions. Unless the recipe says otherwise, a meal’s effect lasts 8 hours and ends early if you drop to 0 Hit Points.</p>
+    <p>An ingredient can have a special property that a recipe uses, but a recipe can also grant an effect without one. Not every ingredient has a special property, and a meal’s effect doesn’t require one.</p>`],
+  ["Recipes",
+   `<p>The recipes below are established dishes of Ossyra.</p>`,
+   [
+    {title:"Biyod (Bean Ludds)",label:"Traditional Lynean staple",
+     html:`<p>Biyod is made from large, locally grown Lynean beans. The beans are dried, boiled, chopped, and boiled again to remove much of their flavor. The finished pieces are soft and moist but stay distinct, rather than turning fluffy or mushy.</p><p>Biyod is usually eaten plain, alone or alongside more flavorful dishes. It is a staple throughout Lynea and beyond, and its low cost makes it a common food in poorer households.</p>`,
+     sections:[
+      {title:"Reheating Prepared Biyod",
+       html:I([["Prepared Biyod","2 servings"],["Water","As needed"]])
+        +R("Yield","2 servings, each worth 30 FP.")
+        +R("Preparation","Add water to the Biyod and heat until warm. Reheating is a downtime activity.")},
+      {title:"Preparing Biyod from Dried Beans",
+       html:I([["Dried Lynean beans","1 cup"],["Water","As needed"]])
+        +R("Yield","2 servings, each worth 30 FP.")
+        +R("Preparation","Follow these steps:")
+        +O(["Soak the dried beans overnight.","Boil the beans until they are soft enough to cut but still firm.","Drain the beans and let them cool.","Chop the beans into small, irregular pieces about the size of rice grains.","Boil the pieces a second time in fresh water to remove much of their flavor.","Drain and serve."])
+        +`<p>The soaking takes an overnight period and is best done before a Long Rest. The rest of the preparation and cooking is a downtime activity.</p>`},
+      {title:"Biyod Prices",
+       html:T(["Product","In Lynea","Outside Lynea"],[["Dried Lynean beans, 1 cup","3 GP","5 GP"],["Prepared Biyod, 2 servings","5 GP","8 GP"]])}
+     ]},
+    {title:"Reed-Wrapped Fish",label:"Traditional Lumi coastal dish",
+     html:`<p>Fish wrapped in reeds and grilled, a dish associated with Lumi coastal communities.</p>`
+      +I([["Fish, or meat from a fish-like creature","At least 10 FP"],["Reeds","As needed for wrapping"]])
+      +R("Condiments","Salt.")
+      +R("Yield","Each 10 FP of fish produces 1 serving worth 30 FP.")
+      +T(["Fish Used","Servings","Total FP"],[["10 FP","1","30 FP"],["20 FP","2","60 FP"],["30 FP","3","90 FP"],["40 FP","4","120 FP"]])
+      +R("Preparation","Wrap the fish in reeds and grill it until cooked. Preparing and grilling are a downtime activity during a Short Rest or Long Rest.")},
+    {title:"Namarisi Rice Cakes",label:"Traditional Namarisi dish",
+     html:`<p>A seasoned meat filling enclosed in boiled rice, shaped around the filling and rolled or wrapped in leaves.</p>`
+      +R("Ingredients per Serving","")
+      +I([["Meat","At least 10 FP"],["Boiled rice","1 cup"],["Leaves","As needed for wrapping"]])
+      +R("Condiments","Sauce, in a minimal amount.")
+      +R("Yield","1 serving worth 40 FP. Each additional serving requires another 10 FP of meat and another cup of boiled rice. Extra meat without extra rice doesn’t produce extra servings.")
+      +R("Preparation","Cook the meat and season it with the sauce. Place the filling inside the boiled rice, shape the rice around it, and roll or wrap it in leaves.")
+      +R("Filling Alone","The meat filling can be eaten on its own. Each 10 FP of meat used provides 20 FP of filling.")},
+    {title:"Namarisi Coastal Stew",label:"Traditional Namarisi coastal dish",
+     html:`<p>A hearty stew of meat and leafy vegetables. The broth is included in the meal’s total FP.</p>`
+      +I([["Meat","At least 10 FP"],["Leafy vegetables","1 handful"]])
+      +R("Condiments","Salt.")
+      +R("Yield","60 FP, including the broth. Each additional 10 FP of meat increases the total by 10 FP.")
+      +T(["Meat Used","Total FP"],[["10 FP","60 FP"],["20 FP","70 FP"],["30 FP","80 FP"],["40 FP","90 FP"],["50 FP","100 FP"]])
+      +R("Preparation","Cook the meat and leafy vegetables together. The broth provides no FP beyond the listed total.")}
+   ]]
+ ]
+}
+;
+</script>
+<script src="../wiki.js"></script>
+</body>
+</html>
