@@ -1,0 +1,1757 @@
+{
+ "meta": {"name": "dnd-sheet-data","version": 3,"edition": "2024","note": "Names and levels only; no book text. Add Ossyra classes with the same shape and a setting id."},
+ "classes": [
+  {
+   "id": "barbarian",
+   "name": "Barbarian",
+   "source": "PHB 2024",
+   "hitDie": 12,
+   "saves": [
+    "STR",
+    "CON"
+   ],
+   "primary": [
+    "STR"
+   ],
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Animal Handling",
+     "Athletics",
+     "Intimidation",
+     "Nature",
+     "Perception",
+     "Survival"
+    ]
+   },
+   "armor": [
+    "Light",
+    "Medium",
+    "Shield"
+   ],
+   "weapons": [
+    "Simple",
+    "Martial"
+   ],
+   "spellcasting": null,
+   "subclassLevel": 3,
+   "acFeat": "barb",
+   "subclasses": [
+    {"id": "path-of-the-berserker","name": "Path of the Berserker","source": "PHB 2024"},
+    {"id": "path-of-the-wild-heart","name": "Path of the Wild Heart","source": "PHB 2024"},
+    {"id": "path-of-the-world-tree","name": "Path of the World Tree","source": "PHB 2024"},
+    {"id": "path-of-the-zealot","name": "Path of the Zealot","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Rage"},
+    {"level": 1,"name": "Unarmored Defense"},
+    {"level": 1,"name": "Weapon Mastery"},
+    {"level": 2,"name": "Danger Sense"},
+    {"level": 2,"name": "Reckless Attack"},
+    {"level": 3,"name": "Barbarian Subclass","subclass": true},
+    {"level": 3,"name": "Primal Knowledge"},
+    {"level": 4,"name": "Ability Score Improvement"},
+    {"level": 5,"name": "Extra Attack"},
+    {"level": 5,"name": "Fast Movement"},
+    {"level": 6,"name": "Subclass Feature","subclass": true},
+    {"level": 7,"name": "Feral Instinct"},
+    {"level": 7,"name": "Instinctive Pounce"},
+    {"level": 8,"name": "Ability Score Improvement"},
+    {"level": 9,"name": "Brutal Strike"},
+    {"level": 10,"name": "Subclass Feature","subclass": true},
+    {"level": 11,"name": "Relentless Rage"},
+    {"level": 12,"name": "Ability Score Improvement"},
+    {"level": 13,"name": "Improved Brutal Strike"},
+    {"level": 14,"name": "Subclass Feature","subclass": true},
+    {"level": 15,"name": "Persistent Rage"},
+    {"level": 16,"name": "Ability Score Improvement"},
+    {"level": 17,"name": "Improved Brutal Strike"},
+    {"level": 18,"name": "Indomitable Might"},
+    {"level": 19,"name": "Epic Boon"},
+    {"level": 20,"name": "Primal Champion"}
+   ]
+  },
+  {
+   "id": "bard",
+   "name": "Bard",
+   "source": "PHB 2024",
+   "hitDie": 8,
+   "saves": [
+    "DEX",
+    "CHA"
+   ],
+   "primary": [
+    "CHA"
+   ],
+   "skills": {
+    "choose": 3,
+    "from": [
+     "Acrobatics",
+     "Animal Handling",
+     "Arcana",
+     "Athletics",
+     "Deception",
+     "History",
+     "Insight",
+     "Intimidation",
+     "Investigation",
+     "Medicine",
+     "Nature",
+     "Perception",
+     "Performance",
+     "Persuasion",
+     "Religion",
+     "Sleight of Hand",
+     "Stealth",
+     "Survival"
+    ]
+   },
+   "armor": [
+    "Light"
+   ],
+   "weapons": [
+    "Simple"
+   ],
+   "spellcasting": {"type": "full","ability": "CHA"},
+   "subclassLevel": 3,
+   "subclasses": [
+    {"id": "college-of-dance","name": "College of Dance","source": "PHB 2024","acFeat": "dance"},
+    {"id": "college-of-glamour","name": "College of Glamour","source": "PHB 2024"},
+    {"id": "college-of-lore","name": "College of Lore","source": "PHB 2024"},
+    {"id": "college-of-valor","name": "College of Valor","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Bardic Inspiration"},
+    {"level": 1,"name": "Spellcasting"},
+    {"level": 2,"name": "Expertise"},
+    {"level": 2,"name": "Jack of All Trades"},
+    {"level": 3,"name": "Bard Subclass","subclass": true},
+    {"level": 4,"name": "Ability Score Improvement"},
+    {"level": 5,"name": "Font of Inspiration"},
+    {"level": 6,"name": "Subclass Feature","subclass": true},
+    {"level": 7,"name": "Countercharm"},
+    {"level": 8,"name": "Ability Score Improvement"},
+    {"level": 9,"name": "Expertise"},
+    {"level": 10,"name": "Magical Secrets"},
+    {"level": 12,"name": "Ability Score Improvement"},
+    {"level": 14,"name": "Subclass Feature","subclass": true},
+    {"level": 16,"name": "Ability Score Improvement"},
+    {"level": 18,"name": "Superior Inspiration"},
+    {"level": 19,"name": "Epic Boon"},
+    {"level": 20,"name": "Words of Creation"}
+   ]
+  },
+  {
+   "id": "cleric",
+   "name": "Cleric",
+   "source": "PHB 2024",
+   "hitDie": 8,
+   "saves": [
+    "WIS",
+    "CHA"
+   ],
+   "primary": [
+    "WIS"
+   ],
+   "skills": {
+    "choose": 2,
+    "from": [
+     "History",
+     "Insight",
+     "Medicine",
+     "Persuasion",
+     "Religion"
+    ]
+   },
+   "armor": [
+    "Light",
+    "Medium",
+    "Shield"
+   ],
+   "weapons": [
+    "Simple"
+   ],
+   "spellcasting": {"type": "full","ability": "WIS"},
+   "subclassLevel": 3,
+   "subclasses": [
+    {"id": "life-domain","name": "Life Domain","source": "PHB 2024"},
+    {"id": "light-domain","name": "Light Domain","source": "PHB 2024"},
+    {"id": "trickery-domain","name": "Trickery Domain","source": "PHB 2024"},
+    {"id": "war-domain","name": "War Domain","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Spellcasting"},
+    {"level": 1,"name": "Divine Order"},
+    {"level": 2,"name": "Channel Divinity"},
+    {"level": 3,"name": "Cleric Subclass","subclass": true},
+    {"level": 4,"name": "Ability Score Improvement"},
+    {"level": 5,"name": "Sear Undead"},
+    {"level": 6,"name": "Subclass Feature","subclass": true},
+    {"level": 7,"name": "Blessed Strikes"},
+    {"level": 8,"name": "Ability Score Improvement"},
+    {"level": 10,"name": "Divine Intervention"},
+    {"level": 12,"name": "Ability Score Improvement"},
+    {"level": 14,"name": "Improved Blessed Strikes"},
+    {"level": 16,"name": "Ability Score Improvement"},
+    {"level": 17,"name": "Subclass Feature","subclass": true},
+    {"level": 19,"name": "Epic Boon"},
+    {"level": 20,"name": "Greater Divine Intervention"}
+   ]
+  },
+  {
+   "id": "druid",
+   "name": "Druid",
+   "source": "PHB 2024",
+   "hitDie": 8,
+   "saves": [
+    "INT",
+    "WIS"
+   ],
+   "primary": [
+    "WIS"
+   ],
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Animal Handling",
+     "Arcana",
+     "Insight",
+     "Medicine",
+     "Nature",
+     "Perception",
+     "Religion",
+     "Survival"
+    ]
+   },
+   "armor": [
+    "Light",
+    "Shield"
+   ],
+   "weapons": [
+    "Simple"
+   ],
+   "spellcasting": {"type": "full","ability": "WIS"},
+   "subclassLevel": 3,
+   "subclasses": [
+    {"id": "circle-of-the-land","name": "Circle of the Land","source": "PHB 2024"},
+    {"id": "circle-of-the-moon","name": "Circle of the Moon","source": "PHB 2024"},
+    {"id": "circle-of-the-sea","name": "Circle of the Sea","source": "PHB 2024"},
+    {"id": "circle-of-the-stars","name": "Circle of the Stars","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Spellcasting"},
+    {"level": 1,"name": "Druidic"},
+    {"level": 1,"name": "Primal Order"},
+    {"level": 2,"name": "Wild Shape"},
+    {"level": 2,"name": "Wild Companion"},
+    {"level": 3,"name": "Druid Subclass","subclass": true},
+    {"level": 4,"name": "Ability Score Improvement"},
+    {"level": 5,"name": "Wild Resurgence"},
+    {"level": 6,"name": "Subclass Feature","subclass": true},
+    {"level": 7,"name": "Elemental Fury"},
+    {"level": 8,"name": "Ability Score Improvement"},
+    {"level": 10,"name": "Subclass Feature","subclass": true},
+    {"level": 12,"name": "Ability Score Improvement"},
+    {"level": 14,"name": "Subclass Feature","subclass": true},
+    {"level": 15,"name": "Improved Elemental Fury"},
+    {"level": 16,"name": "Ability Score Improvement"},
+    {"level": 18,"name": "Beast Spells"},
+    {"level": 19,"name": "Epic Boon"},
+    {"level": 20,"name": "Archdruid"}
+   ]
+  },
+  {
+   "id": "fighter",
+   "name": "Fighter",
+   "source": "PHB 2024",
+   "hitDie": 10,
+   "saves": [
+    "STR",
+    "CON"
+   ],
+   "primary": [
+    "STR",
+    "DEX"
+   ],
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Acrobatics",
+     "Animal Handling",
+     "Athletics",
+     "History",
+     "Insight",
+     "Intimidation",
+     "Persuasion",
+     "Perception",
+     "Survival"
+    ]
+   },
+   "armor": [
+    "Light",
+    "Medium",
+    "Heavy",
+    "Shield"
+   ],
+   "weapons": [
+    "Simple",
+    "Martial"
+   ],
+   "spellcasting": null,
+   "subclassLevel": 3,
+   "subclasses": [
+    {"id": "battle-master","name": "Battle Master","source": "PHB 2024"},
+    {"id": "champion","name": "Champion","source": "PHB 2024"},
+    {
+     "id": "eldritch-knight",
+     "name": "Eldritch Knight",
+     "source": "PHB 2024",
+     "spellcasting": {"type": "third","ability": "INT"}
+    },
+    {"id": "psi-warrior","name": "Psi Warrior","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Fighting Style"},
+    {"level": 1,"name": "Second Wind"},
+    {"level": 1,"name": "Weapon Mastery"},
+    {"level": 2,"name": "Action Surge"},
+    {"level": 2,"name": "Tactical Mind"},
+    {"level": 3,"name": "Fighter Subclass","subclass": true},
+    {"level": 4,"name": "Ability Score Improvement"},
+    {"level": 5,"name": "Extra Attack"},
+    {"level": 5,"name": "Tactical Shift"},
+    {"level": 6,"name": "Ability Score Improvement"},
+    {"level": 7,"name": "Subclass Feature","subclass": true},
+    {"level": 8,"name": "Ability Score Improvement"},
+    {"level": 9,"name": "Indomitable"},
+    {"level": 9,"name": "Tactical Master"},
+    {"level": 10,"name": "Subclass Feature","subclass": true},
+    {"level": 11,"name": "Two Extra Attacks"},
+    {"level": 12,"name": "Ability Score Improvement"},
+    {"level": 13,"name": "Studied Attacks"},
+    {"level": 14,"name": "Ability Score Improvement"},
+    {"level": 15,"name": "Subclass Feature","subclass": true},
+    {"level": 16,"name": "Ability Score Improvement"},
+    {"level": 18,"name": "Subclass Feature","subclass": true},
+    {"level": 19,"name": "Epic Boon"},
+    {"level": 20,"name": "Three Extra Attacks"}
+   ]
+  },
+  {
+   "id": "monk",
+   "name": "Monk",
+   "source": "PHB 2024",
+   "hitDie": 8,
+   "saves": [
+    "STR",
+    "DEX"
+   ],
+   "primary": [
+    "DEX",
+    "WIS"
+   ],
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Acrobatics",
+     "Athletics",
+     "History",
+     "Insight",
+     "Religion",
+     "Stealth"
+    ]
+   },
+   "armor": [],
+   "weapons": [
+    "Simple",
+    "Martial (Light)"
+   ],
+   "spellcasting": null,
+   "subclassLevel": 3,
+   "acFeat": "monk",
+   "subclasses": [
+    {"id": "warrior-of-mercy","name": "Warrior of Mercy","source": "PHB 2024"},
+    {"id": "warrior-of-shadow","name": "Warrior of Shadow","source": "PHB 2024"},
+    {"id": "warrior-of-the-elements","name": "Warrior of the Elements","source": "PHB 2024"},
+    {"id": "warrior-of-the-open-hand","name": "Warrior of the Open Hand","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Martial Arts"},
+    {"level": 1,"name": "Unarmored Defense"},
+    {"level": 2,"name": "Monk’s Focus"},
+    {"level": 2,"name": "Unarmored Movement"},
+    {"level": 2,"name": "Uncanny Metabolism"},
+    {"level": 3,"name": "Deflect Attacks"},
+    {"level": 3,"name": "Monk Subclass","subclass": true},
+    {"level": 4,"name": "Slow Fall"},
+    {"level": 4,"name": "Ability Score Improvement"},
+    {"level": 5,"name": "Extra Attack"},
+    {"level": 5,"name": "Stunning Strike"},
+    {"level": 6,"name": "Empowered Strikes"},
+    {"level": 6,"name": "Subclass Feature","subclass": true},
+    {"level": 7,"name": "Evasion"},
+    {"level": 8,"name": "Ability Score Improvement"},
+    {"level": 9,"name": "Acrobatic Movement"},
+    {"level": 10,"name": "Heightened Focus"},
+    {"level": 10,"name": "Self-Restoration"},
+    {"level": 11,"name": "Subclass Feature","subclass": true},
+    {"level": 12,"name": "Ability Score Improvement"},
+    {"level": 13,"name": "Deflect Energy"},
+    {"level": 14,"name": "Disciplined Survivor"},
+    {"level": 15,"name": "Perfect Focus"},
+    {"level": 16,"name": "Ability Score Improvement"},
+    {"level": 17,"name": "Subclass Feature","subclass": true},
+    {"level": 18,"name": "Superior Defense"},
+    {"level": 19,"name": "Epic Boon"},
+    {"level": 20,"name": "Body and Mind"}
+   ]
+  },
+  {
+   "id": "paladin",
+   "name": "Paladin",
+   "source": "PHB 2024",
+   "hitDie": 10,
+   "saves": [
+    "WIS",
+    "CHA"
+   ],
+   "primary": [
+    "STR",
+    "CHA"
+   ],
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Athletics",
+     "Insight",
+     "Intimidation",
+     "Medicine",
+     "Persuasion",
+     "Religion"
+    ]
+   },
+   "armor": [
+    "Light",
+    "Medium",
+    "Heavy",
+    "Shield"
+   ],
+   "weapons": [
+    "Simple",
+    "Martial"
+   ],
+   "spellcasting": {"type": "half","ability": "CHA"},
+   "subclassLevel": 3,
+   "subclasses": [
+    {"id": "oath-of-devotion","name": "Oath of Devotion","source": "PHB 2024"},
+    {"id": "oath-of-glory","name": "Oath of Glory","source": "PHB 2024"},
+    {"id": "oath-of-the-ancients","name": "Oath of the Ancients","source": "PHB 2024"},
+    {"id": "oath-of-vengeance","name": "Oath of Vengeance","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Lay On Hands"},
+    {"level": 1,"name": "Spellcasting"},
+    {"level": 1,"name": "Weapon Mastery"},
+    {"level": 2,"name": "Fighting Style"},
+    {"level": 2,"name": "Paladin’s Smite"},
+    {"level": 3,"name": "Channel Divinity"},
+    {"level": 3,"name": "Paladin Subclass","subclass": true},
+    {"level": 4,"name": "Ability Score Improvement"},
+    {"level": 5,"name": "Extra Attack"},
+    {"level": 5,"name": "Faithful Steed"},
+    {"level": 6,"name": "Aura of Protection"},
+    {"level": 7,"name": "Subclass Feature","subclass": true},
+    {"level": 8,"name": "Ability Score Improvement"},
+    {"level": 9,"name": "Abjure Foes"},
+    {"level": 10,"name": "Aura of Courage"},
+    {"level": 11,"name": "Radiant Strikes"},
+    {"level": 12,"name": "Ability Score Improvement"},
+    {"level": 14,"name": "Restoring Touch"},
+    {"level": 15,"name": "Subclass Feature","subclass": true},
+    {"level": 16,"name": "Ability Score Improvement"},
+    {"level": 18,"name": "Aura Expansion"},
+    {"level": 19,"name": "Epic Boon"},
+    {"level": 20,"name": "Subclass Feature","subclass": true}
+   ]
+  },
+  {
+   "id": "ranger",
+   "name": "Ranger",
+   "source": "PHB 2024",
+   "hitDie": 10,
+   "saves": [
+    "STR",
+    "DEX"
+   ],
+   "primary": [
+    "DEX",
+    "WIS"
+   ],
+   "skills": {
+    "choose": 3,
+    "from": [
+     "Animal Handling",
+     "Athletics",
+     "Insight",
+     "Investigation",
+     "Nature",
+     "Perception",
+     "Stealth",
+     "Survival"
+    ]
+   },
+   "armor": [
+    "Light",
+    "Medium",
+    "Shield"
+   ],
+   "weapons": [
+    "Simple",
+    "Martial"
+   ],
+   "spellcasting": {"type": "half","ability": "WIS"},
+   "subclassLevel": 3,
+   "subclasses": [
+    {"id": "beast-master","name": "Beast Master","source": "PHB 2024"},
+    {"id": "fey-wanderer","name": "Fey Wanderer","source": "PHB 2024"},
+    {"id": "gloom-stalker","name": "Gloom Stalker","source": "PHB 2024"},
+    {"id": "hunter","name": "Hunter","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Spellcasting"},
+    {"level": 1,"name": "Favored Enemy"},
+    {"level": 1,"name": "Weapon Mastery"},
+    {"level": 2,"name": "Deft Explorer"},
+    {"level": 2,"name": "Fighting Style"},
+    {"level": 3,"name": "Ranger Subclass","subclass": true},
+    {"level": 4,"name": "Ability Score Improvement"},
+    {"level": 5,"name": "Extra Attack"},
+    {"level": 6,"name": "Roving"},
+    {"level": 7,"name": "Subclass Feature","subclass": true},
+    {"level": 8,"name": "Ability Score Improvement"},
+    {"level": 9,"name": "Expertise"},
+    {"level": 10,"name": "Tireless"},
+    {"level": 11,"name": "Subclass Feature","subclass": true},
+    {"level": 12,"name": "Ability Score Improvement"},
+    {"level": 13,"name": "Relentless Hunter"},
+    {"level": 14,"name": "Nature’s Veil"},
+    {"level": 15,"name": "Subclass Feature","subclass": true},
+    {"level": 16,"name": "Ability Score Improvement"},
+    {"level": 17,"name": "Precise Hunter"},
+    {"level": 18,"name": "Feral Senses"},
+    {"level": 19,"name": "Epic Boon"},
+    {"level": 20,"name": "Foe Slayer"}
+   ]
+  },
+  {
+   "id": "rogue",
+   "name": "Rogue",
+   "source": "PHB 2024",
+   "hitDie": 8,
+   "saves": [
+    "DEX",
+    "INT"
+   ],
+   "primary": [
+    "DEX"
+   ],
+   "skills": {
+    "choose": 4,
+    "from": [
+     "Acrobatics",
+     "Athletics",
+     "Deception",
+     "Insight",
+     "Intimidation",
+     "Investigation",
+     "Perception",
+     "Persuasion",
+     "Sleight of Hand",
+     "Stealth"
+    ]
+   },
+   "armor": [
+    "Light"
+   ],
+   "weapons": [
+    "Simple",
+    "Martial (Finesse or Light)"
+   ],
+   "spellcasting": null,
+   "subclassLevel": 3,
+   "subclasses": [
+    {
+     "id": "arcane-trickster",
+     "name": "Arcane Trickster",
+     "source": "PHB 2024",
+     "spellcasting": {"type": "third","ability": "INT"}
+    },
+    {"id": "assassin","name": "Assassin","source": "PHB 2024"},
+    {"id": "soulknife","name": "Soulknife","source": "PHB 2024"},
+    {"id": "thief","name": "Thief","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Expertise"},
+    {"level": 1,"name": "Sneak Attack"},
+    {"level": 1,"name": "Thieves’ Cant"},
+    {"level": 1,"name": "Weapon Mastery"},
+    {"level": 2,"name": "Cunning Action"},
+    {"level": 3,"name": "Rogue Subclass","subclass": true},
+    {"level": 3,"name": "Steady Aim"},
+    {"level": 4,"name": "Ability Score Improvement"},
+    {"level": 5,"name": "Cunning Strike"},
+    {"level": 5,"name": "Uncanny Dodge"},
+    {"level": 6,"name": "Expertise"},
+    {"level": 7,"name": "Evasion"},
+    {"level": 7,"name": "Reliable Talent"},
+    {"level": 8,"name": "Ability Score Improvement"},
+    {"level": 9,"name": "Subclass Feature","subclass": true},
+    {"level": 10,"name": "Ability Score Improvement"},
+    {"level": 11,"name": "Improved Cunning Strike"},
+    {"level": 12,"name": "Ability Score Improvement"},
+    {"level": 13,"name": "Subclass Feature","subclass": true},
+    {"level": 14,"name": "Devious Strikes"},
+    {"level": 15,"name": "Slippery Mind"},
+    {"level": 16,"name": "Ability Score Improvement"},
+    {"level": 17,"name": "Subclass Feature","subclass": true},
+    {"level": 18,"name": "Elusive"},
+    {"level": 19,"name": "Epic Boon"},
+    {"level": 20,"name": "Stroke of Luck"}
+   ]
+  },
+  {
+   "id": "sorcerer",
+   "name": "Sorcerer",
+   "source": "PHB 2024",
+   "hitDie": 6,
+   "saves": [
+    "CON",
+    "CHA"
+   ],
+   "primary": [
+    "CHA"
+   ],
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Arcana",
+     "Deception",
+     "Insight",
+     "Intimidation",
+     "Persuasion",
+     "Religion"
+    ]
+   },
+   "armor": [],
+   "weapons": [
+    "Simple"
+   ],
+   "spellcasting": {"type": "full","ability": "CHA"},
+   "subclassLevel": 3,
+   "subclasses": [
+    {"id": "aberrant-sorcery","name": "Aberrant Sorcery","source": "PHB 2024"},
+    {"id": "clockwork-sorcery","name": "Clockwork Sorcery","source": "PHB 2024"},
+    {"id": "draconic-sorcery","name": "Draconic Sorcery","source": "PHB 2024","acFeat": "draco"},
+    {"id": "wild-magic-sorcery","name": "Wild Magic Sorcery","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Spellcasting"},
+    {"level": 1,"name": "Innate Sorcery"},
+    {"level": 2,"name": "Font of Magic"},
+    {"level": 2,"name": "Metamagic"},
+    {"level": 3,"name": "Sorcerer Subclass","subclass": true},
+    {"level": 4,"name": "Ability Score Improvement"},
+    {"level": 5,"name": "Sorcerous Restoration"},
+    {"level": 6,"name": "Subclass Feature","subclass": true},
+    {"level": 7,"name": "Sorcery Incarnate"},
+    {"level": 8,"name": "Ability Score Improvement"},
+    {"level": 12,"name": "Ability Score Improvement"},
+    {"level": 14,"name": "Subclass Feature","subclass": true},
+    {"level": 16,"name": "Ability Score Improvement"},
+    {"level": 18,"name": "Subclass Feature","subclass": true},
+    {"level": 19,"name": "Epic Boon"},
+    {"level": 20,"name": "Arcane Apotheosis"}
+   ]
+  },
+  {
+   "id": "warlock",
+   "name": "Warlock",
+   "source": "PHB 2024",
+   "hitDie": 8,
+   "saves": [
+    "WIS",
+    "CHA"
+   ],
+   "primary": [
+    "CHA"
+   ],
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Arcana",
+     "Deception",
+     "History",
+     "Intimidation",
+     "Investigation",
+     "Nature",
+     "Religion"
+    ]
+   },
+   "armor": [
+    "Light"
+   ],
+   "weapons": [
+    "Simple"
+   ],
+   "spellcasting": {"type": "pact","ability": "CHA"},
+   "subclassLevel": 3,
+   "subclasses": [
+    {"id": "archfey-patron","name": "Archfey Patron","source": "PHB 2024"},
+    {"id": "celestial-patron","name": "Celestial Patron","source": "PHB 2024"},
+    {"id": "fiend-patron","name": "Fiend Patron","source": "PHB 2024"},
+    {"id": "great-old-one-patron","name": "Great Old One Patron","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Eldritch Invocations"},
+    {"level": 1,"name": "Pact Magic"},
+    {"level": 2,"name": "Magical Cunning"},
+    {"level": 3,"name": "Warlock Subclass","subclass": true},
+    {"level": 4,"name": "Ability Score Improvement"},
+    {"level": 6,"name": "Subclass Feature","subclass": true},
+    {"level": 8,"name": "Ability Score Improvement"},
+    {"level": 9,"name": "Contact Patron"},
+    {"level": 10,"name": "Subclass Feature","subclass": true},
+    {"level": 11,"name": "Mystic Arcanum"},
+    {"level": 12,"name": "Ability Score Improvement"},
+    {"level": 13,"name": "Mystic Arcanum"},
+    {"level": 14,"name": "Subclass Feature","subclass": true},
+    {"level": 15,"name": "Mystic Arcanum"},
+    {"level": 16,"name": "Ability Score Improvement"},
+    {"level": 17,"name": "Mystic Arcanum"},
+    {"level": 19,"name": "Epic Boon"},
+    {"level": 20,"name": "Eldritch Master"}
+   ]
+  },
+  {
+   "id": "wizard",
+   "name": "Wizard",
+   "source": "PHB 2024",
+   "hitDie": 6,
+   "saves": [
+    "INT",
+    "WIS"
+   ],
+   "primary": [
+    "INT"
+   ],
+   "skills": {
+    "choose": 2,
+    "from": [
+     "Arcana",
+     "History",
+     "Insight",
+     "Investigation",
+     "Medicine",
+     "Nature",
+     "Religion"
+    ]
+   },
+   "armor": [],
+   "weapons": [
+    "Simple"
+   ],
+   "spellcasting": {"type": "full","ability": "INT"},
+   "subclassLevel": 3,
+   "subclasses": [
+    {"id": "abjurer","name": "Abjurer","source": "PHB 2024"},
+    {"id": "diviner","name": "Diviner","source": "PHB 2024"},
+    {"id": "evoker","name": "Evoker","source": "PHB 2024"},
+    {"id": "illusionist","name": "Illusionist","source": "PHB 2024"}
+   ],
+   "features": [
+    {"level": 1,"name": "Spellcasting"},
+    {"level": 1,"name": "Ritual Adept"},
+    {"level": 1,"name": "Arcane Recovery"},
+    {"level": 2,"name": "Scholar"},
+    {"level": 3,"name": "Wizard Subclass","subclass": true},
+    {"level": 4,"name": "Ability Score Improvement"},
+    {"level": 5,"name": "Memorize Spell"},
+    {"level": 6,"name": "Subclass Feature","subclass": true},
+    {"level": 8,"name": "Ability Score Improvement"},
+    {"level": 10,"name": "Subclass Feature","subclass": true},
+    {"level": 12,"name": "Ability Score Improvement"},
+    {"level": 14,"name": "Subclass Feature","subclass": true},
+    {"level": 16,"name": "Ability Score Improvement"},
+    {"level": 18,"name": "Spell Mastery"},
+    {"level": 19,"name": "Epic Boon"},
+    {"level": 20,"name": "Signature Spells"}
+   ]
+  }
+ ],
+ "species": [
+  {
+   "id": "aasimar",
+   "name": "Aasimar",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": [
+    "Medium",
+    "Small"
+   ],
+   "speed": 30,
+   "darkvision": 60,
+   "resistances": [
+    "Necrotic",
+    "Radiant"
+   ],
+   "choices": [
+    {
+     "name": "Celestial Revelation",
+     "level": 3,
+     "options": [
+      "Heavenly Wings",
+      "Inner Radiance",
+      "Necrotic Shroud"
+     ]
+    }
+   ],
+   "traits": [
+    {"name": "Celestial Resistance"},
+    {"name": "Darkvision"},
+    {"name": "Healing Hands"},
+    {"name": "Light Bearer"},
+    {"name": "Celestial Revelation","level": 3}
+   ]
+  },
+  {
+   "id": "dragonborn",
+   "name": "Dragonborn",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": "Medium",
+   "speed": 30,
+   "darkvision": 60,
+   "choices": [
+    {
+     "name": "Draconic Ancestry",
+     "options": [
+      {"name": "Black","damage": "Acid"},
+      {"name": "Blue","damage": "Lightning"},
+      {"name": "Brass","damage": "Fire"},
+      {"name": "Bronze","damage": "Lightning"},
+      {"name": "Copper","damage": "Acid"},
+      {"name": "Gold","damage": "Fire"},
+      {"name": "Green","damage": "Poison"},
+      {"name": "Red","damage": "Fire"},
+      {"name": "Silver","damage": "Cold"},
+      {"name": "White","damage": "Cold"}
+     ]
+    }
+   ],
+   "traits": [
+    {"name": "Draconic Ancestry"},
+    {"name": "Breath Weapon"},
+    {"name": "Damage Resistance"},
+    {"name": "Darkvision"},
+    {"name": "Draconic Flight","level": 5}
+   ]
+  },
+  {
+   "id": "dwarf",
+   "name": "Dwarf",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": "Medium",
+   "speed": 30,
+   "darkvision": 120,
+   "resistances": [
+    "Poison"
+   ],
+   "hpPerLevel": 1,
+   "traits": [
+    {"name": "Darkvision"},
+    {"name": "Dwarven Resilience"},
+    {"name": "Dwarven Toughness"},
+    {"name": "Stonecunning"}
+   ]
+  },
+  {
+   "id": "elf",
+   "name": "Elf",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": "Medium",
+   "speed": 30,
+   "darkvision": 60,
+   "choices": [
+    {
+     "name": "Elven Lineage",
+     "options": [
+      {"name": "Drow","darkvision": 120},
+      {"name": "High Elf"},
+      {"name": "Wood Elf","speed": 35}
+     ]
+    }
+   ],
+   "traits": [
+    {"name": "Darkvision"},
+    {"name": "Elven Lineage"},
+    {"name": "Fey Ancestry"},
+    {"name": "Keen Senses"},
+    {"name": "Trance"}
+   ]
+  },
+  {
+   "id": "gnome",
+   "name": "Gnome",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": "Small",
+   "speed": 30,
+   "darkvision": 60,
+   "choices": [
+    {
+     "name": "Gnomish Lineage",
+     "options": [
+      "Forest Gnome",
+      "Rock Gnome"
+     ]
+    }
+   ],
+   "traits": [
+    {"name": "Darkvision"},
+    {"name": "Gnomish Cunning"},
+    {"name": "Gnomish Lineage"}
+   ]
+  },
+  {
+   "id": "goliath",
+   "name": "Goliath",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": "Medium",
+   "speed": 35,
+   "darkvision": 0,
+   "choices": [
+    {
+     "name": "Giant Ancestry",
+     "options": [
+      "Cloud’s Jaunt",
+      "Fire’s Burn",
+      "Frost’s Chill",
+      "Hill’s Tumble",
+      "Stone’s Endurance",
+      "Storm’s Thunder"
+     ]
+    }
+   ],
+   "traits": [
+    {"name": "Giant Ancestry"},
+    {"name": "Large Form","level": 5},
+    {"name": "Powerful Build"}
+   ]
+  },
+  {
+   "id": "halfling",
+   "name": "Halfling",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": "Small",
+   "speed": 30,
+   "darkvision": 0,
+   "traits": [
+    {"name": "Brave"},
+    {"name": "Halfling Nimbleness"},
+    {"name": "Luck"},
+    {"name": "Naturally Stealthy"}
+   ]
+  },
+  {
+   "id": "human",
+   "name": "Human",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": [
+    "Medium",
+    "Small"
+   ],
+   "speed": 30,
+   "darkvision": 0,
+   "traits": [
+    {"name": "Resourceful"},
+    {"name": "Skillful"},
+    {"name": "Versatile"}
+   ]
+  },
+  {
+   "id": "orc",
+   "name": "Orc",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": "Medium",
+   "speed": 30,
+   "darkvision": 120,
+   "traits": [
+    {"name": "Adrenaline Rush"},
+    {"name": "Darkvision"},
+    {"name": "Relentless Endurance"}
+   ]
+  },
+  {
+   "id": "tiefling",
+   "name": "Tiefling",
+   "source": "PHB 2024",
+   "creatureType": "Humanoid",
+   "size": [
+    "Small",
+    "Medium"
+   ],
+   "speed": 30,
+   "darkvision": 60,
+   "choices": [
+    {
+     "name": "Fiendish Legacy",
+     "options": [
+      {"name": "Abyssal","resistance": "Poison"},
+      {"name": "Chthonic","resistance": "Necrotic"},
+      {"name": "Infernal","resistance": "Fire"}
+     ]
+    }
+   ],
+   "traits": [
+    {"name": "Darkvision"},
+    {"name": "Fiendish Legacy"},
+    {"name": "Otherworldly Presence"}
+   ]
+  },
+  {
+   "id": "aelyasari",
+   "name": "Aelyasari",
+   "source": "Ossyra",
+   "setting": "ossyra-2026",
+   "creatureType": null,
+   "size": null,
+   "speed": null,
+   "darkvision": null,
+   "traits": []
+  },
+  {
+   "id": "malverin",
+   "name": "Malverin",
+   "source": "Ossyra",
+   "setting": "ossyra-2026",
+   "creatureType": null,
+   "size": null,
+   "speed": null,
+   "darkvision": null,
+   "traits": []
+  }
+ ],
+ "spells": [
+  {"id": "acid-splash","name": "Acid Splash","level": 0,"school": "Evocation","cast": "Action","range": "60 feet","hit": "DEX","dmg": "1d6","type": "Acid"},
+  {"id": "blade-ward","name": "Blade Ward","level": 0,"school": "Abjuration","cast": "Action","range": "Self"},
+  {"id": "booming-blade","name": "Booming Blade","level": 0,"school": "Evocation","cast": "Action","range": "Self"},
+  {"id": "chill-touch","name": "Chill Touch","level": 0,"school": "Necromancy","cast": "Action","range": "120 feet","hit": "R","dmg": "1d10","type": "Necrotic"},
+  {"id": "control-flames","name": "Control Flames","level": 0,"school": "Transmutation","cast": "Action","range": "60 feet"},
+  {"id": "create-bonfire","name": "Create Bonfire","level": 0,"school": "Conjuration","cast": "Action","range": "60 feet","conc": true,"hit": "DEX","dmg": "1d8","type": "Fire"},
+  {"id": "dancing-lights","name": "Dancing Lights","level": 0,"school": "Illusion","cast": "Action","range": "120 feet","conc": true},
+  {"id": "druidcraft","name": "Druidcraft","level": 0,"school": "Transmutation","cast": "Action","range": "30 feet"},
+  {"id": "eldritch-blast","name": "Eldritch Blast","level": 0,"school": "Evocation","cast": "Action","range": "120 feet","hit": "R","dmg": "1d10","type": "Force"},
+  {"id": "elementalism","name": "Elementalism","level": 0,"school": "Transmutation","cast": "Action","range": "30 feet"},
+  {"id": "encode-thoughts","name": "Encode Thoughts","level": 0,"school": "Enchantment","cast": "Action","range": "Self"},
+  {"id": "fire-bolt","name": "Fire Bolt","level": 0,"school": "Evocation","cast": "Action","range": "120 feet","hit": "R","dmg": "1d10","type": "Fire"},
+  {"id": "friends","name": "Friends","level": 0,"school": "Enchantment","cast": "Action","range": "Self","conc": true},
+  {"id": "frostbite","name": "Frostbite","level": 0,"school": "Evocation","cast": "Action","range": "60 feet","hit": "CON","dmg": "1d6","type": "Cold"},
+  {"id": "green-flame-blade","name": "Green-Flame Blade","level": 0,"school": "Evocation","cast": "Action","range": "Self"},
+  {"id": "guidance","name": "Guidance","level": 0,"school": "Divination","cast": "Action","range": "Touch","conc": true},
+  {"id": "gust","name": "Gust","level": 0,"school": "Transmutation","cast": "Action","range": "30 feet","hit": "STR"},
+  {"id": "infestation","name": "Infestation","level": 0,"school": "Conjuration","cast": "Action","range": "30 feet","hit": "CON","dmg": "1d6","type": "Poison"},
+  {"id": "light","name": "Light","level": 0,"school": "Evocation","cast": "Action","range": "Touch"},
+  {"id": "lightning-lure","name": "Lightning Lure","level": 0,"school": "Evocation","cast": "Action","range": "15 feet","hit": "STR","dmg": "1d8","type": "Lightning"},
+  {"id": "mage-hand","name": "Mage Hand","level": 0,"school": "Conjuration","cast": "Action","range": "30 feet"},
+  {"id": "mending","name": "Mending","level": 0,"school": "Transmutation","cast": "1 minute","range": "Touch"},
+  {"id": "message","name": "Message","level": 0,"school": "Transmutation","cast": "Action","range": "120 feet"},
+  {"id": "mind-sliver","name": "Mind Sliver","level": 0,"school": "Enchantment","cast": "Action","range": "60 feet","hit": "INT","dmg": "1d6","type": "Psychic"},
+  {"id": "minor-illusion","name": "Minor Illusion","level": 0,"school": "Illusion","cast": "Action","range": "30 feet"},
+  {"id": "mold-earth","name": "Mold Earth","level": 0,"school": "Transmutation","cast": "Action","range": "30 feet"},
+  {"id": "poison-spray","name": "Poison Spray","level": 0,"school": "Necromancy","cast": "Action","range": "30 feet","hit": "CON","dmg": "1d12","type": "Poison"},
+  {"id": "prestidigitation","name": "Prestidigitation","level": 0,"school": "Transmutation","cast": "Action","range": "10 feet"},
+  {"id": "primal-savagery","name": "Primal Savagery","level": 0,"school": "Transmutation","cast": "Action","range": "Self","hit": "M","dmg": "1d10","type": "Acid"},
+  {"id": "produce-flame","name": "Produce Flame","level": 0,"school": "Conjuration","cast": "Bonus Action","range": "Self","hit": "R","dmg": "1d8","type": "Fire"},
+  {"id": "ray-of-frost","name": "Ray of Frost","level": 0,"school": "Evocation","cast": "Action","range": "60 feet","hit": "R","dmg": "1d8","type": "Cold"},
+  {"id": "resistance","name": "Resistance","level": 0,"school": "Abjuration","cast": "Action","range": "Touch","conc": true},
+  {"id": "sacred-flame","name": "Sacred Flame","level": 0,"school": "Evocation","cast": "Action","range": "60 feet","hit": "DEX","dmg": "1d8","type": "Radiant"},
+  {"id": "shape-water","name": "Shape Water","level": 0,"school": "Transmutation","cast": "Action","range": "30 feet"},
+  {"id": "shillelagh","name": "Shillelagh","level": 0,"school": "Transmutation","cast": "Bonus Action","range": "Self"},
+  {"id": "shocking-grasp","name": "Shocking Grasp","level": 0,"school": "Evocation","cast": "Action","range": "Touch","hit": "M","dmg": "1d8","type": "Lightning"},
+  {"id": "sorcerous-burst","name": "Sorcerous Burst","level": 0,"school": "Evocation","cast": "Action","range": "120 feet","hit": "R","dmg": "1d8","type": "Varies"},
+  {"id": "spare-the-dying","name": "Spare the Dying","level": 0,"school": "Necromancy","cast": "Action","range": "15 feet"},
+  {"id": "starry-wisp","name": "Starry Wisp","level": 0,"school": "Evocation","cast": "Action","range": "60 feet","hit": "R","dmg": "1d8","type": "Radiant"},
+  {"id": "sword-burst","name": "Sword Burst","level": 0,"school": "Conjuration","cast": "Action","range": "5 feet","hit": "DEX","dmg": "1d6","type": "Force"},
+  {"id": "thaumaturgy","name": "Thaumaturgy","level": 0,"school": "Transmutation","cast": "Action","range": "30 feet"},
+  {"id": "thorn-whip","name": "Thorn Whip","level": 0,"school": "Transmutation","cast": "Action","range": "30 feet","hit": "M","dmg": "1d6","type": "Piercing"},
+  {"id": "thunderclap","name": "Thunderclap","level": 0,"school": "Evocation","cast": "Action","range": "5 feet","hit": "CON","dmg": "1d6","type": "Thunder"},
+  {"id": "toll-the-dead","name": "Toll the Dead","level": 0,"school": "Necromancy","cast": "Action","range": "60 feet","hit": "WIS","dmg": "1d8","type": "Necrotic"},
+  {"id": "true-strike","name": "True Strike","level": 0,"school": "Divination","cast": "Action","range": "Self"},
+  {"id": "vicious-mockery","name": "Vicious Mockery","level": 0,"school": "Enchantment","cast": "Action","range": "60 feet","hit": "WIS","dmg": "1d6","type": "Psychic"},
+  {"id": "word-of-radiance","name": "Word of Radiance","level": 0,"school": "Evocation","cast": "Action","range": "5 feet","hit": "CON","dmg": "1d6","type": "Radiant"},
+  {"id": "bane","name": "Bane","level": 1,"school": "Enchantment","cast": "Action","range": "30 feet","conc": true,"hit": "CHA"},
+  {"id": "bless","name": "Bless","level": 1,"school": "Enchantment","cast": "Action","range": "30 feet","conc": true},
+  {"id": "burning-hands","name": "Burning Hands","level": 1,"school": "Evocation","cast": "Action","range": "Self","hit": "DEX","dmg": "3d6","type": "Fire"},
+  {"id": "charm-person","name": "Charm Person","level": 1,"school": "Enchantment","cast": "Action","range": "30 feet","hit": "WIS"},
+  {"id": "chromatic-orb","name": "Chromatic Orb","level": 1,"school": "Evocation","cast": "Action","range": "90 feet","hit": "R","dmg": "3d8","type": "Varies"},
+  {"id": "command","name": "Command","level": 1,"school": "Enchantment","cast": "Action","range": "60 feet","hit": "WIS"},
+  {"id": "cure-wounds","name": "Cure Wounds","level": 1,"school": "Abjuration","cast": "Action","range": "Touch","dmg": "2d8","type": "Healing"},
+  {"id": "detect-magic","name": "Detect Magic","level": 1,"school": "Divination","cast": "Action","range": "Self","conc": true,"ritual": true},
+  {"id": "disguise-self","name": "Disguise Self","level": 1,"school": "Illusion","cast": "Action","range": "Self"},
+  {"id": "faerie-fire","name": "Faerie Fire","level": 1,"school": "Evocation","cast": "Action","range": "60 feet","conc": true,"hit": "DEX"},
+  {"id": "find-familiar","name": "Find Familiar","level": 1,"school": "Conjuration","cast": "1 hour","range": "10 feet","ritual": true},
+  {"id": "guiding-bolt","name": "Guiding Bolt","level": 1,"school": "Evocation","cast": "Action","range": "120 feet","hit": "R","dmg": "4d6","type": "Radiant"},
+  {"id": "healing-word","name": "Healing Word","level": 1,"school": "Abjuration","cast": "Bonus Action","range": "60 feet","dmg": "2d4","type": "Healing"},
+  {"id": "hex","name": "Hex","level": 1,"school": "Enchantment","cast": "Bonus Action","range": "90 feet","conc": true},
+  {"id": "hunters-mark","name": "Hunter’s Mark","level": 1,"school": "Divination","cast": "Bonus Action","range": "90 feet","conc": true,"dmg": "1d6","type": "Force"},
+  {"id": "identify","name": "Identify","level": 1,"school": "Divination","cast": "1 minute","range": "Touch","ritual": true},
+  {"id": "inflict-wounds","name": "Inflict Wounds","level": 1,"school": "Necromancy","cast": "Action","range": "Touch","hit": "M","dmg": "2d10","type": "Necrotic"},
+  {"id": "mage-armor","name": "Mage Armor","level": 1,"school": "Abjuration","cast": "Action","range": "Touch"},
+  {"id": "magic-missile","name": "Magic Missile","level": 1,"school": "Evocation","cast": "Action","range": "120 feet","dmg": "3×(1d4+1)","type": "Force"},
+  {"id": "ray-of-sickness","name": "Ray of Sickness","level": 1,"school": "Necromancy","cast": "Action","range": "60 feet","hit": "R","dmg": "2d8","type": "Poison"},
+  {"id": "shield","name": "Shield","level": 1,"school": "Abjuration","cast": "Reaction","range": "Self"},
+  {"id": "sleep","name": "Sleep","level": 1,"school": "Enchantment","cast": "Action","range": "90 feet","conc": true},
+  {"id": "thunderwave","name": "Thunderwave","level": 1,"school": "Evocation","cast": "Action","range": "Self","hit": "CON","dmg": "2d8","type": "Thunder"},
+  {"id": "witch-bolt","name": "Witch Bolt","level": 1,"school": "Evocation","cast": "Action","range": "30 feet","conc": true,"hit": "R","dmg": "2d12","type": "Lightning"},
+  {"id": "aid","name": "Aid","level": 2,"school": "Abjuration","cast": "Action","range": "30 feet"},
+  {"id": "hold-person","name": "Hold Person","level": 2,"school": "Enchantment","cast": "Action","range": "60 feet","conc": true,"hit": "WIS"},
+  {"id": "invisibility","name": "Invisibility","level": 2,"school": "Illusion","cast": "Action","range": "Touch","conc": true},
+  {"id": "lesser-restoration","name": "Lesser Restoration","level": 2,"school": "Abjuration","cast": "Bonus Action","range": "Touch"},
+  {"id": "mirror-image","name": "Mirror Image","level": 2,"school": "Illusion","cast": "Action","range": "Self"},
+  {"id": "misty-step","name": "Misty Step","level": 2,"school": "Conjuration","cast": "Bonus Action","range": "Self"},
+  {"id": "moonbeam","name": "Moonbeam","level": 2,"school": "Evocation","cast": "Action","range": "120 feet","conc": true,"hit": "CON","dmg": "2d10","type": "Radiant"},
+  {"id": "scorching-ray","name": "Scorching Ray","level": 2,"school": "Evocation","cast": "Action","range": "120 feet","hit": "R","dmg": "2d6","type": "Fire"},
+  {"id": "shatter","name": "Shatter","level": 2,"school": "Evocation","cast": "Action","range": "60 feet","hit": "CON","dmg": "3d8","type": "Thunder"},
+  {"id": "spiritual-weapon","name": "Spiritual Weapon","level": 2,"school": "Evocation","cast": "Bonus Action","range": "60 feet","hit": "M","dmg": "1d8","type": "Force"},
+  {"id": "web","name": "Web","level": 2,"school": "Conjuration","cast": "Action","range": "60 feet","conc": true,"hit": "DEX"},
+  {"id": "call-lightning","name": "Call Lightning","level": 3,"school": "Conjuration","cast": "Action","range": "120 feet","conc": true,"hit": "DEX","dmg": "3d10","type": "Lightning"},
+  {"id": "counterspell","name": "Counterspell","level": 3,"school": "Abjuration","cast": "Reaction","range": "60 feet","hit": "CON"},
+  {"id": "dispel-magic","name": "Dispel Magic","level": 3,"school": "Abjuration","cast": "Action","range": "120 feet"},
+  {"id": "fireball","name": "Fireball","level": 3,"school": "Evocation","cast": "Action","range": "150 feet","hit": "DEX","dmg": "8d6","type": "Fire"},
+  {"id": "fly","name": "Fly","level": 3,"school": "Transmutation","cast": "Action","range": "Touch","conc": true},
+  {"id": "haste","name": "Haste","level": 3,"school": "Transmutation","cast": "Action","range": "30 feet","conc": true},
+  {"id": "hypnotic-pattern","name": "Hypnotic Pattern","level": 3,"school": "Illusion","cast": "Action","range": "120 feet","conc": true,"hit": "WIS"},
+  {"id": "lightning-bolt","name": "Lightning Bolt","level": 3,"school": "Evocation","cast": "Action","range": "Self","hit": "DEX","dmg": "8d6","type": "Lightning"},
+  {"id": "revivify","name": "Revivify","level": 3,"school": "Necromancy","cast": "Action","range": "Touch"},
+  {"id": "spirit-guardians","name": "Spirit Guardians","level": 3,"school": "Conjuration","cast": "Action","range": "Self","conc": true,"hit": "WIS","dmg": "3d8","type": "Radiant"},
+  {"id": "vampiric-touch","name": "Vampiric Touch","level": 3,"school": "Necromancy","cast": "Action","range": "Self","conc": true,"hit": "M","dmg": "3d6","type": "Necrotic"}
+ ],
+ "equipment": {
+  "weapons": [
+   {
+    "id": "club",
+    "name": "Club",
+    "cat": "Simple",
+    "range": "Melee",
+    "dmg": "1d4",
+    "type": "Bludgeoning",
+    "props": [
+     "Light"
+    ],
+    "mastery": "Slow",
+    "wt": 2,
+    "cost": "1 SP"
+   },
+   {
+    "id": "dagger",
+    "name": "Dagger",
+    "cat": "Simple",
+    "range": "Melee",
+    "dmg": "1d4",
+    "type": "Piercing",
+    "props": [
+     "Finesse",
+     "Light",
+     "Thrown (20/60)"
+    ],
+    "mastery": "Nick",
+    "wt": 1,
+    "cost": "2 GP"
+   },
+   {
+    "id": "greatclub",
+    "name": "Greatclub",
+    "cat": "Simple",
+    "range": "Melee",
+    "dmg": "1d8",
+    "type": "Bludgeoning",
+    "props": [
+     "Two-Handed"
+    ],
+    "mastery": "Push",
+    "wt": 10,
+    "cost": "2 SP"
+   },
+   {
+    "id": "handaxe",
+    "name": "Handaxe",
+    "cat": "Simple",
+    "range": "Melee",
+    "dmg": "1d6",
+    "type": "Slashing",
+    "props": [
+     "Light",
+     "Thrown (20/60)"
+    ],
+    "mastery": "Vex",
+    "wt": 2,
+    "cost": "5 GP"
+   },
+   {
+    "id": "javelin",
+    "name": "Javelin",
+    "cat": "Simple",
+    "range": "Melee",
+    "dmg": "1d6",
+    "type": "Piercing",
+    "props": [
+     "Thrown (30/120)"
+    ],
+    "mastery": "Slow",
+    "wt": 2,
+    "cost": "5 SP"
+   },
+   {
+    "id": "light-hammer",
+    "name": "Light Hammer",
+    "cat": "Simple",
+    "range": "Melee",
+    "dmg": "1d4",
+    "type": "Bludgeoning",
+    "props": [
+     "Light",
+     "Thrown (20/60)"
+    ],
+    "mastery": "Nick",
+    "wt": 2,
+    "cost": "2 GP"
+   },
+   {
+    "id": "mace",
+    "name": "Mace",
+    "cat": "Simple",
+    "range": "Melee",
+    "dmg": "1d6",
+    "type": "Bludgeoning",
+    "props": [],
+    "mastery": "Sap",
+    "wt": 4,
+    "cost": "5 GP"
+   },
+   {
+    "id": "quarterstaff",
+    "name": "Quarterstaff",
+    "cat": "Simple",
+    "range": "Melee",
+    "dmg": "1d6",
+    "type": "Bludgeoning",
+    "props": [
+     "Versatile (1d8)"
+    ],
+    "mastery": "Topple",
+    "wt": 4,
+    "cost": "2 SP"
+   },
+   {
+    "id": "sickle",
+    "name": "Sickle",
+    "cat": "Simple",
+    "range": "Melee",
+    "dmg": "1d4",
+    "type": "Slashing",
+    "props": [
+     "Light"
+    ],
+    "mastery": "Nick",
+    "wt": 2,
+    "cost": "1 GP"
+   },
+   {
+    "id": "spear",
+    "name": "Spear",
+    "cat": "Simple",
+    "range": "Melee",
+    "dmg": "1d6",
+    "type": "Piercing",
+    "props": [
+     "Thrown (20/60)",
+     "Versatile (1d8)"
+    ],
+    "mastery": "Sap",
+    "wt": 3,
+    "cost": "1 GP"
+   },
+   {
+    "id": "dart",
+    "name": "Dart",
+    "cat": "Simple",
+    "range": "Ranged",
+    "dmg": "1d4",
+    "type": "Piercing",
+    "props": [
+     "Finesse",
+     "Thrown (20/60)"
+    ],
+    "mastery": "Vex",
+    "wt": 0.25,
+    "cost": "5 CP"
+   },
+   {
+    "id": "light-crossbow",
+    "name": "Light Crossbow",
+    "cat": "Simple",
+    "range": "Ranged",
+    "dmg": "1d8",
+    "type": "Piercing",
+    "props": [
+     "Ammunition (80/320)",
+     "Loading",
+     "Two-Handed"
+    ],
+    "mastery": "Slow",
+    "wt": 5,
+    "cost": "25 GP"
+   },
+   {
+    "id": "shortbow",
+    "name": "Shortbow",
+    "cat": "Simple",
+    "range": "Ranged",
+    "dmg": "1d6",
+    "type": "Piercing",
+    "props": [
+     "Ammunition (80/320)",
+     "Two-Handed"
+    ],
+    "mastery": "Vex",
+    "wt": 2,
+    "cost": "25 GP"
+   },
+   {
+    "id": "sling",
+    "name": "Sling",
+    "cat": "Simple",
+    "range": "Ranged",
+    "dmg": "1d4",
+    "type": "Bludgeoning",
+    "props": [
+     "Ammunition (30/120)"
+    ],
+    "mastery": "Slow",
+    "wt": 0,
+    "cost": "1 SP"
+   },
+   {
+    "id": "battleaxe",
+    "name": "Battleaxe",
+    "cat": "Martial",
+    "range": "Melee",
+    "dmg": "1d8",
+    "type": "Slashing",
+    "props": [
+     "Versatile (1d10)"
+    ],
+    "mastery": "Topple",
+    "wt": 4,
+    "cost": "10 GP"
+   },
+   {
+    "id": "flail",
+    "name": "Flail",
+    "cat": "Martial",
+    "range": "Melee",
+    "dmg": "1d8",
+    "type": "Bludgeoning",
+    "props": [],
+    "mastery": "Sap",
+    "wt": 2,
+    "cost": "10 GP"
+   },
+   {
+    "id": "glaive",
+    "name": "Glaive",
+    "cat": "Martial",
+    "range": "Melee",
+    "dmg": "1d10",
+    "type": "Slashing",
+    "props": [
+     "Heavy",
+     "Reach",
+     "Two-Handed"
+    ],
+    "mastery": "Graze",
+    "wt": 6,
+    "cost": "20 GP"
+   },
+   {
+    "id": "greataxe",
+    "name": "Greataxe",
+    "cat": "Martial",
+    "range": "Melee",
+    "dmg": "1d12",
+    "type": "Slashing",
+    "props": [
+     "Heavy",
+     "Two-Handed"
+    ],
+    "mastery": "Cleave",
+    "wt": 7,
+    "cost": "30 GP"
+   },
+   {
+    "id": "greatsword",
+    "name": "Greatsword",
+    "cat": "Martial",
+    "range": "Melee",
+    "dmg": "2d6",
+    "type": "Slashing",
+    "props": [
+     "Heavy",
+     "Two-Handed"
+    ],
+    "mastery": "Graze",
+    "wt": 6,
+    "cost": "50 GP"
+   },
+   {
+    "id": "halberd",
+    "name": "Halberd",
+    "cat": "Martial",
+    "range": "Melee",
+    "dmg": "1d10",
+    "type": "Slashing",
+    "props": [
+     "Heavy",
+     "Reach",
+     "Two-Handed"
+    ],
+    "mastery": "Cleave",
+    "wt": 6,
+    "cost": "20 GP"
+   },
+   {
+    "id": "lance",
+    "name": "Lance",
+    "cat": "Martial",
+    "range": "Melee",
+    "dmg": "1d10",
+    "type": "Piercing",
+    "props": [
+     "Heavy",
+     "Reach",
+     "Two-Handed (unless mounted)"
+    ],
+    "mastery": "Topple",
+    "wt": 6,
+    "cost": "10 GP"
+   },
+   {
+    "id": "longsword",
+    "name": "Longsword",
+    "cat": "Martial",
+    "range": "Melee",
+    "dmg": "1d8",
+    "type": "Slashing",
+    "props": [
+     "Versatile (1d10)"
+    ],
+    "mastery": "Sap",
+    "wt": 3,
+    "cost": "15 GP"
+   },
+   {
+    "id": "maul",
+    "name": "Maul",
+    "cat": "Martial",
+    "range": "Melee",
+    "dmg": "2d6",
+    "type": "Bludgeoning",
+    "props": [
+     "Heavy",
+     "Two-Handed"
+    ],
+    "mastery": "Topple",
+    "wt": 10,
+    "cost": "10 GP"
+   },
+   {
+    "id": "morningstar",
+    "name": "Morningstar",
+    "cat": "Martial",
+    "range": "Melee",
+    "dmg": "1d8",
+    "type": "Piercing",
+    "props": [],
+    "mastery": "Sap",
+    "wt": 4,
+    "cost": "15 GP"
+   },
+   {
+    "id": "pike",
+    "name": "Pike",
+    "cat": "Martial",
+    "range": "Melee",
+    "dmg": "1d10",
+    "type": "Piercing",
+    "props": [
+     "Heavy",
+     "Reach",
+     "Two-Handed"
+    ],
+    "mastery": "Push",
+    "wt": 18,
+    "cost": "5 GP"
+   },
+   {
+    "id": "rapier",
+    "name": "Rapier",
+    "cat": "Martial",
+    "range": "Melee",
+    "dmg": "1d8",
+    "type": "Piercing",
+    "props": [
+     "Finesse"
+    ],
+    "mastery": "Vex",
+    "wt": 2,
+    "cost": "25 GP"
+   },
+   {
+    "id": "scimitar",
+    "name": "Scimitar",
+    "cat": "Martial",
+    "range": "Melee",
+    "dmg": "1d6",
+    "type": "Slashing",
+    "props": [
+     "Finesse",
+     "Light"
+    ],
+    "mastery": "Nick",
+    "wt": 3,
+    "cost": "25 GP"
+   },
+   {
+    "id": "shortsword",
+    "name": "Shortsword",
+    "cat": "Martial",
+    "range": "Melee",
+    "dmg": "1d6",
+    "type": "Piercing",
+    "props": [
+     "Finesse",
+     "Light"
+    ],
+    "mastery": "Vex",
+    "wt": 2,
+    "cost": "10 GP"
+   },
+   {
+    "id": "trident",
+    "name": "Trident",
+    "cat": "Martial",
+    "range": "Melee",
+    "dmg": "1d8",
+    "type": "Piercing",
+    "props": [
+     "Thrown (20/60)",
+     "Versatile (1d10)"
+    ],
+    "mastery": "Topple",
+    "wt": 4,
+    "cost": "5 GP"
+   },
+   {
+    "id": "warhammer",
+    "name": "Warhammer",
+    "cat": "Martial",
+    "range": "Melee",
+    "dmg": "1d8",
+    "type": "Bludgeoning",
+    "props": [
+     "Versatile (1d10)"
+    ],
+    "mastery": "Push",
+    "wt": 5,
+    "cost": "15 GP"
+   },
+   {
+    "id": "war-pick",
+    "name": "War Pick",
+    "cat": "Martial",
+    "range": "Melee",
+    "dmg": "1d8",
+    "type": "Piercing",
+    "props": [
+     "Versatile (1d10)"
+    ],
+    "mastery": "Sap",
+    "wt": 2,
+    "cost": "5 GP"
+   },
+   {
+    "id": "whip",
+    "name": "Whip",
+    "cat": "Martial",
+    "range": "Melee",
+    "dmg": "1d4",
+    "type": "Slashing",
+    "props": [
+     "Finesse",
+     "Reach"
+    ],
+    "mastery": "Slow",
+    "wt": 3,
+    "cost": "2 GP"
+   },
+   {
+    "id": "blowgun",
+    "name": "Blowgun",
+    "cat": "Martial",
+    "range": "Ranged",
+    "dmg": "1",
+    "type": "Piercing",
+    "props": [
+     "Ammunition (25/100)",
+     "Loading"
+    ],
+    "mastery": "Vex",
+    "wt": 1,
+    "cost": "10 GP"
+   },
+   {
+    "id": "hand-crossbow",
+    "name": "Hand Crossbow",
+    "cat": "Martial",
+    "range": "Ranged",
+    "dmg": "1d6",
+    "type": "Piercing",
+    "props": [
+     "Ammunition (30/120)",
+     "Light",
+     "Loading"
+    ],
+    "mastery": "Vex",
+    "wt": 3,
+    "cost": "75 GP"
+   },
+   {
+    "id": "heavy-crossbow",
+    "name": "Heavy Crossbow",
+    "cat": "Martial",
+    "range": "Ranged",
+    "dmg": "1d10",
+    "type": "Piercing",
+    "props": [
+     "Ammunition (100/400)",
+     "Heavy",
+     "Loading",
+     "Two-Handed"
+    ],
+    "mastery": "Push",
+    "wt": 18,
+    "cost": "50 GP"
+   },
+   {
+    "id": "longbow",
+    "name": "Longbow",
+    "cat": "Martial",
+    "range": "Ranged",
+    "dmg": "1d8",
+    "type": "Piercing",
+    "props": [
+     "Ammunition (150/600)",
+     "Heavy",
+     "Two-Handed"
+    ],
+    "mastery": "Slow",
+    "wt": 2,
+    "cost": "50 GP"
+   },
+   {
+    "id": "musket",
+    "name": "Musket",
+    "cat": "Martial",
+    "range": "Ranged",
+    "dmg": "1d12",
+    "type": "Piercing",
+    "props": [
+     "Ammunition (40/120)",
+     "Loading",
+     "Two-Handed"
+    ],
+    "mastery": "Slow",
+    "wt": 10,
+    "cost": "500 GP"
+   },
+   {
+    "id": "pistol",
+    "name": "Pistol",
+    "cat": "Martial",
+    "range": "Ranged",
+    "dmg": "1d10",
+    "type": "Piercing",
+    "props": [
+     "Ammunition (30/90)",
+     "Loading"
+    ],
+    "mastery": "Vex",
+    "wt": 3,
+    "cost": "250 GP"
+   }
+  ],
+  "armor": [
+   {"id": "padded","name": "Padded","cat": "Light","ac": 11,"wt": 8,"cost": "5 GP","stealth": true},
+   {"id": "leather","name": "Leather","cat": "Light","ac": 11,"wt": 10,"cost": "10 GP"},
+   {"id": "studded-leather","name": "Studded Leather","cat": "Light","ac": 12,"wt": 13,"cost": "45 GP"},
+   {"id": "hide","name": "Hide","cat": "Medium","ac": 12,"wt": 12,"cost": "10 GP"},
+   {"id": "chain-shirt","name": "Chain Shirt","cat": "Medium","ac": 13,"wt": 20,"cost": "50 GP"},
+   {"id": "scale-mail","name": "Scale Mail","cat": "Medium","ac": 14,"wt": 45,"cost": "50 GP","stealth": true},
+   {"id": "breastplate","name": "Breastplate","cat": "Medium","ac": 14,"wt": 20,"cost": "400 GP"},
+   {"id": "half-plate","name": "Half Plate","cat": "Medium","ac": 15,"wt": 40,"cost": "750 GP","stealth": true},
+   {"id": "ring-mail","name": "Ring Mail","cat": "Heavy","ac": 14,"wt": 40,"cost": "30 GP","stealth": true},
+   {"id": "chain-mail","name": "Chain Mail","cat": "Heavy","ac": 16,"wt": 55,"cost": "75 GP","str": 13,"stealth": true},
+   {"id": "splint","name": "Splint","cat": "Heavy","ac": 17,"wt": 60,"cost": "200 GP","str": 15,"stealth": true},
+   {"id": "plate","name": "Plate","cat": "Heavy","ac": 18,"wt": 65,"cost": "1,500 GP","str": 15,"stealth": true},
+   {"id": "shield","name": "Shield","cat": "Shield","ac": 2,"wt": 6,"cost": "10 GP"}
+  ],
+  "tools": [
+   {"id": "alchemists-supplies","name": "Alchemist’s Supplies","wt": 8,"cost": "50 GP"},
+   {"id": "brewers-supplies","name": "Brewer’s Supplies","wt": 9,"cost": "20 GP"},
+   {"id": "calligraphers-supplies","name": "Calligrapher’s Supplies","wt": 5,"cost": "10 GP"},
+   {"id": "carpenters-tools","name": "Carpenter’s Tools","wt": 6,"cost": "8 GP"},
+   {"id": "cartographers-tools","name": "Cartographer’s Tools","wt": 6,"cost": "15 GP"},
+   {"id": "cobblers-tools","name": "Cobbler’s Tools","wt": 5,"cost": "5 GP"},
+   {"id": "cooks-utensils","name": "Cook’s Utensils","wt": 8,"cost": "1 GP"},
+   {"id": "glassblowers-tools","name": "Glassblower’s Tools","wt": 5,"cost": "30 GP"},
+   {"id": "jewelers-tools","name": "Jeweler’s Tools","wt": 2,"cost": "25 GP"},
+   {"id": "leatherworkers-tools","name": "Leatherworker’s Tools","wt": 5,"cost": "5 GP"},
+   {"id": "masons-tools","name": "Mason’s Tools","wt": 8,"cost": "10 GP"},
+   {"id": "painters-supplies","name": "Painter’s Supplies","wt": 5,"cost": "10 GP"},
+   {"id": "potters-tools","name": "Potter’s Tools","wt": 3,"cost": "10 GP"},
+   {"id": "smiths-tools","name": "Smith’s Tools","wt": 8,"cost": "20 GP"},
+   {"id": "tinkers-tools","name": "Tinker’s Tools","wt": 10,"cost": "50 GP"},
+   {"id": "weavers-tools","name": "Weaver’s Tools","wt": 5,"cost": "1 GP"},
+   {"id": "woodcarvers-tools","name": "Woodcarver’s Tools","wt": 5,"cost": "1 GP"},
+   {"id": "disguise-kit","name": "Disguise Kit","wt": 3,"cost": "25 GP"},
+   {"id": "forgery-kit","name": "Forgery Kit","wt": 5,"cost": "15 GP"},
+   {"id": "herbalism-kit","name": "Herbalism Kit","wt": 3,"cost": "5 GP"},
+   {"id": "navigators-tools","name": "Navigator’s Tools","wt": 2,"cost": "25 GP"},
+   {"id": "poisoners-kit","name": "Poisoner’s Kit","wt": 2,"cost": "50 GP"},
+   {"id": "thieves-tools","name": "Thieves’ Tools","wt": 1,"cost": "25 GP"}
+  ],
+  "gear": [
+   {"id": "potion-of-healing","name": "Potion of Healing","type": "Potion","wt": 0.5,"cost": "50 GP","desc": "Regain 2d4 + 2 Hit Points"},
+   {"id": "potion-of-healing-greater","name": "Potion of Healing (Greater)","type": "Potion","wt": 0.5,"cost": "100 GP","desc": "Regain 4d4 + 4 Hit Points"},
+   {"id": "potion-of-healing-superior","name": "Potion of Healing (Superior)","type": "Potion","wt": 0.5,"cost": "500 GP","desc": "Regain 8d4 + 8 Hit Points"},
+   {"id": "potion-of-healing-supreme","name": "Potion of Healing (Supreme)","type": "Potion","wt": 0.5,"cost": "5,000 GP","desc": "Regain 10d4 + 20 Hit Points"}
+  ]
+ },
+ "feats": []
+}
