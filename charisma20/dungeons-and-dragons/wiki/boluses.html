@@ -31,7 +31,7 @@ window.C20_PAGE=
  ],
  sections:[
   ["Consuming a Bolus",
-   `<p>When you consume a Bolus, make a Constitution saving throw against its DC. The Bolus is expended whether you succeed or fail.</p>`
+   `<p>Consuming a Bolus takes a Bonus Action. When you consume one, make a Constitution saving throw against its DC. The Bolus is expended whether you succeed or fail.</p>`
    +R("Success","You have Advantage on the saving throws listed in the Bolus’s Protects Against entry until you finish a Long Rest, and you gain a permanent +1 bonus to those saving throws. You can gain this bonus again from Boluses of the same type, up to a maximum bonus of +10. Elemental Boluses use their own Success effect.")
    +R("Failure","You suffer the consequences in the Bolus’s description. Unless stated otherwise, they last until you finish a Long Rest.")
    +R("Biological Adaptation","The permanent bonuses and damage reductions are lasting physiological changes, not magical effects, so they can’t be dispelled, suppressed, or removed by effects that end magic. The bonus and the Advantage apply only to saving throws against effects that impose the corresponding affliction, condition, or harmful consequence. They don’t apply to saving throws made only to avoid or reduce damage of the associated type.")],
@@ -52,7 +52,7 @@ window.C20_PAGE=
     B("Acid Bolus",15,"An Acid Sac or equivalent corrosive organ from a creature that produces concentrated acid.","Constitution saving throws against corrosive afflictions and other harmful consequences of acid.","You take 2d6 Acid damage and have a −1 penalty to Constitution saving throws until you finish a Long Rest. The penalty stacks with itself."),
     {title:"Elemental Boluses",
      html:`<p>Elemental Boluses are made from the hearts of Dragons and Dragon Kin. They don’t grant Advantage. Instead, they permanently reduce damage of their type. The Earth Bolus is both an Elemental Bolus and a Greater Bolus, and its entry is under Greater Boluses.</p>`
-      +R("Success","You permanently reduce damage of the Bolus’s type that you take by 1. You can gain this reduction again from Boluses of the same type, up to a maximum reduction of 10.")
+      +R("Success","You permanently reduce damage of the Bolus’s type that you take by 1. You can gain this reduction again from Boluses of the same type, up to a maximum reduction of 10. Apply the reduction before Resistance.")
       +R("Failure","You take 2d6 damage of the Bolus’s type and have Vulnerability to that damage type until you finish a Long Rest. The Earth Bolus has its own Failure effect."),
      sections:[
       E("Cold Bolus",15,"The heart of a Dragon or Dragon Kin with an innate affinity for Cold."),
@@ -65,12 +65,13 @@ window.C20_PAGE=
    [
     B("Psychic Bolus",18,"A portion of the brain of an Aberration. This is the most dangerous Bolus, and it carries traces of alien cognition.","Intelligence and Wisdom saving throws against mental afflictions and other harmful psychic consequences.","You fall into Madness and have a −1 penalty to Intelligence and Wisdom saving throws until you finish a Long Rest. The penalty stacks with itself."),
     {title:"Earth Bolus",label:"DC 18 Constitution saving throw",html:R("Component","The heart of a Dragon or Dragon Kin with an innate affinity for Earth, and a handful of uncorrupted dirt.")
-       +R("Success","You have Advantage on Strength saving throws against being moved against your will until you finish a Long Rest, and you permanently reduce Thunder damage you take by 1, up to a maximum reduction of 10.")
+       +R("Success","You have Advantage on Strength saving throws against being moved against your will until you finish a Long Rest, and you permanently reduce Thunder damage you take by 1, up to a maximum reduction of 10. Apply the reduction before Resistance.")
        +R("Failure","You take 2d6 Necrotic damage and your Speed is halved until you finish a Long Rest.")}
    ]],
   ["Notes on Ingredients",
    `<p>Components must come from actual creatures or victims. Substitutes, synthesized ingredients, and commercial reagents can’t replace them. A component must also retain the properties of its source. For example, an ordinary heart can’t stand in for the heart of a Fire-affiliated Dragon Kin.</p>
     <p>Dragon Kin are creatures with genuine draconic lineage or physiology. They needn’t be true Dragons, provided their hearts have the required elemental properties.</p>
+    <p>Hearts and brains count as Organs for harvesting (see Foraging, Hunting &amp; Harvesting).</p>
     <p>No Boluses exist yet for Force, Radiant, Bludgeoning, Piercing, or Slashing damage.</p>`]
  ]
 }
