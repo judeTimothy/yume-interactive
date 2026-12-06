@@ -30,8 +30,8 @@ window.C20_PAGE=
  sections:[
   ["Food Points",
    `<p>Food is measured in Food Points (FP). A creature needs a certain number of FP for a meal, based on its size.</p>`
-   +T(["Creature Size","Food Requirement"],[["Small","30 FP"],["Medium","40 FP"],["Large","70 FP"]])
-   +`<p>A recipe states the FP of each serving, or the total FP of a dish that can be divided among creatures.</p>`],
+   +T(["Creature Size","Food Requirement"],[["Tiny","20 FP"],["Small","30 FP"],["Medium","40 FP"],["Large","70 FP"],["Huge","100 FP"],["Gargantuan","150 FP"]])
+   +`<p>The FP that cooking produces is a shared pool. The party can cook as many servings as it needs and divide the total FP among its members however it likes, as with real food. The division doesn’t have to be even.</p><p>Unless a recipe says otherwise, it produces one serving. To make more servings, multiply the ingredients, including any listed GP values.</p>`],
   ["Ingredient Quality",
    `<p>An ingredient’s quality sets its FP multiplier. Multiply the ingredient’s base FP by the multiplier to get its final FP.</p>`
    +T(["Quality","FP Multiplier"],[["Common","×1"],["Good","×2"],["Excellent","×4"],["Exceptional","×8"],["Premium","×20"]])
@@ -40,7 +40,7 @@ window.C20_PAGE=
    `<p>Preparing ingredients and cooking meals are downtime activities. You can do them during a Short Rest or Long Rest if you have the ingredients, equipment, and time.</p>
     <p>A recipe lists its preparation, cooking method, and any other conditions. Some ingredients must be prepared first, such as by soaking, cleaning, cutting, or seasoning, and this can take extra time beyond the cooking itself.</p>`],
   ["Consumed Ingredients",
-   `<p>Some ingredients in a recipe are listed with a GP value, such as salt worth 1 GP. These are condiments, seasonings, and extra vegetables that the recipe consumes, much as a spell consumes a costly material component. You must have ingredients worth at least the listed value, whether you bought or gathered them. They don’t add FP, and the recipe’s yield is as listed.</p>
+   `<p>Some ingredients in a recipe are listed with a GP value, such as salt worth 1 GP. These are condiments, seasonings, and extra vegetables that the recipe consumes, much as a spell consumes a costly material component. You must have ingredients worth at least the listed value, whether you bought or gathered them. The listed values are for one serving. They don’t add FP, and the recipe’s yield is as listed.</p>
     <p>The DM can allow the party to find such ingredients while foraging, which makes them free (see Foraging, Hunting &amp; Harvesting).</p>`],
   ["Meal Effects",
    `<p>Some recipes provide a benefit beyond nourishment. The recipe lists the effect, its duration, and any conditions. Unless the recipe says otherwise, a meal’s effect lasts 8 hours and ends early if you drop to 0 Hit Points.</p>
@@ -81,7 +81,7 @@ window.C20_PAGE=
     {title:"Namarisi Coastal Stew",label:"Traditional Namarisi coastal dish",
      html:`<p>A hearty stew of meat and leafy vegetables. The broth is included in the meal’s total FP.</p>`
       +I([["Meat","At least 10 FP"],["Leafy vegetables","1 handful"],["Vegetables","Worth 2 GP"],["Salt","Worth 1 GP"]])
-      +R("Yield","60 FP, including the broth. Each additional 10 FP of meat increases the total by 10 FP.")
+      +R("Yield","1 serving worth 60 FP, including the broth. Each additional 10 FP of meat increases the total by 10 FP.")
       +T(["Meat Used","Total FP"],[["10 FP","60 FP"],["20 FP","70 FP"],["30 FP","80 FP"],["40 FP","90 FP"],["50 FP","100 FP"]])
       +R("Preparation","Chop the vegetables and boil them together with the meat and leafy vegetables, seasoned with the salt. The broth provides no FP beyond the listed total.")}
    ]]
