@@ -137,6 +137,10 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .en summary{display:flex;gap:8px;align-items:center;cursor:pointer}
 .en .sp{flex:1}
 .en .btn{padding:4px 10px}
+.pip{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;padding:0;cursor:pointer}
+.pip.on{background:var(--gold)}
+.pips{display:flex;gap:6px;flex-wrap:wrap;padding:4px 0}
+.slr{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
 .pills{display:flex;gap:8px;flex-wrap:wrap;padding:6px 0}
 .pill{min-width:150px;padding:7px 14px;border:1px solid var(--line);border-radius:99px;text-align:center;color:var(--mute);background:#0f0d0d;font:700 .85rem 'Roboto Condensed',sans-serif}
 .pill.on{border-color:var(--gold);color:var(--gold);cursor:pointer}
@@ -176,11 +180,11 @@ const DT=["Acid","Bludgeoning","Cold","Fire","Force","Lightning","Necrotic","Pie
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=s=>document.querySelector(s),el=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const blank=()=>({name:"",level:1,xp:"",species:"",cls:"",background:"",portraitUrl:"",hitDie:8,adv:false,ab:Object.fromEntries(AB.map((a,i)=>[a,ARR[i]])),saves:{},skills:{},ac:10,speed:30,hpOverride:"",hpCur:null,hpTemp:0,hdSpent:0,inspiration:false,features:"",spells:"",inventory:"",notes:"",backstory:"",settingId:"",campaignId:null,gold:0,acFeat:"",acBonus:0,subcls:"",spCh:{},size:"",dv:0,defAutoR:"",feats:[],acts:[],attacks:[],spellAb:"",spellList:[],items:[],res:[],def:{r:"",v:"",i:"",c:""},cond:[]});
+const blank=()=>({name:"",level:1,xp:"",species:"",cls:"",background:"",portraitUrl:"",hitDie:8,adv:false,ab:Object.fromEntries(AB.map((a,i)=>[a,ARR[i]])),saves:{},skills:{},ac:10,speed:30,hpOverride:"",hpCur:null,hpTemp:0,hdSpent:0,inspiration:false,features:"",spells:"",inventory:"",notes:"",backstory:"",settingId:"",campaignId:null,gold:0,acFeat:"",acBonus:0,subcls:"",spCh:{},size:"",dv:0,defAutoR:"",bgMode:"2-1",bgP2:"",bgP1:"",bgSkills:[],slotsUsed:{},pactUsed:0,feats:[],acts:[],attacks:[],spellAb:"",spellList:[],items:[],res:[],def:{r:"",v:"",i:"",c:""},cond:[]});
 let C=blank(),curId=null,user=null,perk=null,unsubPerk=null,cache=[],tab="combat",okSet=null,tm;
 const mod=s=>Math.floor((Number(s)-10)/2),sg=n=>n>=0?"+"+n:"−"+Math.abs(n);
 const prof=()=>2+Math.floor((C.level-1)/4);
-const maxHp=()=>{if(C.hpOverride!==""&&!isNaN(C.hpOverride))return +C.hpOverride;const c=mod(C.ab.CON),d=hd();return Math.max(1,d+c+(C.level-1)*(Math.floor(d/2)+1+c)+(dSp()?.hpPerLevel||0)*C.level)};
+const maxHp=()=>{if(C.hpOverride!==""&&!isNaN(C.hpOverride))return +C.hpOverride;const c=mod(abv("CON")),d=hd();return Math.max(1,d+c+(C.level-1)*(Math.floor(d/2)+1+c)+(dSp()?.hpPerLevel||0)*C.level)};
 const curHp=()=>Math.min(C.hpCur??maxHp(),maxHp());
 const say=t=>{const m=$("#msg");if(m)m.textContent=t};
 const dirty=()=>{clearTimeout(tm);if(curId)tm=setTimeout(()=>save(true),3000)};
@@ -218,10 +222,38 @@ function syncAuto(){
   const o=spOpt(sp,t.name);
   want.push({key:`s:${sp.id}:${t.name}`,cat:"Species",n:t.name+(o?` (${o.name})`:""),src:sp.source,lv:0});
  });
+ const bg=dBg();
+ if(bg)want.push({key:`b:${bg.id}:feat`,cat:"Other",n:bg.feat,src:`${bg.source}, ${bg.name}`,lv:0},{key:`b:${bg.id}:tool`,cat:"Other",n:"Tool Proficiency: "+bg.tool,src:`${bg.source}, ${bg.name}`,lv:0});
  const ex=new Map(C.feats.filter(e=>e.key).map(e=>[e.key,e]));
  const keep=C.feats.filter(e=>{if(!e.key||want.some(w=>w.key===e.key))return true;if(!e.desc&&e.n===e.autoN)return false;delete e.key;return true});
  want.forEach(w=>{const e=ex.get(w.key);if(e){if(e.n===e.autoN)e.n=w.n;e.autoN=w.n;e.lv=w.lv;e.cat=w.cat}else keep.push({id:uid(),...w,autoN:w.n,desc:""})});
  C.feats=keep.sort((a,b)=>(a.lv??99)-(b.lv??99));
+}
+const dBg=()=>DATA?.backgrounds?.find(b=>b.name===C.background);
+function bgBonus(){
+ const b=dBg(),o={};if(!b)return o;
+ if(C.bgMode==="1-1-1")b.abilities.forEach(a=>o[a]=1);
+ else{if(C.bgP2)o[C.bgP2]=2;if(C.bgP1&&C.bgP1!==C.bgP2)o[C.bgP1]=1}
+ return o;
+}
+const abv=a=>C.ab[a]+(bgBonus()[a]||0);
+function onBgChange(){
+ (C.bgSkills||[]).forEach(n=>{if(+C.skills[n]===1)C.skills[n]=0});C.bgSkills=[];C.bgP2="";C.bgP1="";
+ const b=dBg();if(!b)return;
+ b.skills.forEach(n=>{if(!+C.skills[n]){C.skills[n]=1;C.bgSkills.push(n)}});
+}
+function slotInfo(){
+ const sc=dSub()?.spellcasting||dCls()?.spellcasting;
+ if(!sc||!DATA?.spellSlots)return null;
+ const row=DATA.spellSlots[sc.type]?.[C.level-1];
+ if(!row||!row.length)return null;
+ return sc.type==="pact"?{pact:true,n:row[0],lvl:row[1]}:{levels:row};
+}
+function slotsHtml(){
+ const s=slotInfo();if(!s)return"";
+ const pips=(k,n,u)=>[...Array(n)].map((_,j)=>`<button class="pip ${j>=u?"on":""}" data-pip="${k}:${j}"></button>`).join("");
+ if(s.pact)return `<div class="sh"><h3>Pact slots</h3><span class="muted">Level ${s.lvl}</span></div><div class="pips">${pips("p",s.n,C.pactUsed)}</div>`;
+ return `<div class="sh"><h3>Spell slots</h3></div><div class="slr">${s.levels.map((n,i)=>`<div><span class="muted">Level ${i+1}</span><div class="pips">${pips(i+1,n,C.slotsUsed[i+1]||0)}</div></div>`).join("")}</div>`;
 }
 const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>alert(e.message));
 onAuthStateChanged(auth,async u=>{
@@ -266,7 +298,8 @@ function drawAll(){
    ${dCls()?`<div><label>Subclass</label><select data-k="subcls">${opt(dCls().subclasses.map(x=>x.name),C.subcls,"Select subclass")}</select></div>`:""}
    ${Array.isArray(dSp()?.size)?`<div><label>Size</label><select data-k="size">${dSp().size.map(x=>`<option ${x===C.size?"selected":""}>${x}</option>`).join("")}</select></div>`:""}
    ${(dSp()?.choices||[]).filter(c=>!c.level||c.level<=C.level).map(c=>`<div><label>${c.name}</label><select data-k="ch:${c.name}">${opt(c.options.map(o=>o.name||o),C.spCh[c.name],"Select")}</select></div>`).join("")}
-   <div><label>Background</label><input type="text" maxlength="60" data-k="background" value="${esc(C.background)}"></div>
+   ${DATA?`<div><label>Background</label><select data-k="background">${opt(DATA.backgrounds.map(x=>x.name),C.background,"Select background")}</select></div>`:`<div><label>Background</label><input type="text" maxlength="60" data-k="background" value="${esc(C.background)}"></div>`}
+   ${dBg()?`<div><label>Background ability bonus</label><select data-k="bgMode"><option value="2-1" ${C.bgMode==="2-1"?"selected":""}>+2 / +1</option><option value="1-1-1" ${C.bgMode==="1-1-1"?"selected":""}>+1 / +1 / +1</option></select></div>${C.bgMode==="2-1"?`<div><label>+2 to</label><select data-k="bgP2">${opt(dBg().abilities,C.bgP2,"Select")}</select></div><div><label>+1 to</label><select data-k="bgP1">${opt(dBg().abilities,C.bgP1,"Select")}</select></div>`:""}`:""}
    <div><label>Level</label><select data-k="level">${[...Array(20)].map((_,i)=>`<option ${C.level==i+1?"selected":""}>${i+1}</option>`).join("")}</select></div>
    ${dCls()?"":`<div><label>Hit die</label><select data-k="hitDie">${[6,8,10,12].map(d=>`<option value="${d}" ${C.hitDie==d?"selected":""}>d${d}</option>`).join("")}</select></div>`}
    <div><label>Max HP override</label><input type="number" min="1" data-k="hpOverride" value="${esc(C.hpOverride)}" placeholder="Auto"></div>
@@ -288,7 +321,7 @@ function drawAll(){
  drawAbil();drawTabs();drawRight();paintPerks();
 }
 function drawAbil(){
- const card=a=>`<div class="ab"><div class="abh"><h3>${a}</h3>${C.adv?`<input type="number" min="1" max="30" data-k="ab:${a}" value="${C.ab[a]}">`:`<select data-k="ab:${a}">${ARR.map(n=>`<option ${n===C.ab[a]?"selected":""}>${n}</option>`).join("")}</select>`}</div>
+ const card=a=>`<div class="ab"><div class="abh"><h3>${a}</h3>${C.adv?`<input type="number" min="1" max="30" data-k="ab:${a}" value="${C.ab[a]}">`:`<select data-k="ab:${a}">${ARR.map(n=>`<option ${n===C.ab[a]?"selected":""}>${n}</option>`).join("")}</select>`}<span class="muted" id="bb-${a}"></span></div>
   <div class="msq"><div><div class="sq" id="m-${a}"></div><div class="cap">Mod</div></div><div><button class="sq" id="s-${a}" data-sv="${a}"></button><div class="cap">Save</div></div></div></div>`;
  $("#pAb").innerHTML=`<h2>Abilities</h2><div class="pad"><label style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:.8rem;cursor:pointer"><input type="checkbox" data-k="adv" ${C.adv?"checked":""}> Advanced</label>
   <div class="abs">${AB.map(card).join("")}</div></div>`;
@@ -300,9 +333,10 @@ const inp=(k,i,f,ph,t="text")=>`<input type="${t}" data-r="${k}:${i}:${f}" value
 const sel=(k,i,f,o,b=1)=>`<select data-r="${k}:${i}:${f}">${b?'<option value="">—</option>':""}${o.map(x=>`<option ${x==C[k][i][f]?"selected":""}>${x}</option>`).join("")}</select>`;
 const rm=(k,i)=>`<button class="btn ghost" data-act="del:${k}:${i}">Remove</button>`;
 const add=(k,t)=>`<div><button class="btn ghost" data-act="add:${k}">${t}</button></div>`;
-const spB=()=>C.spellAb?mod(C.ab[C.spellAb])+prof():null;
+const spB=()=>C.spellAb?mod(abv(C.spellAb))+prof():null;
+const dd=n=>`<a class="btn ghost" target="_blank" rel="noopener" href="https://www.dndbeyond.com/search?q=${encodeURIComponent(n||"")}">Details</a>`;
 const sect=(t,add,body)=>`<div class="sh"><h3>${t}</h3>${add}</div>${body}`;
-const entRows=(k,cat)=>C[k].map((r,i)=>r.cat===cat?`<details class="en"><summary><b>${esc(r.n)}</b><span class="muted">${esc(r.src)}</span><span class="sp"></span><button class="btn ghost" data-act="entedit:${k}:${i}">Edit</button><button class="btn ghost" data-act="del:${k}:${i}">Remove</button></summary><div class="muted" style="white-space:pre-wrap">${esc(r.desc)}</div></details>`:"").join("");
+const entRows=(k,cat)=>C[k].map((r,i)=>r.cat===cat?`<details class="en"><summary><b>${esc(r.n)}</b><span class="muted">${esc(r.src)}</span><span class="sp"></span>${dd(r.n)}<button class="btn ghost" data-act="entedit:${k}:${i}">Edit</button><button class="btn ghost" data-act="del:${k}:${i}">Remove</button></summary><div class="muted" style="white-space:pre-wrap">${esc(r.desc)}</div></details>`:"").join("");
 function drawTabs(){
  let b;
  if(tab==="combat"){
@@ -311,10 +345,10 @@ function drawTabs(){
   const mr=C.attacks.map((r,i)=>`<div class="rr">${inp("attacks",i,"n","Attack")}${inp("attacks",i,"range","Range")}${sel("attacks",i,"ab",AB)}<label class="chk"><input type="checkbox" data-r="attacks:${i}:prof" ${r.prof?"checked":""}> Prof</label>${inp("attacks",i,"dmg","Damage")}<b id="h-attacks-${i}"></b>${rm("attacks",i)}</div>`).join("");
   b=sect("Attacks",`<button class="btn ghost" data-act="add:attacks">Add</button>`,dr+sr+mr)+[["Effect","Effect"],["Action","Action"],["Bonus Action","Bonus Action"],["Reaction","Reaction"],["Free Action","Free Actions"]].map(([c,t])=>sect(t,`<button class="btn ghost" data-act="entnew:acts:${c}">Add</button>`,entRows("acts",c))).join("");
  }
- else if(tab==="spells")b=`<div class="row2"><div style="width:170px"><label>Spellcasting ability</label><select data-k="spellAb"><option value="">—</option>${AB.map(a=>`<option ${a===C.spellAb?"selected":""}>${a}</option>`).join("")}</select></div><b id="sps"></b></div>`+["Cantrip",1,2,3,4,5,6,7,8,9].map(l=>sect(l==="Cantrip"?"Cantrips":"Level "+l,`<button class="btn ghost" data-act="spnew:${l}">Add</button>`,C.spellList.map((r,i)=>String(r.lvl)===String(l)?`<div class="rr">${inp("spellList",i,"n","Spell")}${inp("spellList",i,"cast","Casting time")}${inp("spellList",i,"range","Range")}${sel("spellList",i,"kind",["Attack","Save","—"],0)}${r.kind==="Save"?sel("spellList",i,"sv",AB,1):""}${inp("spellList",i,"dmg","Damage or effect")}<b id="h-spl-${i}"></b>${rm("spellList",i)}</div>`:"").join(""))).join("")+`<label style="margin-top:10px">Spell notes</label><textarea data-k="spells" style="min-height:120px">${esc(C.spells)}</textarea>`;
+ else if(tab==="spells")b=`<div class="row2"><div style="width:170px"><label>Spellcasting ability</label><select data-k="spellAb"><option value="">—</option>${AB.map(a=>`<option ${a===C.spellAb?"selected":""}>${a}</option>`).join("")}</select></div><b id="sps"></b></div>`+spLimits()+slotsHtml()+["Cantrip",1,2,3,4,5,6,7,8,9].map(l=>sect(l==="Cantrip"?"Cantrips":"Level "+l,`<button class="btn ghost" data-act="spnew:${l}">Add</button>`,C.spellList.map((r,i)=>String(r.lvl)===String(l)?`<div class="rr">${inp("spellList",i,"n","Spell")}${inp("spellList",i,"cast","Casting time")}${inp("spellList",i,"range","Range")}${sel("spellList",i,"kind",["Attack","Save","—"],0)}${r.kind==="Save"?sel("spellList",i,"sv",AB,1):""}${inp("spellList",i,"dmg","Damage or effect")}<b id="h-spl-${i}"></b>${dd(r.n)}${rm("spellList",i)}</div>`:"").join(""))).join("")+`<label style="margin-top:10px">Spell notes</label><textarea data-k="spells" style="min-height:120px">${esc(C.spells)}</textarea>`;
  else if(tab==="inventory"){
   const W=["Weapon","Armor","Shield"];
-  const row=(r,i)=>`<div class="rr"><b style="text-align:left">${esc(r.n||"Unnamed")}</b><span class="muted">${esc(r.type||"Basic")}</span><span class="muted">×${esc(r.q)} · ${(+r.w||0)*(+r.q||0)} lb</span>${W.includes(r.type)?`<button class="btn ${r.eq?"":"ghost"}" data-eq="${i}">${r.eq?"Equipped":"Equip"}</button>`:"<span></span>"}${r.type==="Potion"?"<span></span>":`<button class="btn ${r.att?"":"ghost"}" data-att="${i}">${r.att?"Attuned":"Attune"}</button>`}<button class="btn ghost" data-act="itemedit:${i}">Edit</button>${rm("items",i)}</div>`;
+  const row=(r,i)=>`<div class="rr"><b style="text-align:left">${esc(r.n||"Unnamed")}</b><span class="muted">${esc(r.type||"Basic")}</span><span class="muted">×${esc(r.q)} · ${(+r.w||0)*(+r.q||0)} lb</span>${W.includes(r.type)?`<button class="btn ${r.eq?"":"ghost"}" data-eq="${i}">${r.eq?"Equipped":"Equip"}</button>`:"<span></span>"}${r.type==="Potion"?"<span></span>":`<button class="btn ${r.att?"":"ghost"}" data-att="${i}">${r.att?"Attuned":"Attune"}</button>`}${dd(r.n)}<button class="btn ghost" data-act="itemedit:${i}">Edit</button>${rm("items",i)}</div>`;
   const at=C.items.filter(r=>r.att);
   b=`<div class="rr"><b style="text-align:left">Gold</b><input type="number" min="0" data-k="gold" value="${esc(C.gold)}"></div>`
    +sect("Equipment",`<button class="btn ghost" data-act="itemnew:Weapon">Add</button>`,C.items.map((r,i)=>W.includes(r.type)?row(r,i):"").join(""))
@@ -329,9 +363,14 @@ function drawTabs(){
 }
 let E=null,Ei=-1,Ek="feats";
 const uid=()=>Math.random().toString(36).slice(2,10);
+const featPick=()=>{
+ if(Ek!=="feats"||E.cat!=="Other"||!DATA?.feats)return"";
+ const o=DATA.feats.flatMap(f=>f.choices?f.choices.map(c=>`${f.name} (${c})`):[f.name]);
+ return `<div><label>Pick from list</label><select data-e="pick"><option value="">Custom</option>${o.map(x=>`<option>${esc(x)}</option>`).join("")}</select></div>`;
+};
 function openEntry(k,i,cat){
  Ek=k;Ei=i;E=i>=0?{...C[k][i]}:{id:uid(),cat,n:"",src:"",desc:""};
- $("#dlgEnt").innerHTML=`<h2>${i<0?"Add":"Edit"} · ${esc(E.cat)}</h2><div class="pad"><div><label>Name</label><input type="text" data-e="n" maxlength="80" value="${esc(E.n)}"></div><div><label>Source</label><input type="text" data-e="src" maxlength="80" value="${esc(E.src)}"></div><div><label>Description</label><textarea data-e="desc" style="min-height:140px">${esc(E.desc)}</textarea></div><div class="row2"><button class="btn" data-act="entsave">${i<0?"Add":"Save"}</button><button class="btn ghost" data-act="entcancel">Cancel</button></div></div>`;
+ $("#dlgEnt").innerHTML=`<h2>${i<0?"Add":"Edit"} · ${esc(E.cat)}</h2><div class="pad">${featPick()}<div><label>Name</label><input type="text" data-e="n" maxlength="80" value="${esc(E.n)}"></div><div><label>Source</label><input type="text" data-e="src" maxlength="80" value="${esc(E.src)}"></div><div><label>Description</label><textarea data-e="desc" style="min-height:140px">${esc(E.desc)}</textarea></div><div class="row2"><button class="btn" data-act="entsave">${i<0?"Add":"Save"}</button><button class="btn ghost" data-act="entcancel">Cancel</button></div></div>`;
  $("#dlgEnt").showModal();
 }
 function saveEntry(){
@@ -352,7 +391,7 @@ function applyRef(id){
  const q=DATA?.equipment||{},T=D.type;
  if(T==="Weapon"){
   const w=(q.weapons||[]).find(x=>x.id===id);if(!w)return;
-  const kind=w.range.toLowerCase(),ab=kind==="ranged"?"DEX":(wIs(w,/^Finesse/)&&mod(C.ab.DEX)>mod(C.ab.STR)?"DEX":"STR");
+  const kind=w.range.toLowerCase(),ab=kind==="ranged"?"DEX":(wIs(w,/^Finesse/)&&mod(abv("DEX"))>mod(abv("STR"))?"DEX":"STR");
   Object.assign(D,{n:w.name,wCat:w.cat.toLowerCase(),wRange:kind,wType:w.name,aName:w.name,aKind:kind,aAb:ab,aProf:weapProf(w),d1t:w.dmg,d1ab:ab,d1ty:w.type,q:1,w:w.wt,desc:[...(w.props||[]),w.mastery?"Mastery: "+w.mastery:""].filter(Boolean).join(", ")});
  }else if(T==="Armor"||T==="Shield"){
   const a=(q.armor||[]).find(x=>x.id===id);if(!a)return;
@@ -370,16 +409,25 @@ function pickHtml(T){
  if(!l||!l.length)return"";
  return fl("Pick from list",`<select data-d="ref"><option value="">Custom</option>${l.map(x=>`<option value="${x.id}" ${x.id===D.ref?"selected":""}>${esc(x.name)}</option>`).join("")}</select>`);
 }
+const spListId=()=>dSub()?.spellcasting?.list||dCls()?.spellcasting?.list;
+function spLimits(){
+ const sc=dSub()?.spellcasting||dCls()?.spellcasting;if(!sc)return"";
+ const cm=sc.cantrips?.[C.level-1],pm=sc.prepared?.[C.level-1];
+ if(!cm&&!pm)return"";
+ const c=C.spellList.filter(r=>r.lvl==="Cantrip").length,p=C.spellList.filter(r=>r.lvl!=="Cantrip").length;
+ return `<div class="muted" style="margin:6px 0">${cm?`Cantrips ${c} / ${cm}`:""}${cm&&pm?" · ":""}${pm?`Prepared ${p} / ${pm}`:""}</div>`;
+}
+let SPALL=false;
 let SPL="Cantrip";
 const spLv=l=>l==="Cantrip"?0:+l;
 function openSpellPick(l){
- SPL=l;
+ SPL=l;SPALL=false;
  if(!(DATA?.spells||[]).some(x=>x.level===spLv(l))){C.spellList.push({...NEW.spellList,id:uid(),lvl:l==="Cantrip"?l:+l});drawTabs();dirty();return}
- $("#dlgSp").innerHTML=`<h2>Add spell · ${l==="Cantrip"?"Cantrip":"Level "+l}</h2><div class="pad"><input type="text" id="spq" placeholder="Search"><div id="spl"></div><div class="row2"><button class="btn ghost" data-act="spcustom">Custom spell</button><button class="btn ghost" data-act="spcancel">Close</button></div></div>`;
+ $("#dlgSp").innerHTML=`<h2>Add spell · ${l==="Cantrip"?"Cantrip":"Level "+l}</h2><div class="pad"><input type="text" id="spq" placeholder="Search">${spListId()?'<label class="chk"><input type="checkbox" id="spall"> All spells</label>':""}<div id="spl"></div><div class="row2"><button class="btn ghost" data-act="spcustom">Custom spell</button><button class="btn ghost" data-act="spcancel">Close</button></div></div>`;
  paintSpList("");$("#dlgSp").showModal();
 }
 function paintSpList(q){
- const list=(DATA?.spells||[]).filter(x=>x.level===spLv(SPL)&&x.name.toLowerCase().includes(q.toLowerCase()));
+ const lid=spListId(),list=(DATA?.spells||[]).filter(x=>x.level===spLv(SPL)&&x.name.toLowerCase().includes(q.toLowerCase())&&(SPALL||!lid||(x.classes||[]).includes(lid)));
  $("#spl").innerHTML=list.map(x=>`<div class="row"><span>${esc(x.name)} <small class="muted">${esc(x.school)} · ${esc(x.cast)}${x.conc?" · C":""}${x.ritual?" · R":""}</small></span><button class="btn ghost" data-sp="${x.id}">Add</button></div>`).join("")||'<p class="muted">No matches.</p>';
 }
 function addSpell(id){
@@ -389,18 +437,18 @@ function addSpell(id){
 }
 let D=null,Di=-1;
 const newItem=()=>({id:Math.random().toString(36).slice(2,10),n:"",type:"Basic",q:1,w:0,desc:"",eq:false,wCat:"simple",wRange:"melee",wType:"",aName:"",aKind:"melee",aAb:"STR",aBonus:0,aProf:"Proficient",d1t:"",d1ab:"",d1ty:"",d2t:"",d2ab:"",d2ty:"",aCat:"Light",str:0,aType:"",ac:10,cap:"",stealth:false,sac:2,other:0,tool:""});
-const wHit=r=>mod(C.ab[r.aAb])+(+r.aBonus||0)+({Untrained:0,Proficient:1,Expert:2}[r.aProf]||0)*prof();
-const wDmg=r=>[1,2].map(n=>{const t=r["d"+n+"t"];if(!t)return"";const a=r["d"+n+"ab"];return(t+(a?" "+sg(mod(C.ab[a])):"")+" "+(r["d"+n+"ty"]||"")).trim()}).filter(Boolean).join(" + ");
+const wHit=r=>mod(abv(r.aAb))+(+r.aBonus||0)+({Untrained:0,Proficient:1,Expert:2}[r.aProf]||0)*prof();
+const wDmg=r=>[1,2].map(n=>{const t=r["d"+n+"t"];if(!t)return"";const a=r["d"+n+"ab"];return(t+(a?" "+sg(mod(abv(a))):"")+" "+(r["d"+n+"ty"]||"")).trim()}).filter(Boolean).join(" + ");
 const ACF={barb:["CON",1],monk:["WIS",0],dance:["CHA",0],draco:["CHA",1]}; // [ability, works with a shield]
 function acVal(){
- const a=C.items.find(x=>x.type==="Armor"&&x.eq),sh=C.items.find(x=>x.type==="Shield"&&x.eq),dx=mod(C.ab.DEX);
+ const a=C.items.find(x=>x.type==="Armor"&&x.eq),sh=C.items.find(x=>x.type==="Shield"&&x.eq),dx=mod(abv("DEX"));
  let v;
  if(a){
   const c=a.cap!==""&&a.cap!=null?+a.cap:({Light:99,Medium:2,Heavy:0}[a.aCat]??99);
   v=(+a.ac||0)+(c===0?0:Math.min(dx,c));
  }else{
   v=10+dx;const f=ACF[C.acFeat];
-  if(f&&(f[1]||!sh))v=Math.max(v,10+dx+mod(C.ab[f[0]]));
+  if(f&&(f[1]||!sh))v=Math.max(v,10+dx+mod(abv(f[0])));
  }
  if(sh)v+=(+sh.sac||0)+(+sh.other||0);
  return v+(+C.acBonus||0);
@@ -434,7 +482,7 @@ function saveItem(){
 }
 function hits(){
  C.items.forEach((r,i)=>{if(r.type!=="Weapon")return;const h=$("#h-w-"+i),d=$("#d-w-"+i);if(h)h.textContent=sg(wHit(r));if(d)d.textContent=wDmg(r)});
- C.attacks.forEach((r,i)=>{const e=$("#h-attacks-"+i);if(e)e.textContent=r.ab?sg(mod(C.ab[r.ab])+(r.prof?prof():0)):"—"});
+ C.attacks.forEach((r,i)=>{const e=$("#h-attacks-"+i);if(e)e.textContent=r.ab?sg(mod(abv(r.ab))+(r.prof?prof():0)):"—"});
  const sp=spB(),s=$("#sps");if(s)s.textContent=sp===null?"":`Spell attack ${sg(sp)} · Save DC ${8+sp}`;
  C.spellList.forEach((r,i)=>{const e=$("#h-spl-"+i);if(e)e.textContent=sp===null?"—":r.kind==="Save"?"DC "+(8+sp)+(r.sv?" "+r.sv:""):r.kind==="Attack"?sg(sp):"—"});
 }
@@ -446,9 +494,10 @@ function drawRight(){
 function refresh(){
  const p=prof();
  {const e=$("#senses");if(e)e.textContent=[C.size,C.dv?"Darkvision "+C.dv+" ft":""].filter(Boolean).join(" · ")}
- $("#pb").textContent=sg(p);$("#ini").textContent="Initiative "+sg(mod(C.ab.DEX));
- AB.forEach(a=>{$("#m-"+a).textContent=sg(mod(C.ab[a]));const s=$("#s-"+a);s.textContent=sg(mod(C.ab[a])+(C.saves[a]?p:0));s.classList.toggle("on",!!C.saves[a])});
- SK.forEach(([n,a],i)=>{const v=+C.skills[n]||0;$("#k"+i).textContent=sg(mod(C.ab[a])+p*v);$("#d"+i).className="dot"+(v===1?" p":v===2?" e":"")});
+ $("#pb").textContent=sg(p);$("#ini").textContent="Initiative "+sg(mod(abv("DEX")));
+ AB.forEach(a=>{$("#m-"+a).textContent=sg(mod(abv(a)));const s=$("#s-"+a);s.textContent=sg(mod(abv(a))+(C.saves[a]?p:0));s.classList.toggle("on",!!C.saves[a])});
+ AB.forEach(a=>{const e=$("#bb-"+a);if(e){const b=bgBonus()[a];e.textContent=b?"+"+b:""}});
+ SK.forEach(([n,a],i)=>{const v=+C.skills[n]||0;$("#k"+i).textContent=sg(mod(abv(a))+p*v);$("#d"+i).className="dot"+(v===1?" p":v===2?" e":"")});
  $("#idsub").innerHTML=esc([C.cls&&C.cls+" "+C.level+(C.subcls?" ("+C.subcls+")":""),C.species,C.background].filter(Boolean).join(" · ")||"");
  const pt=$("#port");pt.innerHTML=(C.portraitUrl?`<img src="${esc(C.portraitUrl)}" alt="" onerror="this.remove()">`:esc((C.name.trim()[0]||"?").toUpperCase()))+`<div class="lvl">${C.level}</div>`;
  hpPaint();hits();acSync();
@@ -462,15 +511,16 @@ function hpDo(k){
  const n=Math.max(0,Math.floor(+$("#amt").value||0)),m=maxHp();let c=curHp();
  if(k==="dmg"){const a=Math.min(C.hpTemp,n);C.hpTemp-=a;c=Math.max(0,c-(n-a));const t=$("[data-k=hpTemp]");if(t)t.value=C.hpTemp}
  if(k==="heal")c=Math.min(m,c+n);
- if(k==="long"){c=m;C.hdSpent=Math.max(0,C.hdSpent-Math.max(1,Math.floor(C.level*LONG_REST_HD)));C.res.forEach(r=>r.cur=r.max);drawRight()}
+ if(k==="long"){c=m;C.hdSpent=Math.max(0,C.hdSpent-Math.max(1,Math.floor(C.level*LONG_REST_HD)));C.res.forEach(r=>r.cur=r.max);C.slotsUsed={};C.pactUsed=0;drawRight();if(tab==="spells")drawTabs()}
  C.hpCur=c;$("#amt").value="";hpPaint();dirty();
 }
 function spend(n){
- const c=mod(C.ab.CON),rolls=[...Array(n)].map(()=>1+Math.floor(Math.random()*hd())),heal=rolls.reduce((t,r)=>t+Math.max(0,r+c),0);
+ const c=mod(abv("CON")),rolls=[...Array(n)].map(()=>1+Math.floor(Math.random()*hd())),heal=rolls.reduce((t,r)=>t+Math.max(0,r+c),0);
  C.hdSpent+=n;C.hpCur=Math.min(maxHp(),curHp()+heal);hpPaint();dirty();
  say(`Spent ${n} hit ${n>1?"dice":"die"} (d${hd()}${sg(c)}): rolled ${rolls.join(", ")}, healed ${heal}.`);
 }
 function shortRest(){
+ C.pactUsed=0;if(tab==="spells")drawTabs();dirty();
  const rem=C.level-C.hdSpent;
  if(rem<=0)return say("No hit dice left to spend.");
  if(rem===1)return spend(1);
@@ -479,9 +529,10 @@ function shortRest(){
 }
 function clk(e){
  if(["dlgEdit","dlgRest","dlgItem","dlgEnt","dlgSp"].includes(e.target.id)){e.target.close();return}
- const b=e.target.closest("[data-tab],[data-sv],[data-sk],[data-act],[data-cd],[data-eq],[data-att],[data-sp]");if(!b)return;const d=b.dataset;
+ const b=e.target.closest("[data-tab],[data-sv],[data-sk],[data-act],[data-cd],[data-eq],[data-att],[data-sp],[data-pip]");if(!b)return;const d=b.dataset;
  if(d.tab){tab=d.tab;drawTabs();return}
  if(d.sp){addSpell(d.sp);return}
+ if(d.pip!==undefined){const[k,j]=d.pip.split(":"),u=k==="p"?C.pactUsed:(C.slotsUsed[k]||0),n=+j,nu=n<u?n:n+1;if(k==="p")C.pactUsed=nu;else C.slotsUsed[k]=nu;drawTabs();dirty();return}
  if(d.att!==undefined){const it=C.items[+d.att];if(!it.att&&C.items.filter(o=>o.att).length>=3){say("All 3 attunement slots are in use.");return}it.att=!it.att;drawTabs();dirty();return}
  if(d.eq!==undefined){const it=C.items[+d.eq];it.eq=!it.eq;if(it.eq&&(it.type==="Armor"||it.type==="Shield"))C.items.forEach(o=>{if(o!==it&&o.type===it.type)o.eq=false});drawTabs();refresh();dirty();return}
  if(d.cd){const i=C.cond.indexOf(d.cd);i<0?C.cond.push(d.cd):C.cond.splice(i,1);drawRight();dirty();return}
@@ -514,6 +565,8 @@ function clk(e){
 function h(e){
  const t=e.target,k=t.dataset.k;
  if(t.id==="spq"){paintSpList(t.value);return}
+ if(t.id==="spall"){SPALL=t.checked;paintSpList($("#spq").value);return}
+ if(t.dataset.e==="pick"){if(t.value){E.n=t.value;E.src="PHB 2024";$("#dlgEnt [data-e=n]").value=E.n;$("#dlgEnt [data-e=src]").value=E.src}return}
  if(t.dataset.e){E[t.dataset.e]=t.value;return}
  if(t.dataset.d){
   const f=t.dataset.d;D[f]=t.type==="checkbox"?t.checked:t.type==="number"?(t.value===""?"":+t.value):t.value;
@@ -546,6 +599,8 @@ function h(e){
  if(k==="subcls"){onSubChange();syncAuto();drawAll();dirty();return}
  if(k==="species"){onSpeciesChange();syncAuto();drawAll();dirty();return}
  if(k==="level"){C.hdSpent=Math.min(C.hdSpent,C.level);applySpecies();syncAuto();drawAll();dirty();return}
+ if(k==="background"){onBgChange();syncAuto();drawAll();dirty();return}
+ if(["bgMode","bgP2","bgP1"].includes(k)){drawAll();dirty();return}
  if(!["xp","ac","speed","hpTemp","hpCur","gold"].includes(k)&&!TABS.some(x=>x[0]===k))refresh();
  else if(k==="hpCur")hpPaint();
  if(["name","species","cls"].includes(k))paintPerks();
