@@ -22,19 +22,19 @@
 <script src="/charisma20/charisma20-header.js" data-title="Backgrounds"></script>
 <div id="app"></div>
 <script>
-// Add one object per background. The file lives at backgrounds/<slug>.html
+// Add one object per background. source is shown on the card and is searchable (e.g. Player’s Handbook (2024)). The file lives at backgrounds/<slug>.html
 window.C20_BACKGROUNDS=[
- {slug:"plague-healer",name:"Plague Healer",category:"Background",color:"#4f9a6b",
+ {slug:"plague-healer",name:"Plague Healer",source:"The World of Ossyra (2026)",color:"#4f9a6b",
   summary:"Intelligence, Wisdom, Charisma; Healer."},
- {slug:"guild-adventurer",name:"Guild Adventurer",category:"Background",color:"#b5833a",
+ {slug:"guild-adventurer",name:"Guild Adventurer",source:"The World of Ossyra (2026)",color:"#b5833a",
   summary:"Strength, Dexterity, Constitution; Tough."},
- {slug:"sunstrider-deckhand",name:"Sunstrider Deckhand",category:"Background",color:"#3a7fa8",
+ {slug:"sunstrider-deckhand",name:"Sunstrider Deckhand",source:"The World of Ossyra (2026)",color:"#3a7fa8",
   summary:"Strength, Dexterity, Charisma; Tavern Brawler."},
- {slug:"hedge-knight",name:"Hedge Knight",category:"Background",color:"#8a8f98",
+ {slug:"hedge-knight",name:"Hedge Knight",source:"The World of Ossyra (2026)",color:"#8a8f98",
   summary:"Strength, Constitution, Wisdom; Alert."},
- {slug:"moonstone-scholar",name:"Moonstone Scholar",category:"Background",color:"#7b6fc4",
+ {slug:"moonstone-scholar",name:"Moonstone Scholar",source:"The World of Ossyra (2026)",color:"#7b6fc4",
   summary:"Intelligence, Wisdom, Charisma; Seluvian Magic Initiate."},
- {slug:"keeper-of-memory",name:"Keeper of Memory",category:"Background",color:"#c9a24a",
+ {slug:"keeper-of-memory",name:"Keeper of Memory",source:"The World of Ossyra (2026)",color:"#c9a24a",
   summary:"Wisdom, Charisma, Constitution; Magic Initiate (Cleric)."}
 ];
 (function(){
@@ -47,8 +47,8 @@ document.getElementById("app").innerHTML=`<main class="wrap" style="--c:#d8a94a"
 const list=document.querySelector(".wl"),q=document.querySelector(".wf");
 function draw(){
  const t=q.value.trim().toLowerCase();
- const r=E.filter(e=>(e.name+" "+(e.category||"")+" "+(e.summary||"")).toLowerCase().includes(t));
- list.innerHTML=r.map(e=>`<a class="wc" id="${esc(e.slug)}" href="backgrounds/${esc(e.slug)}.html" style="--c:${esc(e.color||"#d8a94a")}"><small>${esc(e.category||"Background")}</small><b>${esc(e.name)}</b>${e.summary?`<p>${esc(e.summary)}</p>`:""}</a>`).join("")||"<p>No backgrounds found.</p>";
+ const r=E.filter(e=>(e.name+" "+(e.source||"")+" "+(e.summary||"")).toLowerCase().includes(t));
+ list.innerHTML=r.map(e=>`<a class="wc" id="${esc(e.slug)}" href="backgrounds/${esc(e.slug)}.html" style="--c:${esc(e.color||"#d8a94a")}"><small>${esc(e.source||"")}</small><b>${esc(e.name)}</b>${e.summary?`<p>${esc(e.summary)}</p>`:""}</a>`).join("")||"<p>No backgrounds found.</p>";
 }
 q.addEventListener("input",draw);draw();
 })();
