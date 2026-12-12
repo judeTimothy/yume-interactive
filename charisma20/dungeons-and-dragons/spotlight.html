@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spotlight | Charisma20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12100f;--panel:#1d1a19;--panel2:#262221;--line:#3a3331;--ink:#ece6df;--mute:#9b918a;--red:#c53131;--gold:#d8a94a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -160px,#2a1614,var(--bg));color:var(--ink);font:400 16px/1.5 'Roboto Condensed',system-ui,sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0);overflow-x:hidden}
+h1,h2,h3{font-family:'Cinzel',Georgia,serif;margin:0;letter-spacing:.04em;font-weight:800}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.crumbs{padding:18px 0 0;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
+.crumbs a:hover{color:var(--gold)}
+.crumbs span{margin:0 8px;opacity:.5}
+.title{padding:10px 0 22px}
+.title h1{font-size:clamp(2rem,6vw,3.2rem)}
+.title p{margin:6px 0 0;color:var(--mute)}
+
+/* search + campaign jump links */
+.search{position:relative;margin-bottom:14px}
+.search input{width:100%;background:#0f0d0d;border:1px solid var(--line);border-bottom:2px solid var(--red);border-radius:6px;color:var(--ink);padding:14px 90px 14px 44px;font:inherit;font-size:1.05rem}
+.search input:focus{outline:none;border-color:var(--gold)}
+.search svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:var(--mute)}
+.search button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mute);font:700 .75rem 'Roboto Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.search button[hidden]{display:none}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.jump a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:700 .75rem 'Roboto Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.jump a:hover{color:var(--ink);border-color:var(--gold)}
+
+/* campaign sections */
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:18px;overflow:hidden;scroll-margin-top:20px}
+.grp[hidden]{display:none}
+.gh{width:100%;display:flex;align-items:center;gap:14px;background:var(--panel2);border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:16px 18px;cursor:pointer;text-align:left}
+.gh h2{font-size:1.15rem;color:var(--gold);text-transform:uppercase}
+.gh small{display:block;font:400 .85rem 'Roboto Condensed',sans-serif;letter-spacing:0;color:var(--mute);text-transform:none}
+.gh .st{margin-left:auto;font:700 .7rem 'Roboto Condensed',sans-serif;letter-spacing:.1em;color:var(--mute);text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.gh .st.cur{color:#fff;background:var(--red);border-color:var(--red)}
+.chev{width:12px;height:12px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .2s;margin:-4px 4px 0 0;flex:none}
+.grp.closed .chev{transform:rotate(-45deg);margin-top:0}
+.grp.closed .gl{display:none}
+.grp.closed .gh{border-bottom:0}
+.gl{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));padding:18px}
+
+/* player cards: flat renders sit on a glow, bottom-aligned */
+.pc{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;color:inherit;text-align:left;font:inherit;background:radial-gradient(circle at 50% 28%,var(--c),#12100f 72%);transition:transform .2s,border-color .2s,box-shadow .2s}
+.pc[hidden]{display:none}
+.pc:hover,.pc:focus-visible{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 26px rgba(0,0,0,.5);outline:none}
+.pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;padding:6% 6% 24%}
+.mono{position:absolute;right:12px;top:-4px;font:800 6rem 'Cinzel',serif;color:#fff;opacity:.1;line-height:1}
+.pc::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(180deg,transparent,rgba(18,16,15,.94) 70%)}
+.pn{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px 16px}
+.pn h3{font-size:1.15rem;line-height:1.15}
+.ps{font-size:.8rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+.pm{font-size:.85rem;color:var(--mute)}
+
+/* lightbox */
+.lbx{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(8,6,6,.88);padding:16px}
+.lbx.open{display:flex}
+.lbx-in{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;width:min(980px,100%);max-height:calc(100vh - 32px);background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lbx-art{background:radial-gradient(circle at 50% 30%,var(--c),#12100f 75%);display:grid;place-items:end center;min-height:280px}
+.lbx-art img{max-width:100%;max-height:calc(100vh - 34px);object-fit:contain;display:block}
+.lbx-t{padding:26px 26px 22px;overflow-y:auto}
+.lbx-t h2{font-size:1.7rem;color:var(--ink)}
+.lbx-t .ps{margin:6px 0 2px}
+.lbx-t p{color:#d8d0c8;margin:14px 0 0}
+.lbx button{position:absolute;background:rgba(18,16,15,.75);border:1px solid var(--line);border-radius:50%;width:40px;height:40px;color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
+.lbx button:hover{border-color:var(--gold)}
+.x{top:10px;right:10px;z-index:3}
+.prv,.nxt{top:50%;transform:translateY(-50%);z-index:3}
+.prv{left:10px}.nxt{right:10px}
+@media(max-width:760px){.lbx-in{grid-template-columns:1fr;overflow-y:auto}.lbx-art{min-height:0;max-height:55vh}.lbx-art img{max-height:55vh}.lbx-t{overflow:visible}}
+
+.none{display:none;text-align:center;padding:50px 0;font:800 1.4rem 'Cinzel',serif;color:var(--mute)}
+.none small{display:block;font:400 .95rem 'Roboto Condensed',sans-serif;margin-top:6px}
+.none.show{display:block}
+footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem}
+</style>
+</head>
+<body>
+<script src="../charisma20-header.js" data-title="Spotlight"></script>
+<script src="spotlight-data.js"></script>
+
+<main class="wrap">
+  <div class="crumbs"><a href="../charisma20-home.html">Home</a><span>/</span>Spotlight</div>
+  <div class="title">
+    <h1>Spotlight</h1>
+    <p>The adventurers and the players behind them, campaign by campaign.</p>
+  </div>
+  <div class="search">
+    <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M416 208c0 45.9-14.9 88.3-40 122.7l126.6 126.7c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0s208 93.1 208 208M208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288"/></svg>
+    <input id="q" type="search" placeholder="Search by character, player, class, or campaign" autocomplete="off" aria-label="Search the spotlight">
+    <button id="clr" type="button" hidden>Clear &times;</button>
+  </div>
+  <div class="jump" id="jump"></div>
+  <div id="groups"></div>
+  <div class="none" id="none">Natural 1.<small>No one matches your search.</small></div>
+</main>
+<footer>Charisma20</footer>
+
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Character spotlight">
+  <div class="lbx-in" id="lbxin">
+    <button class="x" id="lx" type="button" aria-label="Close">&times;</button>
+    <button class="prv" id="lp" type="button" aria-label="Previous">&lsaquo;</button>
+    <button class="nxt" id="ln" type="button" aria-label="Next">&rsaquo;</button>
+    <div class="lbx-art" id="lart"></div>
+    <div class="lbx-t" id="ltxt"></div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const src=(c,p)=>!p.img?"":(/^(https?:)?\/\//.test(p.img)||p.img[0]==="/")?p.img:`images/spotlight/${c.id}/${p.img}`;
+const sub=p=>[p.cls,p.species].filter(Boolean).join(" · ");
+// current campaigns first, then past, keeping the order in the data file
+const CAMPS=[...C20_SPOTLIGHT].sort((a,b)=>(a.status==="Current"?0:1)-(b.status==="Current"?0:1));
+const card=(c,p,i)=>`<button class="pc" type="button" data-c="${esc(c.id)}" data-i="${i}" style="--c:${esc(p.color||"#6b5b4d")}" data-s="${esc([p.character,p.player,p.cls,p.species,c.title].join(" ").toLowerCase())}">
+ <span class="mono" aria-hidden="true">${esc((p.character||"?")[0])}</span>
+ ${p.img?`<img class="pimg" src="${esc(src(c,p))}" alt="${esc(p.character)}" loading="lazy" onerror="this.remove()">`:""}
+ <div class="pn"><h3>${esc(p.character)}</h3>${p.player?`<div class="ps">Played by ${esc(p.player)}</div>`:""}<div class="pm">${esc(sub(p))}</div></div></button>`;
+$("#groups").innerHTML=CAMPS.map(c=>`<section class="grp" id="${esc(c.id)}" data-g="${esc(c.id)}"><button class="gh" type="button" aria-expanded="true">
+ <div><h2>${esc(c.title)}</h2><small>${esc(c.tag||"")}</small></div><span class="st${c.status==="Current"?" cur":""}">${esc(c.status||"")}</span><span class="chev" aria-hidden="true"></span></button>
+ <div class="gl">${c.players.map((p,i)=>card(c,p,i)).join("")}</div></section>`).join("");
+$("#jump").innerHTML=CAMPS.map(c=>`<a href="#${esc(c.id)}">${esc(c.title)}</a>`).join("");
+
+const setOpen=(g,o)=>{g.classList.toggle("closed",!o);g.querySelector(".gh").setAttribute("aria-expanded",o)};
+document.querySelectorAll(".gh").forEach(b=>b.onclick=()=>setOpen(b.parentElement,b.parentElement.classList.contains("closed")));
+function filter(){
+ const q=$("#q").value.trim().toLowerCase();let total=0;$("#clr").hidden=!q;
+ document.querySelectorAll(".grp").forEach(g=>{let n=0;g.querySelectorAll(".pc").forEach(c=>{const hit=!q||c.dataset.s.includes(q);c.hidden=!hit;if(hit)n++});
+  g.hidden=q&&!n;if(q&&n)setOpen(g,true);total+=n});
+ $("#none").classList.toggle("show",total===0);
+}
+$("#q").addEventListener("input",filter);
+$("#clr").onclick=()=>{$("#q").value="";filter();$("#q").focus()};
+filter();
+function jump(){
+ const [id,i]=decodeURIComponent(location.hash.slice(1)).split("/");
+ const el=id&&document.getElementById(id);if(!el||!el.classList.contains("grp"))return;
+ setOpen(el,true);el.scrollIntoView({block:"start"});
+ if(i!==undefined){const b=el.querySelector(`.pc[data-i="${i}"]`);if(b)show(b)}   // #campaign-id/2 opens the 3rd person
+}
+addEventListener("hashchange",jump);addEventListener("load",jump);
+
+// lightbox: arrows / swipe-free buttons move through the visible people in the same campaign
+let cur=null;
+const visible=id=>[...document.querySelectorAll(`#${CSS.escape(id)} .pc:not([hidden])`)];
+function show(btn){
+ const c=CAMPS.find(x=>x.id===btn.dataset.c),p=c.players[btn.dataset.i];cur=btn;
+ $("#lbxin").style.setProperty("--c",p.color||"#6b5b4d");
+ $("#lart").innerHTML=p.img?`<img src="${esc(src(c,p))}" alt="${esc(p.character)}" onerror="this.remove()">`:"";
+ $("#ltxt").innerHTML=`<h2>${esc(p.character)}</h2>${p.player?`<div class="ps">Played by ${esc(p.player)}</div>`:""}<div class="pm">${esc(sub(p))}</div><div class="pm">${esc(c.title)}</div>${p.blurb?`<p>${esc(p.blurb)}</p>`:""}`;
+ $("#lbx").classList.add("open");document.body.style.overflow="hidden";
+}
+const step=d=>{const l=visible(cur.dataset.c),i=l.indexOf(cur);show(l[(i+d+l.length)%l.length])};
+const close=()=>{$("#lbx").classList.remove("open");document.body.style.overflow="";if(cur)cur.focus()};
+$("#groups").addEventListener("click",e=>{const b=e.target.closest(".pc");if(b)show(b)});
+$("#lx").onclick=close;$("#lp").onclick=()=>step(-1);$("#ln").onclick=()=>step(1);
+$("#lbx").addEventListener("click",e=>{if(e.target.id==="lbx")close()});
+addEventListener("keydown",e=>{if(!$("#lbx").classList.contains("open"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+</script>
+</body>
+</html>
