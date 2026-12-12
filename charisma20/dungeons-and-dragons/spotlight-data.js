@@ -12,6 +12,9 @@ const C20_SPOTLIGHT = [
        blurb:"A hot-headed tiefling barbarian that isn't afraid of a good time.", color:"#ff0000" },
       { character:"Azarea Scarletshade", player:"Dale", cls:"Cleric", species:"Elf", origin:"Forgotten Realms", img:"/charisma20/dungeons-and-dragons/images/players/azarea.png",
        focus:"100% 0%", scale:1.75, cardFocus:"100% 0%", cardScale:1.15, 
-       blurb:"A cold and calculated high elf cleric.", color:"#b30000" }
+       blurb:"A cold and calculated high elf cleric.", color:"#b30000" },
+       { character:"Cailean Frostblood", player:"Renson", cls:"Fighter", species:"Human", origin:"Forgotten Realms", img:"/charisma20/dungeons-and-dragons/images/players/cailean.png",
+       focus:"100% 0%", scale:1.75, cardFocus:"100% 0%", cardScale:1.15, 
+       blurb:"A stoic northern warrior from the lands of Frosthaven. Cailean is a formiddable fighter.", color:"#458497" },
     ]}
 ];
