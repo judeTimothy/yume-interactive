@@ -122,20 +122,20 @@ const sub=p=>[p.cls,p.species].filter(Boolean).join(" · ");
 const CAMPS=[...C20_SPOTLIGHT].sort((a,b)=>(a.status==="Current"?0:1)-(b.status==="Current"?0:1));
 const card=(c,p,i)=>`<button class="pc" type="button" data-c="${esc(c.id)}" data-i="${i}" style="--c:${esc(p.color||"#6b5b4d")}" data-s="${esc([p.character,p.player,p.cls,p.species,c.title].join(" ").toLowerCase())}">
  <span class="mono" aria-hidden="true">${esc((p.character||"?")[0])}</span>
- ${p.img?`<img class="pimg" src="${esc(src(c,p))}" alt="${esc(p.character)}" loading="lazy" style="object-position:${esc(p.cardFocus||"50% 100%")};transform:scale(${Number(p.cardScale)||1})" onerror="this.remove()">`:""}
+ ${p.img?`<img class="pimg" src="${esc(src(c,p))}" alt="${esc(p.character)}" loading="lazy" style="object-position:${esc(p.cardFocus||"50% 100%")};transform:scale(${Number(p.cardScale)||1})" data-zoom="${esc(p.cardZoomTo||"")}" data-focus="${esc(p.cardFocus||"")}" data-anchor="${esc(p.cardAnchor||"")}" data-scale="${Number(p.cardScale)||1}" onerror="this.remove()">`:""}
  <div class="pn"><h3>${esc(p.character)}</h3>${p.player?`<div class="ps">Played by ${esc(p.player)}</div>`:""}<div class="pm">${esc(sub(p))}</div></div></button>`;
 $("#groups").innerHTML=CAMPS.map(c=>`<section class="grp" id="${esc(c.id)}" data-g="${esc(c.id)}"><button class="gh" type="button" aria-expanded="true">
  <div><h2>${esc(c.title)}</h2><small>${esc(c.tag||"")}</small></div><span class="st${c.status==="Current"?" cur":""}">${esc(c.status||"")}</span><span class="chev" aria-hidden="true"></span></button>
  <div class="gl">${c.players.map((p,i)=>card(c,p,i)).join("")}</div></section>`).join("");
 $("#jump").innerHTML=CAMPS.map(c=>`<a href="#${esc(c.id)}">${esc(c.title)}</a>`).join("");
 
-const setOpen=(g,o)=>{g.classList.toggle("closed",!o);g.querySelector(".gh").setAttribute("aria-expanded",o)};
+const setOpen=(g,o)=>{g.classList.toggle("closed",!o);g.querySelector(".gh").setAttribute("aria-expanded",o);fitAll()};
 document.querySelectorAll(".gh").forEach(b=>b.onclick=()=>setOpen(b.parentElement,b.parentElement.classList.contains("closed")));
 function filter(){
  const q=$("#q").value.trim().toLowerCase();let total=0;$("#clr").hidden=!q;
  document.querySelectorAll(".grp").forEach(g=>{let n=0;g.querySelectorAll(".pc").forEach(c=>{const hit=!q||c.dataset.s.includes(q);c.hidden=!hit;if(hit)n++});
   g.hidden=q&&!n;if(q&&n)setOpen(g,true);total+=n});
- $("#none").classList.toggle("show",total===0);
+ $("#none").classList.toggle("show",total===0);fitAll();
 }
 $("#q").addEventListener("input",filter);
 $("#clr").onclick=()=>{$("#q").value="";filter();$("#q").focus()};
@@ -147,6 +147,19 @@ function jump(){
  if(i!==undefined){const b=el.querySelector(`.pc[data-i="${i}"]`);if(b)show(b)}   // #campaign-id/2 opens the 3rd person
 }
 addEventListener("hashchange",jump);addEventListener("load",jump);
+
+// "cardZoomTo": zoom into one point of the render (e.g. "75% 50%" = the right half), then park that point at cardAnchor (default 50% 42%, above the name plate)
+const pos=(v,d)=>String(v||d).trim().split(/\s+/).map(t=>({left:0,top:0,center:50,right:100,bottom:100}[t]??parseFloat(t))).map(n=>(isNaN(n)?50:n)/100);
+function fitZoom(img){
+ if(!img.dataset.zoom||!img.naturalWidth)return;
+ const card=img.parentElement,W=card.clientWidth,H=card.clientHeight;if(!W)return;
+ const bw=W*.88,bh=H*.70,nw=img.naturalWidth,nh=img.naturalHeight,k=Math.min(bw/nw,bh/nh),dw=nw*k,dh=nh*k;   // drawn size inside the padded box
+ const [fx,fy]=pos(img.dataset.focus,"50% 100%"),[px,py]=pos(img.dataset.zoom,"50% 50%"),[ax,ay]=pos(img.dataset.anchor,"50% 42%"),sc=Number(img.dataset.scale)||1;
+ const X=W*.06+(bw-dw)*fx+px*dw,Y=H*.06+(bh-dh)*fy+py*dh;
+ img.style.transformOrigin="0 0";img.style.transform=`translate(${ax*W-sc*X}px,${ay*H-sc*Y}px) scale(${sc})`;
+}
+function fitAll(){document.querySelectorAll(".pimg[data-zoom]").forEach(i=>{if(i.complete)fitZoom(i);else if(!i._z){i._z=1;i.addEventListener("load",()=>fitZoom(i))}})}
+addEventListener("resize",fitAll);addEventListener("load",fitAll);fitAll();
 
 // lightbox: arrows / swipe-free buttons move through the visible people in the same campaign
 let cur=null;
