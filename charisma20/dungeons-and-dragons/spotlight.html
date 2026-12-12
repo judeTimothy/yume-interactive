@@ -113,46 +113,57 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem}
   </div>
 </div>
 
-<script src="dungeons-and-dragons/spotlight-data.js"></script>
 <script>
-(function(){
- if(typeof C20_SPOTLIGHT==="undefined")return;
- const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const sec=document.getElementById("spotlight"),gal=document.getElementById("sgal");
- // one merged scroller: every campaign's players, current campaigns first
- const camps=[...C20_SPOTLIGHT].sort((a,b)=>(a.status==="Current"?0:1)-(b.status==="Current"?0:1));
- // the home page shows each character once: a repeat of the same character + player in a later campaign is skipped
- // (the Spotlight page still lists them in every campaign). The first match wins, so current campaigns take priority.
- const seen=new Set(),items=[];
- camps.forEach(c=>c.players.forEach((p,i)=>{const k=[p.character||"",p.player||""].join("|").trim().toLowerCase();if(seen.has(k))return;seen.add(k);items.push({c,p,i})}));
- if(!items.length){sec.hidden=true;return}
- const src=(c,p)=>(/^(https?:)?\/\//.test(p.img)||p.img[0]==="/")?p.img:`dungeons-and-dragons/images/spotlight/${c.id}/${p.img}`;
- const html=({c,p,i},clone)=>`<a class="gcard" style="--c:${esc(p.color||"#6b5b4d")}" href="dungeons-and-dragons/spotlight.html#${encodeURIComponent(c.id)}/${i}" draggable="false"${clone?' aria-hidden="true" tabindex="-1"':''}>
- <div class="art"><span class="mono">${esc((p.character||p.player||"?")[0])}</span>${p.img?`<img src="${esc(src(c,p))}" alt="${clone?"":esc(p.character||p.player)}" loading="lazy" draggable="false" style="object-position:${esc(p.focus||"50% 10%")};transform:scale(${Number(p.scale)||1})" onerror="this.remove()">`:""}</div>
- <div class="gbadges"><span class="gb">${esc(p.origin||c.title)}</span></div>
- <h4>${esc(p.character||p.player)}</h4></a>`;
- // same infinite loop as the class gallery: 5 copies, jump by one list-width at the edges
- const COPIES=5,N=items.length;
- gal.innerHTML=Array.from({length:COPIES},(_,k)=>items.map(it=>html(it,k!==2)).join("")).join("");
- let setW=0;
- const measure=()=>{setW=gal.children[N].offsetLeft-gal.children[0].offsetLeft};
- const wrap=()=>{const x=gal.scrollLeft;let d=0;if(x<setW)d=setW;else if(x>3*setW)d=-setW;if(d)gal.scrollLeft=x+d;return d};
- const home=()=>{measure();gal.scrollLeft=2*setW};
- addEventListener("load",home);
- addEventListener("resize",()=>{const r=gal.scrollLeft%(setW||1);measure();gal.scrollLeft=2*setW+r});
- home();
- let t,down=false,sx=0,sl=0,moved=false;
- gal.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(()=>{if(!down)wrap()},120)},{passive:true});
- const step=()=>gal.clientWidth*.8;
- document.getElementById("sprev").onclick=()=>gal.scrollBy({left:-step(),behavior:"smooth"});
- document.getElementById("snext").onclick=()=>gal.scrollBy({left:step(),behavior:"smooth"});
- gal.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;down=true;moved=false;sx=e.clientX;sl=gal.scrollLeft});
- addEventListener("pointermove",e=>{if(!down)return;const d=e.clientX-sx;if(Math.abs(d)>5){moved=true;gal.classList.add("drag")}if(moved){gal.scrollLeft=sl-d;sl+=wrap()}});
- addEventListener("pointerup",()=>{down=false;gal.classList.remove("drag")});
- gal.addEventListener("click",e=>{if(moved){e.preventDefault();moved=false}},true);
- gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight")document.getElementById("snext").click();if(e.key==="ArrowLeft")document.getElementById("sprev").click()});
-})();
-</script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const src=(c,p)=>!p.img?"":(/^(https?:)?\/\//.test(p.img)||p.img[0]==="/")?p.img:`images/spotlight/${c.id}/${p.img}`;
+const sub=p=>[p.cls,p.species].filter(Boolean).join(" · ");
+// current campaigns first, then past, keeping the order in the data file
+const CAMPS=[...C20_SPOTLIGHT].sort((a,b)=>(a.status==="Current"?0:1)-(b.status==="Current"?0:1));
+const card=(c,p,i)=>`<button class="pc" type="button" data-c="${esc(c.id)}" data-i="${i}" style="--c:${esc(p.color||"#6b5b4d")}" data-s="${esc([p.character,p.player,p.cls,p.species,c.title].join(" ").toLowerCase())}">
+ <span class="mono" aria-hidden="true">${esc((p.character||"?")[0])}</span>
+ ${p.img?`<img class="pimg" src="${esc(src(c,p))}" alt="${esc(p.character)}" loading="lazy" style="object-position:${esc(p.cardFocus||"50% 100%")};transform:scale(${Number(p.cardScale)||1})" onerror="this.remove()">`:""}
+ <div class="pn"><h3>${esc(p.character)}</h3>${p.player?`<div class="ps">Played by ${esc(p.player)}</div>`:""}<div class="pm">${esc(sub(p))}</div></div></button>`;
+$("#groups").innerHTML=CAMPS.map(c=>`<section class="grp" id="${esc(c.id)}" data-g="${esc(c.id)}"><button class="gh" type="button" aria-expanded="true">
+ <div><h2>${esc(c.title)}</h2><small>${esc(c.tag||"")}</small></div><span class="st${c.status==="Current"?" cur":""}">${esc(c.status||"")}</span><span class="chev" aria-hidden="true"></span></button>
+ <div class="gl">${c.players.map((p,i)=>card(c,p,i)).join("")}</div></section>`).join("");
+$("#jump").innerHTML=CAMPS.map(c=>`<a href="#${esc(c.id)}">${esc(c.title)}</a>`).join("");
 
+const setOpen=(g,o)=>{g.classList.toggle("closed",!o);g.querySelector(".gh").setAttribute("aria-expanded",o)};
+document.querySelectorAll(".gh").forEach(b=>b.onclick=()=>setOpen(b.parentElement,b.parentElement.classList.contains("closed")));
+function filter(){
+ const q=$("#q").value.trim().toLowerCase();let total=0;$("#clr").hidden=!q;
+ document.querySelectorAll(".grp").forEach(g=>{let n=0;g.querySelectorAll(".pc").forEach(c=>{const hit=!q||c.dataset.s.includes(q);c.hidden=!hit;if(hit)n++});
+  g.hidden=q&&!n;if(q&&n)setOpen(g,true);total+=n});
+ $("#none").classList.toggle("show",total===0);
+}
+$("#q").addEventListener("input",filter);
+$("#clr").onclick=()=>{$("#q").value="";filter();$("#q").focus()};
+filter();
+function jump(){
+ const [id,i]=decodeURIComponent(location.hash.slice(1)).split("/");
+ const el=id&&document.getElementById(id);if(!el||!el.classList.contains("grp"))return;
+ setOpen(el,true);el.scrollIntoView({block:"start"});
+ if(i!==undefined){const b=el.querySelector(`.pc[data-i="${i}"]`);if(b)show(b)}   // #campaign-id/2 opens the 3rd person
+}
+addEventListener("hashchange",jump);addEventListener("load",jump);
+
+// lightbox: arrows / swipe-free buttons move through the visible people in the same campaign
+let cur=null;
+const visible=id=>[...document.querySelectorAll(`#${CSS.escape(id)} .pc:not([hidden])`)];
+function show(btn){
+ const c=CAMPS.find(x=>x.id===btn.dataset.c),p=c.players[btn.dataset.i];cur=btn;
+ $("#lbxin").style.setProperty("--c",p.color||"#6b5b4d");
+ $("#lart").innerHTML=p.img?`<img src="${esc(src(c,p))}" alt="${esc(p.character)}" onerror="this.remove()">`:"";
+ $("#ltxt").innerHTML=`<h2>${esc(p.character)}</h2>${p.player?`<div class="ps">Played by ${esc(p.player)}</div>`:""}<div class="pm">${esc(sub(p))}</div><div class="pm">${esc(c.title)}</div>${p.blurb?`<p>${esc(p.blurb)}</p>`:""}`;
+ $("#lbx").classList.add("open");document.body.style.overflow="hidden";
+}
+const step=d=>{const l=visible(cur.dataset.c),i=l.indexOf(cur);show(l[(i+d+l.length)%l.length])};
+const close=()=>{$("#lbx").classList.remove("open");document.body.style.overflow="";if(cur)cur.focus()};
+$("#groups").addEventListener("click",e=>{const b=e.target.closest(".pc");if(b)show(b)});
+$("#lx").onclick=close;$("#lp").onclick=()=>step(-1);$("#ln").onclick=()=>step(1);
+$("#lbx").addEventListener("click",e=>{if(e.target.id==="lbx")close()});
+addEventListener("keydown",e=>{if(!$("#lbx").classList.contains("open"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+</script>
 </body>
 </html>
