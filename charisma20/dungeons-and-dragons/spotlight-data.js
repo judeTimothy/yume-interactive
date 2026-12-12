@@ -5,7 +5,16 @@
    Images:   images/spotlight/<campaign id>/<img>  (flat renders, PNG with transparent background looks best)
              or give a full URL / path starting with "/" or "http" to use it as is. */
 const C20_SPOTLIGHT = [
-  { id:"campaign-one", title:"Eternal Night", tag:"Heroes of Faerun", status:"Concluded",
+   { id:"campaign-two", title:"Beyond Journey's End", tag:"The World of Ossyra", status:"Current",
+    players:[
+      { character:"Azarea Scarletshade", player:"Dale", cls:"Cleric", species:"Elf", origin:"Forgotten Realms", img:"/charisma20/dungeons-and-dragons/images/players/azarea.png",
+       focus:"100% 0%", scale:1.75, cardFocus:"100% 0%", cardScale:1.15, 
+       blurb:"A cold and calculated high elf cleric.", color:"#b30000" },
+      { character:"Zavari Derkesthia", player:"Juria", cls:"Barbarian", species:"Tiefling", origin:"Forgotten Realms", img:"/charisma20/dungeons-and-dragons/images/players/zavari.png",
+       focus:"100% 0%", scale:1.75, cardFocus:"100% 0%", cardScale:1.15, 
+       blurb:"A hot-headed tiefling barbarian that isn't afraid of a good time.", color:"#ff0000" },
+    ]},  
+   { id:"campaign-one", title:"Eternal Night", tag:"Heroes of Faerun", status:"Concluded",
     players:[
       { character:"Azarea Scarletshade", player:"Dale", cls:"Cleric", species:"Elf", origin:"Forgotten Realms", img:"/charisma20/dungeons-and-dragons/images/players/azarea.png",
        focus:"100% 0%", scale:1.75, cardFocus:"100% 0%", cardScale:1.15, 
@@ -22,6 +31,6 @@ const C20_SPOTLIGHT = [
       { character:"Hodran Runemaul", player:"Karlnito", cls:"Artificer", species:"Dwarf", origin:"Forgotten Realms", img:"/charisma20/dungeons-and-dragons/images/players/hodran.png",
        focus:"100% 0%", scale:1.75, cardFocus:"100% 0%", cardScale:1.15, 
        blurb:"A quick-witted spontaneous dwarf artificer.", color:"#ffd700" },
-      
-    ]}
+    ]},
+   
 ];
