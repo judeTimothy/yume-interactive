@@ -322,9 +322,9 @@ $("#yr").textContent=new Date().getFullYear();
  if(!items.length){sec.hidden=true;return}
  const src=(c,p)=>(/^(https?:)?\/\//.test(p.img)||p.img[0]==="/")?p.img:`dungeons-and-dragons/images/spotlight/${c.id}/${p.img}`;
  const html=({c,p,i},clone)=>`<a class="gcard" style="--c:${esc(p.color||"#6b5b4d")}" href="dungeons-and-dragons/spotlight.html#${encodeURIComponent(c.id)}/${i}" draggable="false"${clone?' aria-hidden="true" tabindex="-1"':''}>
- <div class="art"><span class="mono">${esc((p.player||p.character||"?")[0])}</span>${p.img?`<img src="${esc(src(c,p))}" alt="${clone?"":esc(p.character||p.player)}" loading="lazy" draggable="false" style="object-position:${esc(p.focus||"50% 10%")}" onerror="this.remove()">`:""}</div>
+ <div class="art"><span class="mono">${esc((p.character||p.player||"?")[0])}</span>${p.img?`<img src="${esc(src(c,p))}" alt="${clone?"":esc(p.character||p.player)}" loading="lazy" draggable="false" style="object-position:${esc(p.focus||"50% 10%")};transform:scale(${Number(p.scale)||1})" onerror="this.remove()">`:""}</div>
  <div class="gbadges"><span class="gb">${esc(p.origin||c.title)}</span></div>
- <h4>${esc(p.player||p.character)}</h4></a>`;
+ <h4>${esc(p.character||p.player)}</h4></a>`;
  // same infinite loop as the class gallery: 5 copies, jump by one list-width at the edges
  const COPIES=5,N=items.length;
  gal.innerHTML=Array.from({length:COPIES},(_,k)=>items.map(it=>html(it,k!==2)).join("")).join("");
