@@ -7,9 +7,9 @@
 const C20_SPOTLIGHT = [
   { id:"campaign-one", title:"Eternal Night", tag:"Heroes of Faerun", status:"Concluded",
     players:[
-      { character:"Zavari Derkesthia", player:"Juria", cls:"Barbarian", species:"Tiefling", origin:"Forgotten Realms", img:"images/players/zavari.png",
+      { character:"Zavari Derkesthia", player:"Juria", cls:"Barbarian", species:"Tiefling", origin:"Forgotten Realms", img:"/charisma20/dungeons-and-dragons/images/players/zavari.png",
         blurb:"A hot-headed tiefling barbarian that isn't afraid of a good time.", color:"#ff0000" },
-      { character:"Azarea Scarletshade", player:"Dale", cls:"Cleric", species:"Elf", origin:"Forgotten Realms", img:"images/players/azarea.png",
+      { character:"Azarea Scarletshade", player:"Dale", cls:"Cleric", species:"Elf", origin:"Forgotten Realms", img:"/charisma20/dungeons-and-dragons/images/players/azarea.png",
         blurb:"A cold and calculated high elf cleric.", color:"#b30000" }
     ]}
 ];
