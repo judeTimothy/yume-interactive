@@ -29,7 +29,7 @@ const C20_SPOTLIGHT = [
        focus:"100% 0%", scale:1.75, cardFocus:"100% 0%", cardScale:3.15, 
        blurb:"A flamboyant half-elf bard.", color:"#152e24" },
       { character:"Hodran Runemaul", player:"Karlnito", cls:"Artificer", species:"Dwarf", origin:"Forgotten Realms", img:"/charisma20/dungeons-and-dragons/images/players/hodran.png",
-       focus:"100% 0%", scale:1.75, cardFocus:"100% 0%", cardScale:3.15, , 
+       focus:"100% 0%", scale:1.75, cardFocus:"100% 0%", cardScale:3.15, 
        blurb:"A quick-witted spontaneous dwarf artificer.", color:"#ffd700" },
     ]},
    
