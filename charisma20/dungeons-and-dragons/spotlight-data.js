@@ -5,7 +5,7 @@
    Images:   images/spotlight/<campaign id>/<img>  (flat renders, PNG with transparent background looks best)
              or give a full URL / path starting with "/" or "http" to use it as is. */
 const C20_SPOTLIGHT = [
-  { id:"campaign-one", title:"Eternal Night", tag:"Heroes of Faerun", status:"Concluded",
+  { id:"campaign-one", title:"Eternal Night", tag:"Heroes of Faerun", status:"Past",
     players:[
       { character:"Zavari Derkesthia", player:"Juria", cls:"Barbarian", species:"Tiefling", origin:"Forgotten Realms", img:"image/players/zavari.png",
         blurb:"A hot-headed tiefling barbarian that isn't afraid of a good time.", color:"#ff0000" },
