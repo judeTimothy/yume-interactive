@@ -319,7 +319,10 @@ $("#yr").textContent=new Date().getFullYear();
  const sec=document.getElementById("spotlight"),gal=document.getElementById("sgal");
  // one merged scroller: every campaign's players, current campaigns first
  const camps=[...C20_SPOTLIGHT].sort((a,b)=>(a.status==="Current"?0:1)-(b.status==="Current"?0:1));
- const items=[];camps.forEach(c=>c.players.forEach((p,i)=>items.push({c,p,i})));
+ // the home page shows each character once: a repeat of the same character + player in a later campaign is skipped
+ // (the Spotlight page still lists them in every campaign). The first match wins, so current campaigns take priority.
+ const seen=new Set(),items=[];
+ camps.forEach(c=>c.players.forEach((p,i)=>{const k=[p.character||"",p.player||""].join("|").trim().toLowerCase();if(seen.has(k))return;seen.add(k);items.push({c,p,i})}));
  if(!items.length){sec.hidden=true;return}
  const src=(c,p)=>(/^(https?:)?\/\//.test(p.img)||p.img[0]==="/")?p.img:`dungeons-and-dragons/images/spotlight/${c.id}/${p.img}`;
  const html=({c,p,i},clone)=>`<a class="gcard" style="--c:${esc(p.color||"#6b5b4d")}" href="dungeons-and-dragons/spotlight.html#${encodeURIComponent(c.id)}/${i}" draggable="false"${clone?' aria-hidden="true" tabindex="-1"':''}>
@@ -348,6 +351,7 @@ $("#yr").textContent=new Date().getFullYear();
  gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight")document.getElementById("snext").click();if(e.key==="ArrowLeft")document.getElementById("sprev").click()});
 })();
 </script>
+
 
 </body>
 </html>
