@@ -5,15 +5,11 @@
    Images:   images/spotlight/<campaign id>/<img>  (flat renders, PNG with transparent background looks best)
              or give a full URL / path starting with "/" or "http" to use it as is. */
 const C20_SPOTLIGHT = [
-  { id:"campaign-one", title:"Campaign One", tag:"The current table", status:"Current",
+  { id:"campaign-one", title:"Eternal Night", tag:"Heroes of Faerun", status:"Concluded",
     players:[
-      { character:"Character Name", player:"Player Name", cls:"Fighter", species:"Human", origin:"Pearl Isles", img:"character-one.png",
-        blurb:"A short line or two about the character.", color:"#a5865c" },
-      { character:"Another Character", player:"Another Player", cls:"Cleric", species:"Aasimar", origin:"Ossyra", img:"character-two.png",
-        blurb:"Optional. Shown when the card is opened.", color:"#c9b26a" }
-    ]},
-  { id:"campaign-zero", title:"Campaign Zero", tag:"Where it started", status:"Past",
-    players:[
-      { character:"Past Character", player:"Past Player", cls:"Rogue", species:"Elf", img:"past-character.png", color:"#4a8fa8" }
+      { character:"Zavari Derkesthia", player:"Juria", cls:"Barbarian", species:"Tiefling", origin:"Forgotten Realms", img:"zavari.png",
+        blurb:"A hot-headed tiefling barbarian that isn't afraid of a good time.", color:"#ff0000" },
+      { character:"Azarea Scarletshade", player:"Dale", cls:"Cleric", species:"Elf", origin:"Forgotten Realms", img:"azarea.png",
+        blurb:"A cold and calculated high elf cleric.", color:"#b30000" }
     ]}
 ];
