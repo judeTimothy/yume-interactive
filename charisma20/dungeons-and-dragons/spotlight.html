@@ -53,8 +53,8 @@ a{color:inherit;text-decoration:none}
 .pc:hover,.pc:focus-visible{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 26px rgba(0,0,0,.5);outline:none}
 .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;padding:6% 6% 24%;transform-origin:50% 100%}
 .mono{position:absolute;right:12px;top:-4px;font:800 6rem 'Cinzel',serif;color:#fff;opacity:.1;line-height:1}
-.pc::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(180deg,transparent,rgba(18,16,15,.94) 70%)}
-.pn{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px 16px}
+/* name plate: fades in just above the text, so it only covers as much of the render as the name needs */
+.pn{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px 16px 14px;background:linear-gradient(180deg,transparent,rgba(18,16,15,.92) 45%)}
 .pn h3{font-size:1.15rem;line-height:1.15}
 .ps{font-size:.8rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
 .pm{font-size:.85rem;color:var(--mute)}
