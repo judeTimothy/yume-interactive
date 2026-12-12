@@ -51,7 +51,7 @@ a{color:inherit;text-decoration:none}
 .pc{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;color:inherit;text-align:left;font:inherit;background:radial-gradient(circle at 50% 28%,var(--c),#12100f 72%);transition:transform .2s,border-color .2s,box-shadow .2s}
 .pc[hidden]{display:none}
 .pc:hover,.pc:focus-visible{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 26px rgba(0,0,0,.5);outline:none}
-.pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;padding:6% 6% 24%}
+.pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;padding:6% 6% 24%;transform-origin:50% 100%}
 .mono{position:absolute;right:12px;top:-4px;font:800 6rem 'Cinzel',serif;color:#fff;opacity:.1;line-height:1}
 .pc::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(180deg,transparent,rgba(18,16,15,.94) 70%)}
 .pn{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px 16px}
@@ -122,7 +122,7 @@ const sub=p=>[p.cls,p.species].filter(Boolean).join(" · ");
 const CAMPS=[...C20_SPOTLIGHT].sort((a,b)=>(a.status==="Current"?0:1)-(b.status==="Current"?0:1));
 const card=(c,p,i)=>`<button class="pc" type="button" data-c="${esc(c.id)}" data-i="${i}" style="--c:${esc(p.color||"#6b5b4d")}" data-s="${esc([p.character,p.player,p.cls,p.species,c.title].join(" ").toLowerCase())}">
  <span class="mono" aria-hidden="true">${esc((p.character||"?")[0])}</span>
- ${p.img?`<img class="pimg" src="${esc(src(c,p))}" alt="${esc(p.character)}" loading="lazy" onerror="this.remove()">`:""}
+ ${p.img?`<img class="pimg" src="${esc(src(c,p))}" alt="${esc(p.character)}" loading="lazy" style="object-position:${esc(p.cardFocus||"50% 100%")};transform:scale(${Number(p.cardScale)||1})" onerror="this.remove()">`:""}
  <div class="pn"><h3>${esc(p.character)}</h3>${p.player?`<div class="ps">Played by ${esc(p.player)}</div>`:""}<div class="pm">${esc(sub(p))}</div></div></button>`;
 $("#groups").innerHTML=CAMPS.map(c=>`<section class="grp" id="${esc(c.id)}" data-g="${esc(c.id)}"><button class="gh" type="button" aria-expanded="true">
  <div><h2>${esc(c.title)}</h2><small>${esc(c.tag||"")}</small></div><span class="st${c.status==="Current"?" cur":""}">${esc(c.status||"")}</span><span class="chev" aria-hidden="true"></span></button>
