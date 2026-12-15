@@ -26,20 +26,34 @@
   color-scheme:dark;
 }
 
-* { box-sizing:border-box }
+* {
+  box-sizing:border-box;
+}
 
-html,body { margin:0; min-height:100% }
+html,body {
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
 
 body {
-  background:radial-gradient(1200px 600px at 50% -200px,#2a1614,var(--bg));
+  background:radial-gradient(
+    1200px 600px at 50% -200px,
+    #2a1614,
+    var(--bg)
+  );
   color:var(--ink);
   font:400 16px/1.4 'Roboto Condensed',sans-serif;
 }
 
+/* =====================================
+   TOOLBAR
+===================================== */
+
 .tb {
-  position:sticky;
-  top:0;
-  z-index:40;
+  position:relative;
+  z-index:50;
   display:flex;
   flex-wrap:wrap;
   justify-content:center;
@@ -61,16 +75,21 @@ body {
   padding:8px 12px;
   cursor:pointer;
   text-decoration:none;
-  min-width:40px;
+  min-width:38px;
   text-align:center;
+  white-space:nowrap;
 }
 
-.btn:hover:not(:disabled) {
+.btn:hover:not(:disabled),
+.btn.active {
   border-color:var(--gold);
   color:var(--gold);
 }
 
-.btn:disabled { opacity:.35; cursor:not-allowed }
+.btn:disabled {
+  opacity:.35;
+  cursor:not-allowed;
+}
 
 .pg {
   display:flex;
@@ -101,49 +120,219 @@ body {
 
 #searchbox {
   display:flex;
-  gap:5px;
   align-items:center;
+  gap:5px;
 }
 
 #search {
   width:145px;
-  max-width:32vw;
+  max-width:25vw;
   padding:8px;
+  background:#0f0d0d;
   border:1px solid var(--line);
   border-radius:4px;
-  background:#0f0d0d;
   color:var(--ink);
   font:inherit;
+  outline:none;
+}
+
+#search:focus {
+  border-color:var(--gold);
 }
 
 #search-status {
+  font-size:.75rem;
   color:var(--mute);
+  min-width:30px;
+  text-align:center;
+}
+
+/* =====================================
+   MAIN READER LAYOUT
+===================================== */
+
+#reader {
+  display:flex;
+  height:calc(100dvh - 57px);
+  min-height:0;
+  overflow:hidden;
+  position:relative;
+}
+
+/* =====================================
+   LEFT THUMBNAIL SIDEBAR
+===================================== */
+
+#sidebar {
+  flex:0 0 190px;
+  width:190px;
+  min-width:0;
+  background:#191615;
+  border-right:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  transition:
+    width .2s ease,
+    flex-basis .2s ease;
+}
+
+#sidebar.collapsed {
+  width:0;
+  flex-basis:0;
+  border-right:0;
+}
+
+.sidebar-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:13px 12px;
+  border-bottom:1px solid var(--line);
+  color:var(--gold);
+  font-weight:700;
+  font-size:.8rem;
+  letter-spacing:.1em;
+  flex-shrink:0;
+  white-space:nowrap;
+}
+
+#thumb-count {
+  color:var(--mute);
+  font-size:.75rem;
+  letter-spacing:0;
+}
+
+#thumbnails {
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:12px 10px;
+  scrollbar-width:thin;
+  scrollbar-color:#51433a #191615;
+}
+
+/* Individual thumbnail */
+
+.thumb {
+  display:block;
+  width:100%;
+  margin:0 0 16px;
+  padding:6px;
+  background:#25211f;
+  border:2px solid transparent;
+  border-radius:4px;
+  cursor:pointer;
+  color:var(--ink);
+  transition:
+    border-color .15s,
+    background .15s;
+}
+
+.thumb:hover {
+  background:#302a27;
+}
+
+.thumb.active {
+  border-color:var(--gold);
+  background:#302720;
+}
+
+.thumb canvas {
+  display:block;
+  width:100%;
+  height:auto;
+  background:white;
+  box-shadow:0 2px 8px rgba(0,0,0,.4);
+}
+
+.thumb-label {
+  display:block;
+  padding-top:6px;
+  text-align:center;
+  color:var(--mute);
+  font-size:.75rem;
+}
+
+.thumb.active .thumb-label {
+  color:var(--gold);
+  font-weight:700;
+}
+
+.thumb-placeholder {
+  width:100%;
+  aspect-ratio:0.707;
+  background:#eeeae3;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#57473b;
   font-size:.8rem;
 }
 
+/* =====================================
+   CONTINUOUS READING AREA
+===================================== */
+
 #stage {
-  padding:16px 8px 40px;
+  flex:1;
+  min-width:0;
+  height:100%;
   overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#51433a #171413;
+  scroll-behavior:auto;
+}
+
+#pages {
+  min-height:100%;
+  padding:24px 12px 60px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:20px;
+}
+
+#msg {
+  color:var(--gold);
+  padding:40px 16px;
   text-align:center;
-  min-height:calc(100vh - 55px);
 }
 
-#msg { color:var(--gold); padding:40px 16px }
+/* =====================================
+   PDF PAGE
+===================================== */
 
-.page-container {
+.pdf-page {
   position:relative;
-  display:inline-block;
+  display:block;
+  flex-shrink:0;
   background:white;
-  box-shadow:0 8px 30px rgba(0,0,0,.6);
-  border-radius:2px;
+  box-shadow:0 6px 24px rgba(0,0,0,.55);
   overflow:hidden;
-  text-align:left;
 }
 
-.page-container canvas {
+.pdf-page canvas {
   display:block;
   background:white;
 }
+
+.page-number-label {
+  position:absolute;
+  bottom:-20px;
+  left:0;
+  right:0;
+  text-align:center;
+  color:var(--mute);
+  font-size:11px;
+  pointer-events:none;
+}
+
+/* =====================================
+   SELECTABLE PDF TEXT
+===================================== */
 
 .textLayer {
   position:absolute;
@@ -158,92 +347,185 @@ body {
   forced-color-adjust:none;
 }
 
-.textLayer span,
-.textLayer br {
-  position:absolute;
-  color:transparent;
-  white-space:pre;
-  cursor:text;
-  transform-origin:0 0;
-}
-
 .textLayer ::selection {
   background:rgba(50,120,255,.35);
 }
 
-.annotationLayer {
-  position:absolute;
-  inset:0;
-  overflow:hidden;
-  pointer-events:none;
+/* =====================================
+   SEARCH HIGHLIGHTS
+===================================== */
+
+.textLayer .search-hit {
+  background:rgba(255,205,60,.55);
+  outline:1px solid rgba(190,135,20,.5);
+  border-radius:2px;
 }
 
-.annotationLayer section {
-  position:absolute;
-  pointer-events:auto;
+.textLayer .active-hit {
+  background:rgba(255,125,35,.7);
 }
 
-.annotationLayer a {
-  position:absolute;
-  inset:0;
-}
+/* =====================================
+   MOBILE
+===================================== */
 
-@media(max-width:600px) {
-  .tb { gap:6px; padding:8px 5px }
-  .btn { padding:7px 9px; font-size:.72rem }
-  #search { width:105px }
-  #stage { padding:10px 4px 30px }
+@media(max-width:700px) {
+
+  #sidebar {
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:0;
+    z-index:45;
+    width:170px;
+    flex-basis:170px;
+    box-shadow:5px 0 20px rgba(0,0,0,.5);
+  }
+
+  #sidebar.collapsed {
+    width:0;
+    flex-basis:0;
+  }
+
+  #reader {
+    position:relative;
+  }
+
+  .tb {
+    gap:5px;
+    padding:7px 5px;
+  }
+
+  .btn {
+    padding:7px 8px;
+    font-size:.7rem;
+  }
+
+  #search {
+    width:100px;
+  }
+
+  #pages {
+    padding:12px 5px 45px;
+  }
+
 }
 </style>
 </head>
 
 <body>
 
-<script src="/charisma20/charisma20-header.js" data-title="Rules"></script>
+<script src="/charisma20/charisma20-header.js"
+        data-title="Rules"></script>
+
+<!-- =================================
+     TOOLBAR
+================================== -->
 
 <div class="tb">
 
-  <button class="btn" id="prev">‹ Prev</button>
+  <button class="btn"
+          id="toggle-sidebar"
+          title="Show or hide thumbnails">
+    ☰
+  </button>
 
   <span class="pg">
-    <input id="num" type="number" min="1" value="1">
+    <input id="num"
+           type="number"
+           min="1"
+           value="1"
+           aria-label="Page number">
     / <span id="tot">–</span>
   </span>
 
-  <button class="btn" id="next">Next ›</button>
+  <button class="btn" id="prev" title="Previous page">
+    ‹
+  </button>
 
-  <button class="btn" id="zout">−</button>
+  <button class="btn" id="next" title="Next page">
+    ›
+  </button>
+
+  <button class="btn" id="zout" title="Zoom out">
+    −
+  </button>
+
   <span class="zl" id="zl">Fit</span>
-  <button class="btn" id="zin">+</button>
-  <button class="btn" id="fit">Fit</button>
+
+  <button class="btn" id="zin" title="Zoom in">
+    +
+  </button>
+
+  <button class="btn" id="fit">
+    Fit
+  </button>
 
   <div id="searchbox">
-    <input id="search" type="search" placeholder="Find text...">
-    <button class="btn" id="find">Find</button>
-    <button class="btn" id="findnext">›</button>
+    <input id="search"
+           type="search"
+           placeholder="Find text..."
+           aria-label="Search PDF">
+
+    <button class="btn" id="find">
+      Find
+    </button>
+
+    <button class="btn" id="findnext" title="Next result">
+      ›
+    </button>
   </div>
 
   <span id="search-status"></span>
 
-  <a class="btn" id="dl" download>Download</a>
+  <a class="btn" id="dl" download>
+    Download
+  </a>
 
 </div>
 
-<div id="stage">
-  <div id="msg">Loading rules…</div>
+<!-- =================================
+     READER
+================================== -->
 
-  <div class="page-container" id="page-container" hidden>
-    <canvas id="cv"></canvas>
-    <div id="text-layer" class="textLayer"></div>
-    <div id="annotation-layer" class="annotationLayer"></div>
-  </div>
+<div id="reader">
+
+  <aside id="sidebar">
+
+    <div class="sidebar-header">
+      <span>PAGES</span>
+      <span id="thumb-count"></span>
+    </div>
+
+    <div id="thumbnails"></div>
+
+  </aside>
+
+  <main id="stage">
+
+    <div id="msg">
+      Loading rules…
+    </div>
+
+    <div id="pages"></div>
+
+  </main>
+
 </div>
+
+<!-- =================================
+     PDF.JS LIBRARIES
+================================== -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.js"></script>
 
 <script>
-/* CONFIG */
+
+/* ==========================================
+   CONFIGURATION
+========================================== */
 
 const PDF_FILE =
   "/charisma20/dungeons-and-dragons/tools/ossyra-rules.pdf";
@@ -253,291 +535,664 @@ const PDF_URL = encodeURI(PDF_FILE);
 pdfjsLib.GlobalWorkerOptions.workerSrc =
   "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
-/* ELEMENTS */
+/* ==========================================
+   ELEMENTS
+========================================== */
 
 const $ = s => document.querySelector(s);
 
-const cv = $("#cv");
 const stage = $("#stage");
+const pagesContainer = $("#pages");
+const thumbnailsContainer = $("#thumbnails");
+const sidebar = $("#sidebar");
 const msg = $("#msg");
-const pageContainer = $("#page-container");
-const textLayerDiv = $("#text-layer");
-const annotationLayerDiv = $("#annotation-layer");
 
 $("#dl").href = PDF_URL;
 
-/* STATE */
+/* ==========================================
+   STATE
+========================================== */
 
 let doc = null;
-let num = 1;
+let currentPage = 1;
 let zoom = 1;
-let busy = false;
-let again = false;
-let resetScroll = false;
 
-let renderTask = null;
-let textTask = null;
+let pageViews = [];
+let thumbnailViews = [];
+
+let renderObserver = null;
+let thumbnailObserver = null;
+let activeObserver = null;
 
 let searchMatches = [];
 let activeMatch = -1;
-let renderVersion = 0;
 
-/* STORAGE */
+let searchToken = 0;
+let layoutToken = 0;
 
-const saved = () => {
+let rebuildTimer = null;
+let restoringPosition = false;
+
+/* ==========================================
+   STORAGE
+========================================== */
+
+function savedPage() {
   try {
-    return parseInt(localStorage.getItem("ossyra-rules-page")) || 0;
+    return parseInt(
+      localStorage.getItem("ossyra-rules-page")
+    ) || 1;
   } catch {
-    return 0;
+    return 1;
   }
-};
+}
 
-/* SCALE */
+/* ==========================================
+   ZOOM
+========================================== */
 
-function getScale(page) {
-  const base = page.getViewport({scale:1});
-  const availableWidth = Math.max(
+function calculateScale(page) {
+  const original = page.getViewport({scale:1});
+
+  const available = Math.max(
     200,
-    Math.min(stage.clientWidth - 16, 1100)
+    stage.clientWidth - 55
   );
-  return availableWidth / base.width * zoom;
+
+  const fit = available / original.width;
+
+  return fit * zoom;
 }
 
-/* CANCEL */
-
-function cancelRendering() {
-  renderVersion++;
-  try { renderTask?.cancel(); } catch {}
-  try { textTask?.cancel(); } catch {}
+function updateZoomLabel() {
+  $("#zl").textContent =
+    zoom === 1
+      ? "Fit"
+      : Math.round(zoom * 100) + "%";
 }
 
-/* RENDER */
+/* ==========================================
+   CLEANUP
+========================================== */
 
-async function render() {
+function destroyObservers() {
+  renderObserver?.disconnect();
+  thumbnailObserver?.disconnect();
+  activeObserver?.disconnect();
+
+  renderObserver = null;
+  thumbnailObserver = null;
+  activeObserver = null;
+}
+
+function cancelPageTasks() {
+  pageViews.forEach(view => {
+    try {
+      view.renderTask?.cancel();
+    } catch {}
+
+    view.renderTask = null;
+    view.rendering = false;
+  });
+}
+
+/* ==========================================
+   BUILD PAGE STRUCTURE
+========================================== */
+
+async function buildReader() {
   if (!doc) return;
 
-  if (busy) {
-    again = true;
-    cancelRendering();
-    return;
+  const token = ++layoutToken;
+
+  destroyObservers();
+  cancelPageTasks();
+
+  pagesContainer.innerHTML = "";
+  thumbnailsContainer.innerHTML = "";
+
+  pageViews = [];
+  thumbnailViews = [];
+
+  msg.hidden = true;
+
+  const total = doc.numPages;
+
+  $("#tot").textContent = total;
+  $("#thumb-count").textContent = total;
+
+  for (let i = 1; i <= total; i++) {
+    if (token !== layoutToken) return;
+
+    const page = await doc.getPage(i);
+
+    if (token !== layoutToken) return;
+
+    const viewport = page.getViewport({
+      scale:calculateScale(page)
+    });
+
+    /* PAGE ELEMENT */
+
+    const wrapper = document.createElement("section");
+
+    wrapper.className = "pdf-page";
+    wrapper.dataset.page = i;
+
+    wrapper.style.width = viewport.width + "px";
+    wrapper.style.height = viewport.height + "px";
+
+    const canvas = document.createElement("canvas");
+
+    canvas.style.width = viewport.width + "px";
+    canvas.style.height = viewport.height + "px";
+
+    const textLayer = document.createElement("div");
+
+    textLayer.className = "textLayer";
+    textLayer.style.width = viewport.width + "px";
+    textLayer.style.height = viewport.height + "px";
+
+    const pageLabel = document.createElement("div");
+
+    pageLabel.className = "page-number-label";
+    pageLabel.textContent = "Page " + i;
+
+    wrapper.appendChild(canvas);
+    wrapper.appendChild(textLayer);
+    wrapper.appendChild(pageLabel);
+
+    pagesContainer.appendChild(wrapper);
+
+    /* PAGE STATE */
+
+    const view = {
+      page,
+      number:i,
+      viewport,
+      wrapper,
+      canvas,
+      textLayer,
+      rendered:false,
+      rendering:false,
+      renderTask:null,
+      textContent:null
+    };
+
+    pageViews.push(view);
+
+    /* THUMBNAIL */
+
+    const thumb = document.createElement("button");
+
+    thumb.type = "button";
+    thumb.className = "thumb";
+    thumb.dataset.page = i;
+
+    const placeholder = document.createElement("div");
+
+    placeholder.className = "thumb-placeholder";
+    placeholder.textContent = "Page " + i;
+
+    const label = document.createElement("span");
+
+    label.className = "thumb-label";
+    label.textContent = "Page " + i;
+
+    thumb.appendChild(placeholder);
+    thumb.appendChild(label);
+
+    thumb.onclick = () => jumpToPage(i);
+
+    thumbnailsContainer.appendChild(thumb);
+
+    thumbnailViews.push({
+      page,
+      number:i,
+      element:thumb,
+      rendered:false
+    });
   }
 
-  busy = true;
-  const version = ++renderVersion;
+  if (token !== layoutToken) return;
+
+  createObservers();
+
+  updatePageUI();
+
+  /* RESTORE POSITION */
+
+  const target = Math.max(
+    1,
+    Math.min(total,currentPage)
+  );
+
+  requestAnimationFrame(() => {
+    if (token !== layoutToken) return;
+
+    const view = pageViews[target - 1];
+
+    if (view) {
+      restoringPosition = true;
+
+      view.wrapper.scrollIntoView({
+        block:"start",
+        behavior:"auto"
+      });
+
+      setTimeout(() => {
+        restoringPosition = false;
+      },300);
+    }
+  });
+}
+
+/* ==========================================
+   INTERSECTION OBSERVERS
+========================================== */
+
+function createObservers() {
+
+  /* FULL PAGE RENDERING */
+
+  renderObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+
+      const number = Number(entry.target.dataset.page);
+
+      const view = pageViews[number - 1];
+
+      if (view && !view.rendered && !view.rendering) {
+        renderPage(view);
+      }
+    }
+  }, {
+    root:stage,
+    rootMargin:"1000px 0px",
+    threshold:0
+  });
+
+  /* THUMBNAIL RENDERING */
+
+  thumbnailObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+
+      const number = Number(entry.target.dataset.page);
+
+      const view = thumbnailViews[number - 1];
+
+      if (view && !view.rendered) {
+        renderThumbnail(view);
+      }
+    }
+  }, {
+    root:thumbnailsContainer,
+    rootMargin:"300px 0px",
+    threshold:0
+  });
+
+  /* CURRENT PAGE TRACKING */
+
+  activeObserver = new IntersectionObserver(entries => {
+    let best = null;
+
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+
+      if (
+        !best ||
+        entry.intersectionRatio > best.intersectionRatio
+      ) {
+        best = entry;
+      }
+    }
+
+    if (best) {
+      const number = Number(best.target.dataset.page);
+
+      if (number && number !== currentPage) {
+        setCurrentPage(number);
+      }
+    }
+  }, {
+    root:stage,
+    rootMargin:"-15% 0px -65% 0px",
+    threshold:[0,.1,.25,.5,.75,1]
+  });
+
+  pageViews.forEach(view => {
+    renderObserver.observe(view.wrapper);
+    activeObserver.observe(view.wrapper);
+  });
+
+  thumbnailViews.forEach(view => {
+    thumbnailObserver.observe(view.element);
+  });
+}
+
+/* ==========================================
+   RENDER FULL PAGE
+========================================== */
+
+async function renderPage(view) {
+  if (!doc || view.rendered || view.rendering) return;
+
+  view.rendering = true;
 
   try {
-    const page = await doc.getPage(num);
-    if (version !== renderVersion) return;
+    const dpr = Math.min(
+      Math.max(window.devicePixelRatio || 1,1),
+      2.5
+    );
 
-    const scale = getScale(page);
-    const viewport = page.getViewport({scale});
+    const viewport = view.viewport;
+    const canvas = view.canvas;
 
-    const dpr = Math.max(1, window.devicePixelRatio || 1);
-    const outputScale = Math.min(dpr, 3);
+    canvas.width = Math.ceil(viewport.width * dpr);
+    canvas.height = Math.ceil(viewport.height * dpr);
 
-    pageContainer.style.width = viewport.width + "px";
-    pageContainer.style.height = viewport.height + "px";
+    const context = canvas.getContext("2d", {
+      alpha:false
+    });
 
-    cv.width = Math.ceil(viewport.width * outputScale);
-    cv.height = Math.ceil(viewport.height * outputScale);
-    cv.style.width = viewport.width + "px";
-    cv.style.height = viewport.height + "px";
-
-    textLayerDiv.innerHTML = "";
-    textLayerDiv.style.width = viewport.width + "px";
-    textLayerDiv.style.height = viewport.height + "px";
-
-    annotationLayerDiv.innerHTML = "";
-    annotationLayerDiv.style.width = viewport.width + "px";
-    annotationLayerDiv.style.height = viewport.height + "px";
-
-    pageContainer.hidden = false;
-    msg.hidden = true;
-
-    const context = cv.getContext("2d", {alpha:false});
-
-    renderTask = page.render({
+    const renderTask = view.page.render({
       canvasContext:context,
       viewport,
-      transform:outputScale === 1
+      transform:dpr === 1
         ? null
-        : [outputScale,0,0,outputScale,0,0],
+        : [dpr,0,0,dpr,0,0],
       background:"rgb(255,255,255)"
     });
 
-    const textContent = await page.getTextContent();
-    if (version !== renderVersion) return;
+    view.renderTask = renderTask;
 
-    textTask = pdfjsLib.renderTextLayer({
+    /* LOAD SELECTABLE TEXT */
+
+    const textContent = await view.page.getTextContent();
+
+    view.textContent = textContent;
+    view.textLayer.innerHTML = "";
+
+    const textTask = pdfjsLib.renderTextLayer({
       textContent,
-      container:textLayerDiv,
+      container:view.textLayer,
       viewport,
       textDivs:[],
       enhanceTextSelection:true
     });
 
-    const annotations = await page.getAnnotations({
-      intent:"display"
-    });
-
-    if (version !== renderVersion) return;
-
-    const annotationLayer = new pdfjsLib.AnnotationLayer({
-      div:annotationLayerDiv,
-      page,
-      viewport:viewport.clone({dontFlip:true}),
-      annotationStorage:doc.annotationStorage,
-      linkService:{
-        externalLinkEnabled:true,
-        externalLinkTarget:2,
-        externalLinkRel:"noopener noreferrer",
-        getDestinationHash:dest => "#page=" + num,
-        getAnchorUrl:hash => hash,
-        navigateTo:async dest => {
-          try {
-            if (typeof dest === "string") {
-              dest = await doc.getDestination(dest);
-            }
-            if (Array.isArray(dest)) {
-              const index = await doc.getPageIndex(dest[0]);
-              go(index + 1);
-            }
-          } catch(e) {
-            console.warn("PDF navigation error:",e);
-          }
-        },
-        executeNamedAction:action => {
-          if (action === "NextPage") go(num + 1);
-          if (action === "PrevPage") go(num - 1);
-          if (action === "FirstPage") go(1);
-          if (action === "LastPage") go(doc.numPages);
-        },
-        cachePageRef:() => {},
-        isPageVisible:() => true
-      },
-      downloadManager:null,
-      imageResourcesPath:"",
-      renderForms:false
-    });
-
     await Promise.all([
       renderTask.promise,
-      textTask.promise,
-      annotationLayer.render({
-        annotations,
-        div:annotationLayerDiv,
-        viewport:viewport.clone({dontFlip:true})
-      })
+      textTask.promise
     ]);
 
-    if (version !== renderVersion) return;
-
-    if (resetScroll) {
-      resetScroll = false;
-      window.scrollTo({
-        top:stage.offsetTop - $(".tb").offsetHeight - 8,
-        behavior:"instant"
-      });
-    }
+    view.rendered = true;
+    view.renderTask = null;
 
     if ($("#search").value.trim()) {
-      highlightSearch();
+      highlightPage(view);
     }
 
   } catch(e) {
     if (e.name !== "RenderingCancelledException") {
-      console.error("PDF rendering error:",e);
-      msg.hidden = false;
-      msg.textContent = "Couldn't draw this page. Please reload.";
+      console.error(
+        "Page rendering error:",
+        view.number,
+        e
+      );
     }
   } finally {
-    busy = false;
-    if (again) {
-      again = false;
-      render();
-    }
+    view.rendering = false;
+    view.renderTask = null;
   }
 }
 
-/* UI */
+/* ==========================================
+   RENDER THUMBNAIL
+========================================== */
 
-function ui() {
-  $("#num").value = num;
-  $("#prev").disabled = num <= 1;
-  $("#next").disabled = !doc || num >= doc.numPages;
-  $("#zl").textContent =
-    zoom === 1 ? "Fit" : Math.round(zoom * 100) + "%";
+async function renderThumbnail(view) {
+  if (view.rendered) return;
+
+  try {
+    const original = view.page.getViewport({
+      scale:1
+    });
+
+    const scale = 135 / original.width;
+
+    const viewport = view.page.getViewport({
+      scale
+    });
+
+    const canvas = document.createElement("canvas");
+
+    const dpr = Math.min(
+      window.devicePixelRatio || 1,
+      2
+    );
+
+    canvas.width = Math.ceil(viewport.width * dpr);
+    canvas.height = Math.ceil(viewport.height * dpr);
+
+    canvas.style.width = "100%";
+    canvas.style.height = "auto";
+
+    const context = canvas.getContext("2d", {
+      alpha:false
+    });
+
+    await view.page.render({
+      canvasContext:context,
+      viewport,
+      transform:dpr === 1
+        ? null
+        : [dpr,0,0,dpr,0,0],
+      background:"rgb(255,255,255)"
+    }).promise;
+
+    const placeholder =
+      view.element.querySelector(".thumb-placeholder");
+
+    if (!placeholder) return;
+
+    placeholder.replaceWith(canvas);
+
+    view.rendered = true;
+
+  } catch(e) {
+    console.warn(
+      "Thumbnail rendering error:",
+      view.number,
+      e
+    );
+  }
 }
 
-function go(n) {
-  if (!doc) return;
+/* ==========================================
+   CURRENT PAGE
+========================================== */
 
-  n = Math.max(1,Math.min(doc.numPages,parseInt(n) || 1));
+function setCurrentPage(n) {
+  currentPage = n;
 
-  if (n === num && !pageContainer.hidden) {
-    ui();
-    return;
-  }
+  updatePageUI();
 
-  num = n;
-  resetScroll = true;
-  ui();
+  try {
+    localStorage.setItem(
+      "ossyra-rules-page",
+      n
+    );
+  } catch {}
 
   history.replaceState(null,"","#" + n);
 
-  try {
-    localStorage.setItem("ossyra-rules-page",n);
-  } catch {}
+  /* HIGHLIGHT THUMBNAIL */
 
-  cancelRendering();
-  render();
+  thumbnailViews.forEach(view => {
+    view.element.classList.toggle(
+      "active",
+      view.number === n
+    );
+  });
+
+  /* KEEP ACTIVE THUMBNAIL VISIBLE */
+
+  const thumb = thumbnailViews[n - 1];
+
+  if (thumb) {
+    const top = thumb.element.offsetTop;
+    const bottom = top + thumb.element.offsetHeight;
+
+    if (top < thumbnailsContainer.scrollTop) {
+      thumbnailsContainer.scrollTop = top - 12;
+    } else if (
+      bottom >
+      thumbnailsContainer.scrollTop +
+      thumbnailsContainer.clientHeight
+    ) {
+      thumbnailsContainer.scrollTop =
+        bottom - thumbnailsContainer.clientHeight + 12;
+    }
+  }
 }
 
-function setZoom(z) {
-  zoom = Math.max(.5,Math.min(4,Math.round(z * 100) / 100));
-  ui();
-  cancelRendering();
-  render();
+function updatePageUI() {
+  $("#num").value = currentPage;
+
+  $("#prev").disabled = currentPage <= 1;
+
+  $("#next").disabled =
+    !doc || currentPage >= doc.numPages;
+
+  updateZoomLabel();
 }
 
-/* BUTTONS */
+function jumpToPage(n) {
+  if (!doc) return;
 
-$("#prev").onclick = () => go(num - 1);
-$("#next").onclick = () => go(num + 1);
-$("#num").onchange = e => go(e.target.value);
+  n = Math.max(1,Math.min(doc.numPages,n));
+
+  const view = pageViews[n - 1];
+
+  if (!view) return;
+
+  view.wrapper.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+
+  setCurrentPage(n);
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+$("#prev").onclick = () => {
+  if (currentPage > 1) {
+    jumpToPage(currentPage - 1);
+  }
+};
+
+$("#next").onclick = () => {
+  if (doc && currentPage < doc.numPages) {
+    jumpToPage(currentPage + 1);
+  }
+};
+
+$("#num").onchange = e => {
+  jumpToPage(parseInt(e.target.value) || 1);
+};
+
+/* ==========================================
+   ZOOM
+========================================== */
+
+function setZoom(value) {
+  const newZoom = Math.max(
+    .5,
+    Math.min(3,Math.round(value * 100) / 100)
+  );
+
+  if (newZoom === zoom) return;
+
+  zoom = newZoom;
+  updateZoomLabel();
+
+  rebuildPreservingPage();
+}
 
 $("#zin").onclick = () => setZoom(zoom + .25);
 $("#zout").onclick = () => setZoom(zoom - .25);
 $("#fit").onclick = () => setZoom(1);
 
-/* KEYBOARD */
+/* ==========================================
+   REBUILD WHILE KEEPING PAGE POSITION
+========================================== */
 
-addEventListener("keydown",e => {
-  if (e.target.tagName === "INPUT" ||
-      e.target.tagName === "TEXTAREA") return;
+async function rebuildPreservingPage() {
+  const target = currentPage;
 
-  if (e.key === "ArrowRight") go(num + 1);
-  if (e.key === "ArrowLeft") go(num - 1);
+  restoringPosition = true;
 
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
-    e.preventDefault();
-    $("#search").focus();
-  }
-});
+  await buildReader();
 
-/* SEARCH */
+  requestAnimationFrame(() => {
+    const view = pageViews[target - 1];
+
+    if (view) {
+      stage.scrollTop =
+        view.wrapper.offsetTop -
+        pagesContainer.offsetTop - 12;
+    }
+
+    restoringPosition = false;
+  });
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+$("#toggle-sidebar").onclick = () => {
+  sidebar.classList.toggle("collapsed");
+
+  $("#toggle-sidebar").classList.toggle(
+    "active",
+    !sidebar.classList.contains("collapsed")
+  );
+
+  setTimeout(() => {
+    rebuildPreservingPage();
+  },220);
+};
+
+/* ==========================================
+   SEARCH
+========================================== */
 
 async function performSearch() {
   if (!doc) return;
 
   const query = $("#search").value.trim().toLowerCase();
+
   const status = $("#search-status");
+
+  const token = ++searchToken;
 
   searchMatches = [];
   activeMatch = -1;
 
   if (!query) {
     status.textContent = "";
+
+    pageViews.forEach(view => {
+      clearHighlights(view);
+    });
+
     return;
   }
 
@@ -545,15 +1200,28 @@ async function performSearch() {
 
   try {
     for (let p = 1; p <= doc.numPages; p++) {
+      if (token !== searchToken) return;
+
       const page = await doc.getPage(p);
+
       const content = await page.getTextContent();
 
-      for (const item of content.items) {
-        if (item.str && item.str.toLowerCase().includes(query)) {
-          searchMatches.push({page:p,text:item.str});
+      for (let i = 0; i < content.items.length; i++) {
+        const item = content.items[i];
+
+        if (
+          item.str &&
+          item.str.toLowerCase().includes(query)
+        ) {
+          searchMatches.push({
+            page:p,
+            item:i
+          });
         }
       }
     }
+
+    if (token !== searchToken) return;
 
     if (!searchMatches.length) {
       status.textContent = "No matches";
@@ -561,8 +1229,11 @@ async function performSearch() {
     }
 
     activeMatch = 0;
-    status.textContent = searchMatches.length + " match(es)";
-    await navigateSearchMatch();
+
+    status.textContent =
+      searchMatches.length + " result(s)";
+
+    await navigateSearch();
 
   } catch(e) {
     console.error("Search error:",e);
@@ -570,31 +1241,46 @@ async function performSearch() {
   }
 }
 
-function highlightSearch() {
-  const query = $("#search").value.trim().toLowerCase();
-  if (!query) return;
+function clearHighlights(view) {
+  view.textLayer
+    .querySelectorAll(".search-hit,.active-hit")
+    .forEach(span => {
+      span.classList.remove(
+        "search-hit",
+        "active-hit"
+      );
+    });
+}
 
-  const spans = [...textLayerDiv.querySelectorAll("span")];
+function highlightPage(view) {
+  const query = $("#search").value.trim().toLowerCase();
+
+  if (!query || !view.rendered) return;
+
+  clearHighlights(view);
+
+  const spans = [
+    ...view.textLayer.querySelectorAll("span")
+  ];
 
   for (const span of spans) {
-    span.classList.remove("search-hit","active-hit");
-
     if (span.textContent.toLowerCase().includes(query)) {
       span.classList.add("search-hit");
     }
   }
 
-  const current = searchMatches[activeMatch];
+  const match = searchMatches[activeMatch];
 
-  if (current && current.page === num) {
-    const target = spans.find(
-      s => s.textContent.toLowerCase().includes(query)
+  if (match && match.page === view.number) {
+    const target = spans.find(span =>
+      span.textContent.toLowerCase().includes(query)
     );
+
     target?.classList.add("active-hit");
   }
 }
 
-async function navigateSearchMatch() {
+async function navigateSearch() {
   if (!searchMatches.length) return;
 
   const match = searchMatches[activeMatch];
@@ -602,17 +1288,24 @@ async function navigateSearchMatch() {
   $("#search-status").textContent =
     (activeMatch + 1) + " / " + searchMatches.length;
 
-  if (num !== match.page) {
-    go(match.page);
-    return;
-  }
+  jumpToPage(match.page);
 
-  highlightSearch();
+  const view = pageViews[match.page - 1];
 
-  const target = [...textLayerDiv.querySelectorAll("span")].find(
-    s => s.textContent.toLowerCase().includes(
-      $("#search").value.trim().toLowerCase()
-    )
+  if (!view) return;
+
+  await renderPage(view);
+
+  highlightPage(view);
+
+  const query = $("#search").value.trim().toLowerCase();
+
+  const spans = [
+    ...view.textLayer.querySelectorAll("span")
+  ];
+
+  const target = spans.find(span =>
+    span.textContent.toLowerCase().includes(query)
   );
 
   target?.scrollIntoView({
@@ -629,83 +1322,126 @@ $("#findnext").onclick = () => {
     return;
   }
 
-  activeMatch = (activeMatch + 1) % searchMatches.length;
-  const match = searchMatches[activeMatch];
+  activeMatch =
+    (activeMatch + 1) % searchMatches.length;
 
-  $("#search-status").textContent =
-    (activeMatch + 1) + " / " + searchMatches.length;
-
-  if (num !== match.page) go(match.page);
-  else navigateSearchMatch();
+  navigateSearch();
 };
 
 $("#search").addEventListener("keydown",e => {
-  if (e.key === "Enter") performSearch();
+  if (e.key === "Enter") {
+    if (searchMatches.length) {
+      activeMatch =
+        (activeMatch + 1) % searchMatches.length;
+
+      navigateSearch();
+    } else {
+      performSearch();
+    }
+  }
 });
 
-/* TOUCH */
+/* ==========================================
+   KEYBOARD SHORTCUTS
+========================================== */
 
-let sx = 0;
-let sy = 0;
+addEventListener("keydown",e => {
+  if (
+    e.target.tagName === "INPUT" ||
+    e.target.tagName === "TEXTAREA"
+  ) return;
 
-stage.addEventListener("touchstart",e => {
-  sx = e.touches[0].clientX;
-  sy = e.touches[0].clientY;
-},{passive:true});
-
-stage.addEventListener("touchend",e => {
-  if (zoom > 1) return;
-
-  const dx = e.changedTouches[0].clientX - sx;
-  const dy = e.changedTouches[0].clientY - sy;
-
-  if (Math.abs(dx) > 70 && Math.abs(dy) < 40) {
-    go(num + (dx < 0 ? 1 : -1));
+  if (e.key === "ArrowRight") {
+    jumpToPage(currentPage + 1);
   }
+
+  if (e.key === "ArrowLeft") {
+    jumpToPage(currentPage - 1);
+  }
+
+  if (
+    (e.ctrlKey || e.metaKey) &&
+    e.key.toLowerCase() === "f"
+  ) {
+    e.preventDefault();
+    $("#search").focus();
+  }
+});
+
+/* ==========================================
+   SCROLL POSITION MEMORY
+========================================== */
+
+stage.addEventListener("scroll",() => {
+  if (restoringPosition) return;
+
+  try {
+    localStorage.setItem(
+      "ossyra-rules-page",
+      currentPage
+    );
+  } catch {}
 },{passive:true});
 
-/* RESIZE */
+/* ==========================================
+   RESIZE
+========================================== */
 
-let resizeTimer;
+let resizeWidth = stage.clientWidth;
 
 addEventListener("resize",() => {
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => {
-    cancelRendering();
-    render();
-  },250);
+  clearTimeout(rebuildTimer);
+
+  rebuildTimer = setTimeout(() => {
+    if (
+      Math.abs(stage.clientWidth - resizeWidth) < 2
+    ) return;
+
+    resizeWidth = stage.clientWidth;
+
+    rebuildPreservingPage();
+  },300);
 });
 
-/* LOAD PDF */
+/* ==========================================
+   LOAD DOCUMENT
+========================================== */
 
-pdfjsLib.getDocument({
-  url:PDF_URL,
-  enableXfa:true
-}).promise.then(async d => {
+async function initialize() {
+  try {
+    const loadingTask = pdfjsLib.getDocument({
+      url:PDF_URL,
+      enableXfa:true
+    });
 
-  doc = d;
+    doc = await loadingTask.promise;
 
-  $("#tot").textContent = d.numPages;
-  $("#num").max = d.numPages;
+    const fromHash =
+      parseInt(location.hash.slice(1)) ||
+      savedPage() ||
+      1;
 
-  const fromHash =
-    parseInt(location.hash.slice(1)) || saved() || 1;
+    currentPage = Math.max(
+      1,
+      Math.min(doc.numPages,fromHash)
+    );
 
-  num = Math.max(1,Math.min(d.numPages,fromHash));
+    await buildReader();
 
-  ui();
-  await render();
+    setCurrentPage(currentPage);
 
-}).catch(error => {
+  } catch(error) {
+    console.error("PDF loading error:",error);
 
-  console.error("PDF loading error:",error);
+    msg.hidden = false;
 
-  msg.hidden = false;
-  msg.textContent =
-    "Couldn't load the rules PDF. Check that ossyra-rules.pdf exists in the correct folder. " +
-    (error.message || "");
+    msg.textContent =
+      "Couldn't load the rules PDF. Please check that ossyra-rules.pdf exists in the correct folder. " +
+      (error.message || "");
+  }
+}
 
-});
+initialize();
 
 </script>
 </body>
