@@ -1,0 +1,712 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12100f">
+<title>Rules · The World of Ossyra</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.css">
+
+<style>
+:root {
+  --bg:#12100f;
+  --panel:#1d1a19;
+  --panel2:#262221;
+  --line:#3a3331;
+  --ink:#ece6df;
+  --mute:#9b918a;
+  --red:#c53131;
+  --gold:#d8a94a;
+  color-scheme:dark;
+}
+
+* { box-sizing:border-box }
+
+html,body { margin:0; min-height:100% }
+
+body {
+  background:radial-gradient(1200px 600px at 50% -200px,#2a1614,var(--bg));
+  color:var(--ink);
+  font:400 16px/1.4 'Roboto Condensed',sans-serif;
+}
+
+.tb {
+  position:sticky;
+  top:0;
+  z-index:40;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  background:#17130f;
+  border-bottom:1px solid var(--line);
+}
+
+.btn {
+  font:700 .8rem 'Roboto Condensed',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--ink);
+  background:transparent;
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:8px 12px;
+  cursor:pointer;
+  text-decoration:none;
+  min-width:40px;
+  text-align:center;
+}
+
+.btn:hover:not(:disabled) {
+  border-color:var(--gold);
+  color:var(--gold);
+}
+
+.btn:disabled { opacity:.35; cursor:not-allowed }
+
+.pg {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  color:var(--mute);
+  font-size:.9rem;
+}
+
+.pg input {
+  width:58px;
+  background:#0f0d0d;
+  border:1px solid var(--line);
+  border-bottom:2px solid var(--red);
+  border-radius:3px;
+  color:var(--ink);
+  padding:6px;
+  font:inherit;
+  text-align:center;
+}
+
+.zl {
+  min-width:48px;
+  text-align:center;
+  color:var(--mute);
+  font-size:.85rem;
+}
+
+#searchbox {
+  display:flex;
+  gap:5px;
+  align-items:center;
+}
+
+#search {
+  width:145px;
+  max-width:32vw;
+  padding:8px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  background:#0f0d0d;
+  color:var(--ink);
+  font:inherit;
+}
+
+#search-status {
+  color:var(--mute);
+  font-size:.8rem;
+}
+
+#stage {
+  padding:16px 8px 40px;
+  overflow:auto;
+  text-align:center;
+  min-height:calc(100vh - 55px);
+}
+
+#msg { color:var(--gold); padding:40px 16px }
+
+.page-container {
+  position:relative;
+  display:inline-block;
+  background:white;
+  box-shadow:0 8px 30px rgba(0,0,0,.6);
+  border-radius:2px;
+  overflow:hidden;
+  text-align:left;
+}
+
+.page-container canvas {
+  display:block;
+  background:white;
+}
+
+.textLayer {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  line-height:1;
+  text-align:initial;
+  opacity:1;
+  transform-origin:0 0;
+  user-select:text;
+  -webkit-user-select:text;
+  forced-color-adjust:none;
+}
+
+.textLayer span,
+.textLayer br {
+  position:absolute;
+  color:transparent;
+  white-space:pre;
+  cursor:text;
+  transform-origin:0 0;
+}
+
+.textLayer ::selection {
+  background:rgba(50,120,255,.35);
+}
+
+.annotationLayer {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.annotationLayer section {
+  position:absolute;
+  pointer-events:auto;
+}
+
+.annotationLayer a {
+  position:absolute;
+  inset:0;
+}
+
+@media(max-width:600px) {
+  .tb { gap:6px; padding:8px 5px }
+  .btn { padding:7px 9px; font-size:.72rem }
+  #search { width:105px }
+  #stage { padding:10px 4px 30px }
+}
+</style>
+</head>
+
+<body>
+
+<script src="/charisma20/charisma20-header.js" data-title="Rules"></script>
+
+<div class="tb">
+
+  <button class="btn" id="prev">‹ Prev</button>
+
+  <span class="pg">
+    <input id="num" type="number" min="1" value="1">
+    / <span id="tot">–</span>
+  </span>
+
+  <button class="btn" id="next">Next ›</button>
+
+  <button class="btn" id="zout">−</button>
+  <span class="zl" id="zl">Fit</span>
+  <button class="btn" id="zin">+</button>
+  <button class="btn" id="fit">Fit</button>
+
+  <div id="searchbox">
+    <input id="search" type="search" placeholder="Find text...">
+    <button class="btn" id="find">Find</button>
+    <button class="btn" id="findnext">›</button>
+  </div>
+
+  <span id="search-status"></span>
+
+  <a class="btn" id="dl" download>Download</a>
+
+</div>
+
+<div id="stage">
+  <div id="msg">Loading rules…</div>
+
+  <div class="page-container" id="page-container" hidden>
+    <canvas id="cv"></canvas>
+    <div id="text-layer" class="textLayer"></div>
+    <div id="annotation-layer" class="annotationLayer"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.js"></script>
+
+<script>
+/* CONFIG */
+
+const PDF_FILE =
+  "/charisma20/dungeons-and-dragons/tools/ossyra-rules.pdf";
+
+const PDF_URL = encodeURI(PDF_FILE);
+
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+/* ELEMENTS */
+
+const $ = s => document.querySelector(s);
+
+const cv = $("#cv");
+const stage = $("#stage");
+const msg = $("#msg");
+const pageContainer = $("#page-container");
+const textLayerDiv = $("#text-layer");
+const annotationLayerDiv = $("#annotation-layer");
+
+$("#dl").href = PDF_URL;
+
+/* STATE */
+
+let doc = null;
+let num = 1;
+let zoom = 1;
+let busy = false;
+let again = false;
+let resetScroll = false;
+
+let renderTask = null;
+let textTask = null;
+
+let searchMatches = [];
+let activeMatch = -1;
+let renderVersion = 0;
+
+/* STORAGE */
+
+const saved = () => {
+  try {
+    return parseInt(localStorage.getItem("ossyra-rules-page")) || 0;
+  } catch {
+    return 0;
+  }
+};
+
+/* SCALE */
+
+function getScale(page) {
+  const base = page.getViewport({scale:1});
+  const availableWidth = Math.max(
+    200,
+    Math.min(stage.clientWidth - 16, 1100)
+  );
+  return availableWidth / base.width * zoom;
+}
+
+/* CANCEL */
+
+function cancelRendering() {
+  renderVersion++;
+  try { renderTask?.cancel(); } catch {}
+  try { textTask?.cancel(); } catch {}
+}
+
+/* RENDER */
+
+async function render() {
+  if (!doc) return;
+
+  if (busy) {
+    again = true;
+    cancelRendering();
+    return;
+  }
+
+  busy = true;
+  const version = ++renderVersion;
+
+  try {
+    const page = await doc.getPage(num);
+    if (version !== renderVersion) return;
+
+    const scale = getScale(page);
+    const viewport = page.getViewport({scale});
+
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    const outputScale = Math.min(dpr, 3);
+
+    pageContainer.style.width = viewport.width + "px";
+    pageContainer.style.height = viewport.height + "px";
+
+    cv.width = Math.ceil(viewport.width * outputScale);
+    cv.height = Math.ceil(viewport.height * outputScale);
+    cv.style.width = viewport.width + "px";
+    cv.style.height = viewport.height + "px";
+
+    textLayerDiv.innerHTML = "";
+    textLayerDiv.style.width = viewport.width + "px";
+    textLayerDiv.style.height = viewport.height + "px";
+
+    annotationLayerDiv.innerHTML = "";
+    annotationLayerDiv.style.width = viewport.width + "px";
+    annotationLayerDiv.style.height = viewport.height + "px";
+
+    pageContainer.hidden = false;
+    msg.hidden = true;
+
+    const context = cv.getContext("2d", {alpha:false});
+
+    renderTask = page.render({
+      canvasContext:context,
+      viewport,
+      transform:outputScale === 1
+        ? null
+        : [outputScale,0,0,outputScale,0,0],
+      background:"rgb(255,255,255)"
+    });
+
+    const textContent = await page.getTextContent();
+    if (version !== renderVersion) return;
+
+    textTask = pdfjsLib.renderTextLayer({
+      textContent,
+      container:textLayerDiv,
+      viewport,
+      textDivs:[],
+      enhanceTextSelection:true
+    });
+
+    const annotations = await page.getAnnotations({
+      intent:"display"
+    });
+
+    if (version !== renderVersion) return;
+
+    const annotationLayer = new pdfjsLib.AnnotationLayer({
+      div:annotationLayerDiv,
+      page,
+      viewport:viewport.clone({dontFlip:true}),
+      annotationStorage:doc.annotationStorage,
+      linkService:{
+        externalLinkEnabled:true,
+        externalLinkTarget:2,
+        externalLinkRel:"noopener noreferrer",
+        getDestinationHash:dest => "#page=" + num,
+        getAnchorUrl:hash => hash,
+        navigateTo:async dest => {
+          try {
+            if (typeof dest === "string") {
+              dest = await doc.getDestination(dest);
+            }
+            if (Array.isArray(dest)) {
+              const index = await doc.getPageIndex(dest[0]);
+              go(index + 1);
+            }
+          } catch(e) {
+            console.warn("PDF navigation error:",e);
+          }
+        },
+        executeNamedAction:action => {
+          if (action === "NextPage") go(num + 1);
+          if (action === "PrevPage") go(num - 1);
+          if (action === "FirstPage") go(1);
+          if (action === "LastPage") go(doc.numPages);
+        },
+        cachePageRef:() => {},
+        isPageVisible:() => true
+      },
+      downloadManager:null,
+      imageResourcesPath:"",
+      renderForms:false
+    });
+
+    await Promise.all([
+      renderTask.promise,
+      textTask.promise,
+      annotationLayer.render({
+        annotations,
+        div:annotationLayerDiv,
+        viewport:viewport.clone({dontFlip:true})
+      })
+    ]);
+
+    if (version !== renderVersion) return;
+
+    if (resetScroll) {
+      resetScroll = false;
+      window.scrollTo({
+        top:stage.offsetTop - $(".tb").offsetHeight - 8,
+        behavior:"instant"
+      });
+    }
+
+    if ($("#search").value.trim()) {
+      highlightSearch();
+    }
+
+  } catch(e) {
+    if (e.name !== "RenderingCancelledException") {
+      console.error("PDF rendering error:",e);
+      msg.hidden = false;
+      msg.textContent = "Couldn't draw this page. Please reload.";
+    }
+  } finally {
+    busy = false;
+    if (again) {
+      again = false;
+      render();
+    }
+  }
+}
+
+/* UI */
+
+function ui() {
+  $("#num").value = num;
+  $("#prev").disabled = num <= 1;
+  $("#next").disabled = !doc || num >= doc.numPages;
+  $("#zl").textContent =
+    zoom === 1 ? "Fit" : Math.round(zoom * 100) + "%";
+}
+
+function go(n) {
+  if (!doc) return;
+
+  n = Math.max(1,Math.min(doc.numPages,parseInt(n) || 1));
+
+  if (n === num && !pageContainer.hidden) {
+    ui();
+    return;
+  }
+
+  num = n;
+  resetScroll = true;
+  ui();
+
+  history.replaceState(null,"","#" + n);
+
+  try {
+    localStorage.setItem("ossyra-rules-page",n);
+  } catch {}
+
+  cancelRendering();
+  render();
+}
+
+function setZoom(z) {
+  zoom = Math.max(.5,Math.min(4,Math.round(z * 100) / 100));
+  ui();
+  cancelRendering();
+  render();
+}
+
+/* BUTTONS */
+
+$("#prev").onclick = () => go(num - 1);
+$("#next").onclick = () => go(num + 1);
+$("#num").onchange = e => go(e.target.value);
+
+$("#zin").onclick = () => setZoom(zoom + .25);
+$("#zout").onclick = () => setZoom(zoom - .25);
+$("#fit").onclick = () => setZoom(1);
+
+/* KEYBOARD */
+
+addEventListener("keydown",e => {
+  if (e.target.tagName === "INPUT" ||
+      e.target.tagName === "TEXTAREA") return;
+
+  if (e.key === "ArrowRight") go(num + 1);
+  if (e.key === "ArrowLeft") go(num - 1);
+
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
+    e.preventDefault();
+    $("#search").focus();
+  }
+});
+
+/* SEARCH */
+
+async function performSearch() {
+  if (!doc) return;
+
+  const query = $("#search").value.trim().toLowerCase();
+  const status = $("#search-status");
+
+  searchMatches = [];
+  activeMatch = -1;
+
+  if (!query) {
+    status.textContent = "";
+    return;
+  }
+
+  status.textContent = "Searching…";
+
+  try {
+    for (let p = 1; p <= doc.numPages; p++) {
+      const page = await doc.getPage(p);
+      const content = await page.getTextContent();
+
+      for (const item of content.items) {
+        if (item.str && item.str.toLowerCase().includes(query)) {
+          searchMatches.push({page:p,text:item.str});
+        }
+      }
+    }
+
+    if (!searchMatches.length) {
+      status.textContent = "No matches";
+      return;
+    }
+
+    activeMatch = 0;
+    status.textContent = searchMatches.length + " match(es)";
+    await navigateSearchMatch();
+
+  } catch(e) {
+    console.error("Search error:",e);
+    status.textContent = "Search failed";
+  }
+}
+
+function highlightSearch() {
+  const query = $("#search").value.trim().toLowerCase();
+  if (!query) return;
+
+  const spans = [...textLayerDiv.querySelectorAll("span")];
+
+  for (const span of spans) {
+    span.classList.remove("search-hit","active-hit");
+
+    if (span.textContent.toLowerCase().includes(query)) {
+      span.classList.add("search-hit");
+    }
+  }
+
+  const current = searchMatches[activeMatch];
+
+  if (current && current.page === num) {
+    const target = spans.find(
+      s => s.textContent.toLowerCase().includes(query)
+    );
+    target?.classList.add("active-hit");
+  }
+}
+
+async function navigateSearchMatch() {
+  if (!searchMatches.length) return;
+
+  const match = searchMatches[activeMatch];
+
+  $("#search-status").textContent =
+    (activeMatch + 1) + " / " + searchMatches.length;
+
+  if (num !== match.page) {
+    go(match.page);
+    return;
+  }
+
+  highlightSearch();
+
+  const target = [...textLayerDiv.querySelectorAll("span")].find(
+    s => s.textContent.toLowerCase().includes(
+      $("#search").value.trim().toLowerCase()
+    )
+  );
+
+  target?.scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+$("#find").onclick = performSearch;
+
+$("#findnext").onclick = () => {
+  if (!searchMatches.length) {
+    performSearch();
+    return;
+  }
+
+  activeMatch = (activeMatch + 1) % searchMatches.length;
+  const match = searchMatches[activeMatch];
+
+  $("#search-status").textContent =
+    (activeMatch + 1) + " / " + searchMatches.length;
+
+  if (num !== match.page) go(match.page);
+  else navigateSearchMatch();
+};
+
+$("#search").addEventListener("keydown",e => {
+  if (e.key === "Enter") performSearch();
+});
+
+/* TOUCH */
+
+let sx = 0;
+let sy = 0;
+
+stage.addEventListener("touchstart",e => {
+  sx = e.touches[0].clientX;
+  sy = e.touches[0].clientY;
+},{passive:true});
+
+stage.addEventListener("touchend",e => {
+  if (zoom > 1) return;
+
+  const dx = e.changedTouches[0].clientX - sx;
+  const dy = e.changedTouches[0].clientY - sy;
+
+  if (Math.abs(dx) > 70 && Math.abs(dy) < 40) {
+    go(num + (dx < 0 ? 1 : -1));
+  }
+},{passive:true});
+
+/* RESIZE */
+
+let resizeTimer;
+
+addEventListener("resize",() => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    cancelRendering();
+    render();
+  },250);
+});
+
+/* LOAD PDF */
+
+pdfjsLib.getDocument({
+  url:PDF_URL,
+  enableXfa:true
+}).promise.then(async d => {
+
+  doc = d;
+
+  $("#tot").textContent = d.numPages;
+  $("#num").max = d.numPages;
+
+  const fromHash =
+    parseInt(location.hash.slice(1)) || saved() || 1;
+
+  num = Math.max(1,Math.min(d.numPages,fromHash));
+
+  ui();
+  await render();
+
+}).catch(error => {
+
+  console.error("PDF loading error:",error);
+
+  msg.hidden = false;
+  msg.textContent =
+    "Couldn't load the rules PDF. Check that ossyra-rules.pdf exists in the correct folder. " +
+    (error.message || "");
+
+});
+
+</script>
+</body>
+</html>
