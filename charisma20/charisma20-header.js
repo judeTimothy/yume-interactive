@@ -8,7 +8,7 @@
     ]},
     { label: "Rules", children: [
       { label: "Wiki", href: "/charisma20/dungeons-and-dragons/wiki.html" },
-      { label: "Ossyra Sourcebook", href: "/charisma20/dungeons-and-dragons/rules.html" },
+      { label: "Ossyra Sourcebook", href: "/charisma20/dungeons-and-dragons/sourcebook.html" },
       { label: "Classes", href: "/charisma20/dungeons-and-dragons/classes.html" },
       { label: "Species", href: "/charisma20/dungeons-and-dragons/species.html" },
       { label: "Backgrounds", href: "/charisma20/dungeons-and-dragons/backgrounds.html" }
