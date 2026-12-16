@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gnome | Charisma20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../detail.css">
+</head>
+<body>
+<script src="/charisma20/charisma20-header.js" data-title="Gnome"></script>
+<div id="app"></div>
+
+<script>
+window.C20_PAGE=
+{
+ kind:"species",
+ slug:"gnome",
+ name:"Gnome",
+ color:"#7b8cba",
+ source:"Player’s Handbook (2024)",
+
+ intro:[
+  "The earliest gnomes lived modest lives in small communities, often dwelling in forests, hills, and underground settlements. Their ingenuity helped them overcome the challenges of their surroundings, developing clever tools, ingenious contraptions, and practical solutions to everyday problems. Over time, different communities developed their own traditions, giving rise to the various gnomish lineages found throughout Ossyra.",
+
+  "As gnomish societies grew, so too did their reputation for craftsmanship and invention. What began as a practical pursuit gradually became an expression of creativity, ambition, and personal achievement. This transformation was particularly pronounced in the nations of Buhh and Luhh, whose gnomish populations became renowned for their extravagant creations and elaborate machinations. Though both nations celebrate ingenuity, each developed its own distinctive approach to invention and the pursuit of recognition.",
+
+  "Gnomes are petite folk distinguished by their large eyes and pointed ears. They live for approximately 425 years, allowing them centuries to refine their crafts, pursue their interests, and develop their talents. Many gnomes enjoy elaborate clothing and distinctive headwear, with some finding comfort in the feeling of having a roof over their heads, even if that roof is nothing more than a hat."
+ ],
+
+ stats:[
+  ["Creature Type","Humanoid"],
+  ["Size","Small (about 3–4 feet tall)"],
+  ["Speed","30 feet"]
+ ],
+
+ features:[
+  {
+   name:"Darkvision",
+   html:"<p>You have Darkvision with a range of 60 feet.</p>"
+  },
+
+  {
+   name:"Gnomish Cunning",
+   html:"<p>You have Advantage on Intelligence, Wisdom, and Charisma saving throws.</p>"
+  },
+
+  {
+   name:"Gnomish Lineage",
+   html:
+    `<p>You are part of a lineage that grants you supernatural abilities. Choose one of the following options; whichever one you choose, Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage).</p>
+
+    <div class="tw">
+     <table>
+      <thead>
+       <tr>
+        <th>Lineage</th>
+        <th>Traits</th>
+       </tr>
+      </thead>
+      <tbody>
+
+       <tr>
+        <td><b>Forest Gnome</b></td>
+        <td>
+         You know the <i>Minor Illusion</i> cantrip. You also always have the <i>Speak with Animals</i> spell prepared. You can cast it without a spell slot a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest. You can also use any spell slots you have to cast the spell.
+        </td>
+       </tr>
+
+       <tr>
+        <td><b>Rock Gnome</b></td>
+        <td>
+         You know the <i>Mending</i> and <i>Prestidigitation</i> cantrips. In addition, you can spend 10 minutes casting <i>Prestidigitation</i> to create a Tiny clockwork device (AC 5, 1 HP), such as a toy, fire starter, or music box. When you create the device, you determine its function by choosing one effect from <i>Prestidigitation</i>; the device produces that effect whenever you or another creature takes a Bonus Action to activate it with a touch. If the chosen effect has options within it, you choose one of those options for the device when you create it. For example, if you choose the spell’s ignite-extinguish effect, you determine whether the device ignites or extinguishes fire; the device doesn’t do both. You can have three such devices in existence at a time, and each falls apart 8 hours after its creation or when you dismantle it with a touch as a Utilize action.
+        </td>
+       </tr>
+
+       <tr>
+        <td><b>Urban Gnome</b></td>
+        <td>
+         You know the <i>Minor Illusion</i> and <i>Thaumaturgy</i> cantrips. Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (choose the ability when you select this lineage).
+        </td>
+       </tr>
+
+       <tr>
+        <td><b>Deep Gnome</b></td>
+        <td>
+         Your Darkvision has a range of 120 feet. You also know the <i>Disguise Self</i> spell. You can cast it once without expending a spell slot, and you regain the ability to cast it in this way when you finish a Long Rest. You can also use any spell slots you have to cast the spell. Intelligence, Wisdom, or Charisma is your spellcasting ability for this spell (choose the ability when you select this lineage).
+        </td>
+       </tr>
+
+      </tbody>
+     </table>
+    </div>`
+  }
+ ]
+};
+</script>
+
+<script src="../detail.js"></script>
+</body>
+</html>
