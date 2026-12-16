@@ -1,4 +1,20 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dragonborn | Charisma20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../detail.css">
+</head>
+<body>
+<script src="/charisma20/charisma20-header.js" data-title="Dragonborn"></script>
+<div id="app"></div>
+
+<script>
 window.C20_PAGE=
 {
  kind:"species",
@@ -25,8 +41,7 @@ window.C20_PAGE=
    html:
     `<p>Your lineage traces back to a draconic progenitor. Choose the kind of dragon associated with your ancestry from the Draconic Ancestors table. Your choice determines the damage type of your Breath Weapon and Damage Resistance traits, as well as certain aspects of your appearance.</p>
 
-    <div class="tw">
-     <table>
+     <div class="tw"><table>
       <thead>
        <tr>
         <th>Dragon</th>
@@ -34,19 +49,48 @@ window.C20_PAGE=
        </tr>
       </thead>
       <tbody>
-       <tr><td>Black</td><td>Acid</td></tr>
-       <tr><td>Blue</td><td>Lightning</td></tr>
-       <tr><td>Brass</td><td>Fire</td></tr>
-       <tr><td>Bronze</td><td>Lightning</td></tr>
-       <tr><td>Copper</td><td>Acid</td></tr>
-       <tr><td>Gold</td><td>Fire</td></tr>
-       <tr><td>Green</td><td>Poison</td></tr>
-       <tr><td>Red</td><td>Fire</td></tr>
-       <tr><td>Silver</td><td>Cold</td></tr>
-       <tr><td>White</td><td>Cold</td></tr>
+       <tr>
+        <td>Black</td>
+        <td>Acid</td>
+       </tr>
+       <tr>
+        <td>Blue</td>
+        <td>Lightning</td>
+       </tr>
+       <tr>
+        <td>Brass</td>
+        <td>Fire</td>
+       </tr>
+       <tr>
+        <td>Bronze</td>
+        <td>Lightning</td>
+       </tr>
+       <tr>
+        <td>Copper</td>
+        <td>Acid</td>
+       </tr>
+       <tr>
+        <td>Gold</td>
+        <td>Fire</td>
+       </tr>
+       <tr>
+        <td>Green</td>
+        <td>Poison</td>
+       </tr>
+       <tr>
+        <td>Red</td>
+        <td>Fire</td>
+       </tr>
+       <tr>
+        <td>Silver</td>
+        <td>Cold</td>
+       </tr>
+       <tr>
+        <td>White</td>
+        <td>Cold</td>
+       </tr>
       </tbody>
-     </table>
-    </div>`
+     </table></div>`
   },
 
   {
@@ -54,9 +98,9 @@ window.C20_PAGE=
    html:
     `<p>When you take the Attack action on your turn, you can replace one of your attacks with an exhalation of magical energy in either a 15-foot Cone or a 30-foot-long, 5-foot-wide Line. Each creature in that area must make a Dexterity saving throw (DC 8 plus your Constitution modifier and Proficiency Bonus). On a failed save, a creature takes 1d10 damage of the type determined by your Draconic Ancestry. On a successful save, it takes half as much damage.</p>
 
-    <p>The damage increases to 2d10 at character level 5, 3d10 at character level 11, and 4d10 at character level 17.</p>
+     <p>The damage increases to 2d10 at character level 5, 3d10 at character level 11, and 4d10 at character level 17.</p>
 
-    <p>You can use this Breath Weapon a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.</p>`
+     <p>You can use this Breath Weapon a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.</p>`
   },
 
   {
@@ -74,7 +118,12 @@ window.C20_PAGE=
    html:
     `<p>When you reach character level 5, you can channel your draconic magic to manifest spectral wings. As a Bonus Action, you gain a Fly Speed equal to your Speed for 10 minutes. The wings resemble the magical energy associated with your Breath Weapon.</p>
 
-    <p>The wings disappear early if you retract them (no action required) or if you have the Incapacitated condition. Once you use this trait, you can't use it again until you finish a Long Rest.</p>`
+     <p>The wings disappear early if you retract them (no action required) or if you have the Incapacitated condition. Once you use this trait, you can't use it again until you finish a Long Rest.</p>`
   }
  ]
 };
+</script>
+
+<script src="../detail.js"></script>
+</body>
+</html>
