@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ranger | Charisma20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../detail.css">
+</head>
+<body>
+<script src="/charisma20/charisma20-header.js" data-title="Ranger"></script>
+<div id="app"></div>
+<script>
+window.C20_PAGE=
+{
+ "kind": "class",
+ "slug": "ranger",
+ "name": "Ranger",
+ "color": "#78966a",
+ "source": "Player’s Handbook (2024)",
+ "intro": [
+  "Far from bustling cities, amid the trees of trackless forests and across wide plains, Rangers keep their unending watch in the wilderness. Rangers learn to track their quarry as a predator does, moving stealthily through the wilds and hiding themselves in brush and rubble.",
+  "Thanks to their connection with nature, Rangers can also cast spells that harness primal powers of the wilderness. A Ranger’s talents and magic are honed with deadly focus to protect the world from the ravages of monsters and tyrants."
+ ],
+ "core": [
+  ["Primary Ability","Dexterity and Wisdom"],
+  ["Hit Point Die","D10 per Ranger level"],
+  ["Saving Throw Proficiencies","Strength and Dexterity"],
+  ["Skill Proficiencies","Choose 3: Animal Handling, Athletics, Insight, Investigation, Nature, Perception, Stealth, or Survival"],
+  ["Weapon Proficiencies","Simple and Martial weapons"],
+  ["Armor Training","Light and Medium armor and Shields"],
+  ["Starting Equipment","Choose A or B: (A) Studded Leather Armor, Scimitar, Shortsword, Longbow, 20 Arrows, Quiver, Druidic Focus (sprig of mistletoe), Explorer’s Pack, and 7 GP; or (B) 150 GP"]
+ ],
+ "columns": [
+  ["Favored Enemy",[2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,6,6,6,6]],
+  ["Prepared Spells",[2,3,4,5,6,6,7,7,9,9,10,10,11,11,12,12,14,14,15,15]],
+  ["1st",[2,2,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4],"Spell Slots per Spell Level"],
+  ["2nd",[null,null,null,null,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3],"Spell Slots per Spell Level"],
+  ["3rd",[null,null,null,null,null,null,null,null,2,2,3,3,3,3,3,3,3,3,3,3],"Spell Slots per Spell Level"],
+  ["4th",[null,null,null,null,null,null,null,null,null,null,null,null,1,1,2,2,3,3,3,3],"Spell Slots per Spell Level"],
+  ["5th",[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1,1,2,2],"Spell Slots per Spell Level"]
+ ],
+
+ "features": [
+  [
+   1,
+   "Spellcasting",
+   "<p>You have learned to channel the magical essence of nature to cast spells.</p><p><b><i>Spell Slots.</i></b> The Ranger Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.</p><p><b><i>Prepared Spells of Level 1+.</i></b> You prepare the list of level 1+ spells that are available for you to cast with this feature. To start, choose two level 1 Ranger spells.</p><p>The number of spells on your list increases as you gain Ranger levels, as shown in the Prepared Spells column of the Ranger Features table. Whenever that number increases, choose additional Ranger spells until the number of spells on your list matches the number in the Ranger Features table. The chosen spells must be of a level for which you have spell slots. For example, if you’re a level 5 Ranger, your list of prepared spells can include six Ranger spells of level 1 or 2 in any combination.</p><p>If another Ranger feature gives you spells that you always have prepared, those spells don’t count against the number of spells you can prepare with this feature, but those spells otherwise count as Ranger spells for you.</p><p><b><i>Changing Your Prepared Spells.</i></b> Whenever you finish a Long Rest, you can replace one spell on your list with another Ranger spell for which you have spell slots.</p><p><b><i>Spellcasting Ability.</i></b> Wisdom is your spellcasting ability for your Ranger spells.</p><p><b><i>Spellcasting Focus.</i></b> You can use a Druidic Focus as a Spellcasting Focus for your Ranger spells.</p>"
+  ],
+  [
+   1,
+   "Favored Enemy",
+   "<p>You always have the Hunter’s Mark spell prepared. You can cast it twice without expending a spell slot, and you regain all expended uses of this ability when you finish a Long Rest.</p><p>The number of times you can cast the spell without a spell slot increases when you reach certain Ranger levels.</p>"
+  ],
+  [
+   1,
+   "Weapon Mastery",
+   "<p>Your training with weapons allows you to use the mastery properties of two kinds of weapons of your choice with which you have proficiency, such as Longbows and Shortswords.</p><p>Whenever you finish a Long Rest, you can change the kinds of weapons you chose. For example, you could switch to using the mastery properties of Scimitars and Longswords.</p>"
+  ],
+  [
+   2,
+   "Deft Explorer",
+   "<p>Thanks to your travels, you gain the following benefits.</p><p><b><i>Expertise.</i></b> Choose one of your skill proficiencies with which you lack Expertise. You gain Expertise in that skill.</p><p><b><i>Languages.</i></b> You know two languages of your choice.</p>"
+  ],
+  [
+   2,
+   "Fighting Style",
+   "<p>You gain a Fighting Style feat of your choice. Instead of choosing one of those feats, you can choose the option below.</p><p><b><i>Druidic Warrior.</i></b> You learn two Druid cantrips of your choice. The chosen cantrips count as Ranger spells for you, and Wisdom is your spellcasting ability for them. Whenever you gain a Ranger level, you can replace one of these cantrips with another Druid cantrip.</p>"
+  ],
+  [
+   3,
+   "Ranger Subclass",
+   "<p>You gain a Ranger subclass of your choice. A subclass is a specialization that grants you features at certain Ranger levels. For the rest of your career, you gain each of your subclass’s features that are of your Ranger level or lower.</p>"
+  ],
+  [
+   4,
+   "Ability Score Improvement",
+   "<p>You gain the Ability Score Improvement feat or another feat of your choice for which you qualify. You gain this feature again at Ranger levels 8, 12, and 16.</p>"
+  ],
+  [
+   5,
+   "Extra Attack",
+   "<p>You can attack twice instead of once whenever you take the Attack action on your turn.</p>"
+  ],
+  [
+   6,
+   "Roving",
+   "<p>Your Speed increases by 10 feet while you aren’t wearing Heavy armor. You also have a Climb Speed and a Swim Speed equal to your Speed.</p>"
+  ],
+  [
+   9,
+   "Expertise",
+   "<p>Choose two of your skill proficiencies with which you lack Expertise. You gain Expertise in those skills.</p>"
+  ],
+  [
+   10,
+   "Tireless",
+   "<p>Primal forces now help fuel you on your journeys, granting you the following benefits.</p><p><b><i>Temporary Hit Points.</i></b> As a Magic action, you can give yourself a number of Temporary Hit Points equal to 1d8 plus your Wisdom modifier (minimum of 1). You can use this action a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a Long Rest.</p><p><b><i>Decrease Exhaustion.</i></b> Whenever you finish a Short Rest, your Exhaustion level, if any, decreases by 1.</p>"
+  ],
+  [
+   13,
+   "Relentless Hunter",
+   "<p>Taking damage can’t break your Concentration on Hunter’s Mark.</p>"
+  ],
+  [
+   14,
+   "Nature’s Veil",
+   "<p>You invoke spirits of nature to magically hide yourself. As a Bonus Action, you can give yourself the Invisible condition until the end of your next turn.</p><p>You can use this feature a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a Long Rest.</p>"
+  ],
+  [
+   17,
+   "Precise Hunter",
+   "<p>You have Advantage on attack rolls against the creature currently marked by your Hunter’s Mark.</p>"
+  ],
+  [
+   18,
+   "Feral Senses",
+   "<p>Your connection to the forces of nature grants you Blindsight with a range of 30 feet.</p>"
+  ],
+  [
+   19,
+   "Epic Boon",
+   "<p>You gain an Epic Boon feat or another feat of your choice for which you qualify.</p>"
+  ],
+  [
+   20,
+   "Foe Slayer",
+   "<p>The damage die of your Hunter’s Mark is a d10 rather than a d6.</p>"
+  ]
+ ],
+
+ "subclasses": [
+  {
+   "name": "Hunter",
+   "label": "Player’s Handbook (2024)",
+   "intro": [
+    "You stalk prey in the wilds and elsewhere, using your abilities as a Hunter to protect nature and people everywhere from forces that would destroy them."
+   ],
+   "features": [
+    [
+     3,
+     "Hunter’s Lore",
+     "<p>You can call on the forces of nature to reveal certain strengths and weaknesses of your prey. While a creature is marked by your Hunter’s Mark, you know whether that creature has any Immunities, Resistances, or Vulnerabilities, and if the creature has any, you know what they are.</p>"
+    ],
+    [
+     3,
+     "Hunter’s Prey",
+     "<p>You gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.</p><p><b><i>Colossus Slayer.</i></b> Your tenacity can wear down even the most resilient foes. When you hit a creature with a weapon, the weapon deals an extra 1d8 damage to the target if it’s missing any of its Hit Points. You can deal this extra damage only once per turn.</p><p><b><i>Horde Breaker.</i></b> Once on each of your turns when you make an attack with a weapon, you can make another attack with the same weapon against a different creature that is within 5 feet of the original target, that is within the weapon’s range, and that you haven’t attacked this turn.</p>"
+    ],
+    [
+     7,
+     "Defensive Tactics",
+     "<p>You gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.</p><p><b><i>Escape the Horde.</i></b> Opportunity Attacks have Disadvantage against you.</p><p><b><i>Multiattack Defense.</i></b> When a creature hits you with an attack roll, that creature has Disadvantage on all other attack rolls against you this turn.</p>"
+    ],
+    [
+     11,
+     "Superior Hunter’s Prey",
+     "<p>Once per turn when you deal damage to a creature marked by your Hunter’s Mark, you can also deal that spell’s extra damage to a different creature that you can see within 30 feet of the first creature.</p>"
+    ],
+    [
+     15,
+     "Superior Hunter’s Defense",
+     "<p>When you take damage, you can take a Reaction to give yourself Resistance to that damage and any other damage of the same type until the end of the current turn.</p>"
+    ]
+   ]
+  }
+ ]
+}
+;
+</script>
+<script src="../detail.js"></script>
+</body>
+</html>
