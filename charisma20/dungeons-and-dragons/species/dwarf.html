@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,40 +21,41 @@ window.C20_PAGE=
  "name": "Dwarf",
  "color": "#a8703a",
  "source": "Player's Handbook (2024)",
+
  "intro": [
   "The first dwarves made their homes among the mountains of Ossyra. They were naturally drawn to stone and metal, possessing an innate passion for stonework, blacksmithing, and masonry. Their earliest settlements were carved into mountainsides and beneath the earth, where they established the foundations of dwarven civilization.",
   "As their populations grew, dwarves gradually ventured beyond their ancestral mountains, establishing communities in hills, forests, and other lands. Separated by distance and shaped by their surroundings, these communities developed distinct cultures and traditions, eventually giving rise to the different dwarven heritages found throughout Ossyra. Despite their differences, all dwarves share a common ancestry and the craftsmanship for which their people are renowned.",
   "Dwarves are stout and sturdy folk, often recognized by their beards and solid builds. They are known for their resilience, determination, and remarkable craftsmanship. They live for around 350 years, possessing an endurance as lasting as the stone their ancestors once called home."
  ],
- "stats": [
-  [
-   "Creature Type",
-   "Humanoid"
-  ],
-  [
-   "Size",
-   "Medium"
-  ],
-  [
-   "Speed",
-   "30 feet"
-  ]
- ],
- "features": [
-  [
-   "Darkvision", "You have Darkvision with a range of 120 feet."
-  ],
-  ["Dwarven Heritage",
-   `<p>You are part of a dwarven heritage that grants you additional traits and abilities. Choose a heritage from the Dwarven Heritages table. You gain the level 1 benefit of that heritage.</p>
-   <p>When you reach character levels 3 and 5, you gain the additional benefits shown in your chosen heritage's entry.</p>
-   <p>If a heritage feature allows you to cast a spell, you always have that spell prepared. You can cast it once without expending a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have of the appropriate level.</p>
-   <p>Intelligence, Wisdom, or Charisma is your spellcasting ability for spells you cast through this heritage (choose the ability when you select the heritage).</p>
 
-   <div class="tw">
+ "stats": [
+  ["Creature Type", "Humanoid"],
+  ["Size", "Medium"],
+  ["Speed", "30 feet"]
+ ],
+
+ "features": [
+  {
+   name:"Darkvision",
+   html:"<p>You have Darkvision with a range of 120 feet.</p>"
+  },
+
+  {
+   name:"Dwarven Heritage",
+   html:
+    `<p>You are part of a dwarven heritage that grants you additional traits and abilities. Choose a heritage from the Dwarven Heritages table. You gain the level 1 benefit of that heritage.</p>
+
+    <p>When you reach character levels 3 and 5, you gain the additional benefits shown in your chosen heritage's entry.</p>
+
+    <p>If a heritage feature allows you to cast a spell, you always have that spell prepared. You can cast it once without expending a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have of the appropriate level.</p>
+
+    <p>Intelligence, Wisdom, or Charisma is your spellcasting ability for spells you cast through this heritage (choose the ability when you select the heritage).</p>
+
+    <div class="tw">
       <table>
         <thead>
           <tr>
-            <th>Lineage</th>
+            <th>Heritage</th>
             <th>Level 1</th>
             <th>Level 3</th>
             <th>Level 5</th>
@@ -87,28 +89,32 @@ window.C20_PAGE=
           <tr>
             <td><b>Underdwarf</b></td>
             <td>Gain proficiency in Stealth.</td>
-            <td>You have Advantage on Wisdom (Perception) checks to detect creatures and hazards in underground environments</td>
+            <td>You have Advantage on Wisdom (Perception) checks to detect creatures and hazards in underground environments.</td>
             <td><i>Disguise Self</i></td>
           </tr>
         </tbody>
       </table>
-    </div>
-   `
-  ],
-  [
-   "Dwarven Resilience", "You have Resistance to Poison damage. You also have Advantage on saving throws you make to avoid or end the Poisoned condition."
-  ],
-  [
-   "Dwarven Toughness", "Your Hit Point maximum increases by 1, and it increases by 1 again whenever you gain a level."
-  ],
-  [
-   "Stonecunning",
+    </div>`
+  },
+
+  {
+   name:"Dwarven Resilience",
+   html:"<p>You have Resistance to Poison damage. You also have Advantage on saving throws you make to avoid or end the Poisoned condition.</p>"
+  },
+
+  {
+   name:"Dwarven Toughness",
+   html:"<p>Your Hit Point maximum increases by 1, and it increases by 1 again whenever you gain a level.</p>"
+  },
+
+  {
+   name:"Stonecunning",
+   html:
     `<p>As a Bonus Action, you gain Tremorsense with a range of 60 feet for 10 minutes. You must be on a stone surface or touching a stone surface to use this Tremorsense. The stone can be natural or worked.</p>
-     <p>You can use this Bonus Action a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.</p>
-  `]
+     <p>You can use this Bonus Action a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.</p>`
+  }
  ]
-}
-;
+};
 </script>
 <script src="../detail.js"></script>
 </body>
