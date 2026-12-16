@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orc | Charisma20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../detail.css">
+</head>
+<body>
+<script src="/charisma20/charisma20-header.js" data-title="Orc"></script>
+<div id="app"></div>
+
+<script>
+window.C20_PAGE=
+{
+ kind:"species",
+ slug:"orc",
+ name:"Orc",
+ color:"#718c55",
+ source:"Player’s Handbook (2024)",
+
+ intro:[
+  "Orcs are one of the many peoples of Ossyra, distinguished by their imposing physiques, remarkable endurance, and determination. Throughout history, they have inhabited a variety of environments, from expansive grasslands and rugged mountains to vast caverns and coastal regions. Their resilience and adaptability have allowed them to thrive in places where other peoples might struggle, while their keen senses grant them the ability to see in darkness.",
+
+  "Orcs are generally tall and broad, with sharply pointed ears and prominent lower canines resembling small tusks. Their skin comes in a variety of colors, varying between individuals and communities. Despite their imposing appearance, orcs are as diverse in temperament and ambition as any other people.",
+
+  "Many orc communities preserve stories of their ancestors' great journeys, struggles, and accomplishments. These tales are passed down through generations, inspiring younger orcs to seek adventures of their own and leave lasting marks upon the world. Others prefer quieter lives, finding fulfillment in their communities and pursuing paths far removed from the exploits of their forebears."
+ ],
+
+ stats:[
+  ["Creature Type","Humanoid"],
+  ["Size","Medium (about 6–7 feet tall)"],
+  ["Speed","30 feet"]
+ ],
+
+ features:[
+  {
+   name:"Adrenaline Rush",
+   html:
+    `<p>You can take the Dash action as a Bonus Action. When you do so, you gain a number of Temporary Hit Points equal to your Proficiency Bonus.</p>
+
+     <p>You can use this trait a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Short or Long Rest.</p>`
+  },
+
+  {
+   name:"Darkvision",
+   html:"<p>You have Darkvision with a range of 120 feet.</p>"
+  },
+
+  {
+   name:"Relentless Endurance",
+   html:"<p>When you are reduced to 0 Hit Points but not killed outright, you can drop to 1 Hit Point instead. Once you use this trait, you can’t do so again until you finish a Long Rest.</p>"
+  }
+ ]
+};
+</script>
+
+<script src="../detail.js"></script>
+</body>
+</html>
