@@ -49,7 +49,7 @@ const C20_SPECIES = [
     traits:["Adrenaline Rush","Darkvision","Relentless Endurance"] },
 
   { slug:"tiefling", name:"Tiefling", color:"#a8337a", group:"core",
-    tag:"Touched by the Fiendish Influence",
+    tag:"Touched by Fiendish Influence",
     blurb:"Tieflings are either born in the Lower Planes or have fiendish ancestors who originated there.",
     traits:["Darkvision","Fiendish Legacy","Otherworldly Presence"] },
 
