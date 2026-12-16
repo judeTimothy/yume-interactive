@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Goliath | Charisma20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../detail.css">
+</head>
+<body>
+<script src="/charisma20/charisma20-header.js" data-title="Goliath"></script>
+<div id="app"></div>
+
+<script>
+window.C20_PAGE=
+{
+ kind:"species",
+ slug:"goliath",
+ name:"Goliath",
+ color:"#8b7770",
+ source:"Player’s Handbook (2024)",
+
+ intro:[
+  "Towering over most folk, goliaths are descendants of the ancient Giants, primordial beings who originated in Syngora before making their way into Ossyra. Though generations have passed since their ancestors first walked the world, traces of their primordial heritage remain in goliath bloodlines. This heritage manifests in supernatural abilities, granting them extraordinary physical capabilities and the power to temporarily approach the immense stature of their giant ancestors.",
+
+  "Goliaths bear physical characteristics reminiscent of the giants from whom they descend. Some possess features resembling stone giants, while others exhibit traits associated with fire, frost, cloud, or other giant kin. Despite their shared ancestry, goliaths have developed their own identities and societies, distinct from the ancient giant civilizations. They carry the legacy of their ancestors while forging paths of their own, often striving to surpass the accomplishments of those who came before them."
+ ],
+
+ stats:[
+  ["Creature Type","Humanoid"],
+  ["Size","Medium (about 7–8 feet tall)"],
+  ["Speed","35 feet"]
+ ],
+
+ features:[
+  {
+   name:"Giant Ancestry",
+   html:
+    `<p>You are descended from Giants. Choose one of the following benefits—a supernatural boon from your ancestry; you can use the chosen benefit a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest:</p>
+
+     <div class="tw"><table>
+      <thead>
+       <tr>
+        <th>Ancestry</th>
+        <th>Benefit</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td><b>Cloud Giant</b></td>
+        <td><b>Cloud's Jaunt.</b> As a Bonus Action, you magically teleport up to 30 feet to an unoccupied space you can see.</td>
+       </tr>
+
+       <tr>
+        <td><b>Fire Giant</b></td>
+        <td><b>Fire's Burn.</b> When you hit a target with an attack roll and deal damage to it, you can also deal 1d10 Fire damage to that target.</td>
+       </tr>
+
+       <tr>
+        <td><b>Frost Giant</b></td>
+        <td><b>Frost's Chill.</b> When you hit a target with an attack roll and deal damage to it, you can also deal 1d6 Cold damage to that target and reduce its Speed by 10 feet until the start of your next turn.</td>
+       </tr>
+
+       <tr>
+        <td><b>Hill Giant</b></td>
+        <td><b>Hill's Tumble.</b> When you hit a Large or smaller creature with an attack roll and deal damage to it, you can give that target the Prone condition.</td>
+       </tr>
+
+       <tr>
+        <td><b>Stone Giant</b></td>
+        <td><b>Stone's Endurance.</b> When you take damage, you can take a Reaction to roll 1d12. Add your Constitution modifier to the number rolled and reduce the damage by that total.</td>
+       </tr>
+
+       <tr>
+        <td><b>Storm Giant</b></td>
+        <td><b>Storm's Thunder.</b> When you take damage from a creature within 60 feet of you, you can take a Reaction to deal 1d8 Thunder damage to that creature.</td>
+       </tr>
+      </tbody>
+     </table></div>`
+  },
+
+  {
+   name:"Large Form",
+   html:
+    `<p>Starting at character level 5, you can change your size to Large as a Bonus Action if you're in a big enough space. This transformation lasts for 10 minutes or until you end it (no action required). For that duration, you have Advantage on Strength checks, and your Speed increases by 10 feet. Once you use this trait, you can't use it again until you finish a Long Rest.</p>`
+  },
+
+  {
+   name:"Powerful Build",
+   html:
+    `<p>You have Advantage on any ability check you make to end the Grappled condition. You also count as one size larger when determining your carrying capacity.</p>`
+  }
+ ]
+};
+</script>
+
+<script src="../detail.js"></script>
+</body>
+</html>
