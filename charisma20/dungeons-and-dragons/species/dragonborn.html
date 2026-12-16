@@ -1,117 +1,80 @@
-<section class="species-entry" id="dragonborn">
 
-  <h2>Dragonborn</h2>
+window.C20_PAGE=
+{
+ kind:"species",
+ slug:"dragonborn",
+ name:"Dragonborn",
+ color:"#b45b45",
+ source:"Player’s Handbook (2024)",
 
-  <p>
-    The origins of dragonborn are the subject of many legends. One tradition
-    claims that their ancestors hatched from eggs cursed by the Elder Evils,
-    ancient draconic entities whose existence is shrouded in mystery and
-    terror. Another holds that the first dragonborn were created by primordial
-    dragons, the earliest and most powerful of their kind, who wished to
-    populate the world with people bearing their likeness. Whatever their true
-    origin, dragonborn have since established communities throughout Ossyra.
-  </p>
+ intro:[
+  "The origins of dragonborn are the subject of many legends. One tradition claims that their ancestors hatched from eggs cursed by the Elder Evils, ancient draconic entities whose existence is shrouded in mystery and terror. Another holds that the first dragonborn were created by primordial dragons, the earliest and most powerful of their kind, who wished to populate the world with people bearing their likeness. Whatever their true origin, dragonborn have since established communities throughout Ossyra, far beyond the lands where dragons are most numerous.",
 
-  <p>
-    Dragonborn resemble wingless, bipedal dragons, with scaled bodies, bright
-    eyes, thick builds, and horns adorning their heads. Their coloration,
-    scales, horns, and other physical features vary according to their
-    draconic ancestry, reflecting the diversity of dragons found throughout
-    the world.
-  </p>
+  "Dragonborn resemble wingless, bipedal dragons, with scaled bodies, bright eyes, thick builds, and horns adorning their heads. Their coloration, scales, horns, and other physical features vary according to their draconic ancestry, reflecting the remarkable diversity of dragons found across Ossyra."
+ ],
 
-  <h3>Dragonborn Traits</h3>
+ stats:[
+  ["Creature Type","Humanoid"],
+  ["Size","Medium (about 5–7 feet tall)"],
+  ["Speed","30 feet"]
+ ],
 
-  <p>
-    As a Dragonborn, you have these special traits.
-  </p>
+ features:[
+  {
+   name:"Draconic Ancestry",
+   html:
+    `<p>Your lineage traces back to a draconic progenitor. Choose the kind of dragon associated with your ancestry from the Draconic Ancestors table. Your choice determines the damage type of your Breath Weapon and Damage Resistance traits, as well as certain aspects of your appearance.</p>
 
-  <div class="trait">
-    <strong>Creature Type.</strong> Humanoid.
-  </div>
-
-  <div class="trait">
-    <strong>Size.</strong> Medium (about 5–7 feet tall).
-  </div>
-
-  <div class="trait">
-    <strong>Speed.</strong> 30 feet.
-  </div>
-
-  <div class="trait">
-    <strong>Draconic Ancestry.</strong>
-    Your lineage traces back to a draconic progenitor. Choose the kind of
-    dragon associated with your ancestry from the Draconic Ancestors table.
-    Your choice determines the damage type of your Breath Weapon and Damage
-    Resistance traits, as well as certain aspects of your appearance.
-
-    <table class="rules-table">
+    <div class="tw">
+     <table>
       <thead>
-        <tr>
-          <th>Dragon</th>
-          <th>Damage Type</th>
-        </tr>
+       <tr>
+        <th>Dragon</th>
+        <th>Damage Type</th>
+       </tr>
       </thead>
       <tbody>
-        <tr><td>Black</td><td>Acid</td></tr>
-        <tr><td>Blue</td><td>Lightning</td></tr>
-        <tr><td>Brass</td><td>Fire</td></tr>
-        <tr><td>Bronze</td><td>Lightning</td></tr>
-        <tr><td>Copper</td><td>Acid</td></tr>
-        <tr><td>Gold</td><td>Fire</td></tr>
-        <tr><td>Green</td><td>Poison</td></tr>
-        <tr><td>Red</td><td>Fire</td></tr>
-        <tr><td>Silver</td><td>Cold</td></tr>
-        <tr><td>White</td><td>Cold</td></tr>
+       <tr><td>Black</td><td>Acid</td></tr>
+       <tr><td>Blue</td><td>Lightning</td></tr>
+       <tr><td>Brass</td><td>Fire</td></tr>
+       <tr><td>Bronze</td><td>Lightning</td></tr>
+       <tr><td>Copper</td><td>Acid</td></tr>
+       <tr><td>Gold</td><td>Fire</td></tr>
+       <tr><td>Green</td><td>Poison</td></tr>
+       <tr><td>Red</td><td>Fire</td></tr>
+       <tr><td>Silver</td><td>Cold</td></tr>
+       <tr><td>White</td><td>Cold</td></tr>
       </tbody>
-    </table>
-  </div>
+     </table>
+    </div>`
+  },
 
-  <div class="trait">
-    <strong>Breath Weapon.</strong>
-    When you take the Attack action on your turn, you can replace one of your
-    attacks with an exhalation of magical energy in either a 15-foot Cone or
-    a 30-foot-long, 5-foot-wide Line. Each creature in that area must make a
-    Dexterity saving throw (DC 8 plus your Constitution modifier and
-    Proficiency Bonus). On a failed save, a creature takes 1d10 damage of the
-    type determined by your Draconic Ancestry. On a successful save, it takes
-    half as much damage.
+  {
+   name:"Breath Weapon",
+   html:
+    `<p>When you take the Attack action on your turn, you can replace one of your attacks with an exhalation of magical energy in either a 15-foot Cone or a 30-foot-long, 5-foot-wide Line. Each creature in that area must make a Dexterity saving throw (DC 8 plus your Constitution modifier and Proficiency Bonus). On a failed save, a creature takes 1d10 damage of the type determined by your Draconic Ancestry. On a successful save, it takes half as much damage.</p>
 
-    <p>
-      The damage increases to 2d10 at character level 5, 3d10 at character
-      level 11, and 4d10 at character level 17.
-    </p>
+    <p>The damage increases to 2d10 at character level 5, 3d10 at character level 11, and 4d10 at character level 17.</p>
 
-    <p>
-      You can use this Breath Weapon a number of times equal to your
-      Proficiency Bonus, and you regain all expended uses when you finish a
-      Long Rest.
-    </p>
-  </div>
+    <p>You can use this Breath Weapon a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.</p>`
+  },
 
-  <div class="trait">
-    <strong>Damage Resistance.</strong>
-    You have Resistance to the damage type determined by your Draconic
-    Ancestry.
-  </div>
+  {
+   name:"Damage Resistance",
+   html:"<p>You have Resistance to the damage type determined by your Draconic Ancestry.</p>"
+  },
 
-  <div class="trait">
-    <strong>Darkvision.</strong>
-    You have Darkvision with a range of 60 feet.
-  </div>
+  {
+   name:"Darkvision",
+   html:"<p>You have Darkvision with a range of 60 feet.</p>"
+  },
 
-  <div class="trait">
-    <strong>Draconic Flight.</strong>
-    When you reach character level 5, you can channel your draconic magic to
-    manifest spectral wings. As a Bonus Action, you gain a Fly Speed equal
-    to your Speed for 10 minutes. The wings resemble the magical energy
-    associated with your Breath Weapon.
+  {
+   name:"Draconic Flight",
+   html:
+    `<p>When you reach character level 5, you can channel your draconic magic to manifest spectral wings. As a Bonus Action, you gain a Fly Speed equal to your Speed for 10 minutes. The wings resemble the magical energy associated with your Breath Weapon.</p>
 
-    <p>
-      The wings disappear early if you retract them (no action required) or
-      if you have the Incapacitated condition. Once you use this trait, you
-      can't use it again until you finish a Long Rest.
-    </p>
-  </div>
-
-</section>
+    <p>The wings disappear early if you retract them (no action required) or if you have the Incapacitated condition. Once you use this trait, you can't use it again until you finish a Long Rest.</p>`
+  }
+ ]
+};
