@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiefling | Charisma20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../detail.css">
+</head>
+<body>
+<script src="/charisma20/charisma20-header.js" data-title="Tiefling"></script>
+<div id="app"></div>
+
+<script>
+window.C20_PAGE=
+{
+ kind:"species",
+ slug:"tiefling",
+ name:"Tiefling",
+ color:"#a65b79",
+ source:"Player’s Handbook (2024)",
+
+ intro:[
+  "Tieflings are either born in otherworldly realms or have fiendish ancestors who originated there. A tiefling is linked by blood to a Devil, a Daemon, or some other Fiend. This connection to the fiendish realms is the tiefling’s fiendish legacy, which comes with the promise of power.",
+
+  "A tiefling's fiendish legacy may be Abyssal, Chthonic, or Infernal, depending on the origin of their fiendish ancestry. The Abyssal legacy is connected to the Abyss, the Chthonic to fiends dwelling in the Shadowplane, and the Infernal to Gahamman, the realm of Devils."
+ ],
+
+ stats:[
+  ["Creature Type","Humanoid"],
+  ["Size","Medium (about 4–7 feet tall) or Small (about 3–4 feet tall), chosen when you select this species"],
+  ["Speed","30 feet"]
+ ],
+
+ features:[
+  {
+   name:"Darkvision",
+   html:"<p>You have Darkvision with a range of 60 feet.</p>"
+  },
+
+  {
+   name:"Fiendish Legacy",
+   html:
+    `<p>You are the recipient of a legacy that grants you supernatural abilities. Choose a legacy from the Fiendish Legacies table. You gain the level 1 benefit of the chosen legacy.</p>
+
+     <p>When you reach character levels 3 and 5, you learn a higher-level spell, as shown on the table. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have of the appropriate level.</p>
+
+     <p>Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the legacy).</p>
+
+     <div class="tw"><table>
+      <thead>
+       <tr>
+        <th>Legacy</th>
+        <th>Level 1</th>
+        <th>Level 3</th>
+        <th>Level 5</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td><b>Abyssal</b></td>
+        <td>You have Resistance to Poison damage. You also know the <i>Poison Spray</i> cantrip.</td>
+        <td><i>Ray of Sickness</i></td>
+        <td><i>Hold Person</i></td>
+       </tr>
+
+       <tr>
+        <td><b>Chthonic</b></td>
+        <td>You have Resistance to Necrotic damage. You also know the <i>Chill Touch</i> cantrip.</td>
+        <td><i>False Life</i></td>
+        <td><i>Ray of Enfeeblement</i></td>
+       </tr>
+
+       <tr>
+        <td><b>Infernal</b></td>
+        <td>You have Resistance to Fire damage. You also know the <i>Fire Bolt</i> cantrip.</td>
+        <td><i>Hellish Rebuke</i></td>
+        <td><i>Darkness</i></td>
+       </tr>
+      </tbody>
+     </table></div>`
+  },
+
+  {
+   name:"Otherworldly Presence",
+   html:"<p>You know the <i>Thaumaturgy</i> cantrip. When you cast it with this trait, the spell uses the same spellcasting ability you use for your Fiendish Legacy Trait.</p>"
+  }
+ ]
+};
+</script>
+
+<script src="../detail.js"></script>
+</body>
+</html>
