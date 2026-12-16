@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rogue | Charisma20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../detail.css">
+</head>
+<body>
+<script src="/charisma20/charisma20-header.js" data-title="Rogue"></script>
+<div id="app"></div>
+<script>
+window.C20_PAGE=
+{
+ "kind": "class",
+ "slug": "rogue",
+ "name": "Rogue",
+ "color": "#9b8580",
+ "source": "Player’s Handbook (2024)",
+ "intro": [
+  "Rogues rely on cunning, stealth, and their foes’ vulnerabilities to get the upper hand in any situation. They have a knack for finding the solution to just about any problem. A few even learn magical tricks to supplement their other abilities. Many Rogues focus on stealth and deception, while others refine skills that help them in a dungeon environment, such as climbing, finding and disarming traps, and opening locks.",
+  "In combat, Rogues prioritize subtle strikes over brute strength. They would rather make one precise strike than wear an opponent down with a barrage of blows.",
+  "Some Rogues began their careers as criminals, while others used their cunning to fight crime. Whatever a Rogue’s relation to the law, no common criminal or officer of the law can match the subtle brilliance of the greatest Rogues."
+ ],
+ "core": [
+  ["Primary Ability","Dexterity"],
+  ["Hit Point Die","D8 per Rogue level"],
+  ["Saving Throw Proficiencies","Dexterity and Intelligence"],
+  ["Skill Proficiencies","Choose 4: Acrobatics, Athletics, Deception, Insight, Intimidation, Investigation, Perception, Persuasion, Sleight of Hand, or Stealth"],
+  ["Weapon Proficiencies","Simple weapons and Martial weapons that have the Finesse or Light property"],
+  ["Tool Proficiencies","Thieves’ Tools"],
+  ["Armor Training","Light armor"],
+  ["Starting Equipment","Choose A or B: (A) Leather Armor, 2 Daggers, Shortsword, Shortbow, 20 Arrows, Quiver, Thieves’ Tools, Burglar’s Pack, and 8 GP; or (B) 100 GP"]
+ ],
+ "columns": [
+  ["Sneak Attack",["1d6","1d6","2d6","2d6","3d6","3d6","4d6","4d6","5d6","5d6","6d6","6d6","7d6","7d6","8d6","8d6","9d6","9d6","10d6","10d6"]]
+ ],
+
+ "features": [
+  [
+   1,
+   "Expertise",
+   "<p>You gain Expertise in two of your skill proficiencies of your choice.</p><p>At Rogue level 6, you gain Expertise in two more of your skill proficiencies of your choice.</p>"
+  ],
+  [
+   1,
+   "Sneak Attack",
+   "<p>You know how to strike subtly and exploit a foe’s distraction. Once per turn, you can deal an extra 1d6 damage to one creature you hit with an attack roll if you have Advantage on the roll and the attack uses a Finesse or a Ranged weapon. The extra damage’s type is the same as the weapon’s type.</p><p>You don’t need Advantage on the attack roll if at least one of your allies is within 5 feet of the target, the ally doesn’t have the Incapacitated condition, and you don’t have Disadvantage on the attack roll.</p><p>The extra damage increases as you gain Rogue levels, as shown in the Sneak Attack column of the Rogue Features table.</p>"
+  ],
+  [
+   1,
+   "Thieves’ Cant",
+   "<p>You picked up various languages in the communities where you plied your roguish talents. You know Thieves’ Cant and one other language of your choice.</p>"
+  ],
+  [
+   1,
+   "Weapon Mastery",
+   "<p>Your training with weapons allows you to use the mastery properties of two kinds of weapons of your choice with which you have proficiency, such as Daggers and Shortbows.</p><p>Whenever you finish a Long Rest, you can change the kinds of weapons you chose. For example, you could switch to using the mastery properties of Scimitars and Shortswords.</p>"
+  ],
+  [
+   2,
+   "Cunning Action",
+   "<p>Your quick thinking and agility allow you to move and act quickly. On your turn, you can take one of the following actions as a Bonus Action: Dash, Disengage, or Hide.</p>"
+  ],
+  [
+   3,
+   "Rogue Subclass",
+   "<p>You gain a Rogue subclass of your choice. A subclass is a specialization that grants you features at certain Rogue levels. For the rest of your career, you gain each of your subclass’s features that are of your Rogue level or lower.</p>"
+  ],
+  [
+   3,
+   "Steady Aim",
+   "<p>As a Bonus Action, you give yourself Advantage on your next attack roll on the current turn. You can use this feature only if you haven’t moved during this turn, and after you use it, your Speed is 0 until the end of the current turn.</p>"
+  ],
+  [
+   4,
+   "Ability Score Improvement",
+   "<p>You gain the Ability Score Improvement feat or another feat of your choice for which you qualify. You gain this feature again at Rogue levels 8, 10, 12, and 16.</p>"
+  ],
+  [
+   5,
+   "Cunning Strike",
+   "<p>You’ve developed cunning ways to use your Sneak Attack. When you deal Sneak Attack damage, you can add one of the following Cunning Strike effects. Each effect has a die cost, which is the number of Sneak Attack damage dice you must forgo to add the effect. You remove the die before rolling, and the effect occurs immediately after the attack’s damage is dealt. For example, if you add the Poison effect, remove 1d6 from the Sneak Attack’s damage before rolling.</p><p>If a Cunning Strike effect requires a saving throw, the DC equals 8 plus your Dexterity modifier and Proficiency Bonus.</p><p><b><i>Poison (Cost: 1d6).</i></b> You add a toxin to your strike, forcing the target to make a Constitution saving throw. On a failed save, the target has the Poisoned condition for 1 minute. At the end of each of its turns, the Poisoned target repeats the save, ending the effect on itself on a success.</p><p>To use this effect, you must have a Poisoner’s Kit on your person.</p><p><b><i>Trip (Cost: 1d6).</i></b> If the target is Large or smaller, it must succeed on a Dexterity saving throw or have the Prone condition.</p><p><b><i>Withdraw (Cost: 1d6).</i></b> Immediately after the attack, you move up to half your Speed without provoking Opportunity Attacks.</p>"
+  ],
+  [
+   5,
+   "Uncanny Dodge",
+   "<p>When an attacker that you can see hits you with an attack roll, you can take a Reaction to halve the attack’s damage against you (round down).</p>"
+  ],
+  [
+   6,
+   "Expertise",
+   "<p>You gain Expertise in two more of your skill proficiencies of your choice.</p>"
+  ],
+  [
+   7,
+   "Evasion",
+   "<p>You can nimbly dodge out of the way of certain dangers. When you’re subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw and only half damage if you fail. You can’t use this feature if you have the Incapacitated condition.</p>"
+  ],
+  [
+   7,
+   "Reliable Talent",
+   "<p>Whenever you make an ability check that uses one of your skill or tool proficiencies, you can treat a d20 roll of 9 or lower as a 10.</p>"
+  ],
+  [
+   11,
+   "Improved Cunning Strike",
+   "<p>You can use up to two Cunning Strike effects when you deal Sneak Attack damage, paying the die cost for each effect.</p>"
+  ],
+  [
+   14,
+   "Devious Strikes",
+   "<p>You’ve practiced new ways to use your Sneak Attack deviously. The following effects are now among your Cunning Strike options.</p><p><b><i>Daze (Cost: 2d6).</i></b> The target must succeed on a Constitution saving throw, or on its next turn, it can do only one of the following: move or take an action or a Bonus Action.</p><p><b><i>Knock Out (Cost: 6d6).</i></b> The target must succeed on a Constitution saving throw, or it has the Unconscious condition for 1 minute or until it takes any damage. The Unconscious target repeats the save at the end of each of its turns, ending the effect on itself on a success.</p><p><b><i>Obscure (Cost: 3d6).</i></b> The target must succeed on a Dexterity saving throw, or it has the Blinded condition until the end of its next turn.</p>"
+  ],
+  [
+   15,
+   "Slippery Mind",
+   "<p>Your cunning mind is exceptionally difficult to control. You gain proficiency in Wisdom and Charisma saving throws.</p>"
+  ],
+  [
+   18,
+   "Elusive",
+   "<p>You’re so evasive that attackers rarely gain the upper hand against you. No attack roll can have Advantage against you unless you have the Incapacitated condition.</p>"
+  ],
+  [
+   19,
+   "Epic Boon",
+   "<p>You gain an Epic Boon feat or another feat of your choice for which you qualify.</p>"
+  ],
+  [
+   20,
+   "Stroke of Luck",
+   "<p>You have a marvelous knack for succeeding when you need to. If you fail a D20 Test, you can turn the roll into a 20.</p><p>Once you use this feature, you can’t use it again until you finish a Short or Long Rest.</p>"
+  ]
+ ],
+
+ ],
+ "subclassTitle": "Rogue Subclasses",
+ "subclassIntro": "Rogues specialize in different techniques, from daring exploration and magical improvisation to calculated risks and extraordinary luck.",
+ "subclasses": [
+  {
+   "name": "Thief",
+   "label": "Player's Handbook (2024)",
+   "intro": [
+    "A mix of burglar, treasure hunter, and explorer, you are the epitome of an adventurer. In addition to improving your agility and stealth, you gain abilities useful for delving into ruins and getting maximum benefit from the magic items you find there."
+   ],
+   "features": [
+    [
+     3,
+     "Fast Hands",
+     "<p>As a Bonus Action, you can do one of the following.</p><p><b><i>Sleight of Hand.</i></b> Make a Dexterity (Sleight of Hand) check to pick a lock or disarm a trap with Thieves' Tools or to pick a pocket.</p><p><b><i>Use an Object.</i></b> Take the Utilize action, or take the Magic action to use a magic item that requires that action.</p>"
+    ],
+    [
+     3,
+     "Second-Story Work",
+     "<p>You've trained to get into especially hard-to-reach places, granting you these benefits.</p><p><b><i>Climber.</i></b> You gain a Climb Speed equal to your Speed.</p><p><b><i>Jumper.</i></b> You can determine your jump distance using your Dexterity rather than your Strength.</p>"
+    ],
+    [
+     9,
+     "Supreme Sneak",
+     "<p>You gain the following Cunning Strike option.</p><p><b><i>Stealth Attack (Cost: 1d6).</i></b> If you have the Hide action's Invisible condition, this attack doesn't end that condition on you if you end the turn behind Three-Quarters Cover or Total Cover.</p>"
+    ],
+    [
+     13,
+     "Use Magic Device",
+     "<p>You've learned how to maximize use of magic items, granting you the following benefits.</p><p><b><i>Attunement.</i></b> You can attune to up to four magic items at once.</p><p><b><i>Charges.</i></b> Whenever you use a magic item property that expends charges, roll 1d6. On a roll of 6, you use the property without expending the charges.</p><p><b><i>Scrolls.</i></b> You can use any Spell Scroll, using Intelligence as your spellcasting ability for the spell. If the spell is a cantrip or a level 1 spell, you can cast it reliably. If the scroll contains a higher-level spell, you must first succeed on an Intelligence (Arcana) check (DC 10 plus the spell's level). On a successful check, you cast the spell from the scroll. On a failed check, the scroll disintegrates.</p>"
+    ],
+    [
+     17,
+     "Thief's Reflexes",
+     "<p>You are adept at laying ambushes and quickly escaping danger. You can take two turns during the first round of any combat. You take your first turn at your normal Initiative and your second turn at your Initiative minus 10.</p>"
+    ]
+   ]
+  },
+  {
+   "name": "High Roller",
+   "label": "The World of Ossyra (2026)",
+   "intro": [
+    "Some rogues don't rely on skill alone—they trust their guts, guile, and the luck of the draw. Every attack, maneuver, and word is a gamble. High rollers treat life like a poker table, where success depends on daring plays."
+   ],
+   "features": [
+    [
+     3,
+     "Ante Up",
+     "<p>You gain your first tools of the trade: Stake Dice and your personal Deck of Odds.</p><p><b><i>Stake Dice.</i></b> You have a number of Stake Dice equal to 2 + your Charisma modifier (minimum of 1). These dice are d6s that you expend to use your High Roller features. You regain all expended Stake Dice when you finish a Long Rest.</p><p><b><i>Deck of Odds.</i></b> Your Deck of Odds consists of 13 suitless playing cards: one each numbered 2–10, plus a Jack, a Queen, a King, and an Ace.</p><p>When you expend a Stake Die to draw a card, roll the die and draw one card. You can draw only one card per Stake Die unless a feature states otherwise.</p><div class=\"tw\"><table><thead><tr><th>Card</th><th>Effect</th></tr></thead><tbody><tr><td>2–10</td><td>Add the card's number to an attack roll, ability check, or saving throw you make.</td></tr><tr><td>Jack</td><td>Attack rolls against you have Disadvantage until the start of your next turn.</td></tr><tr><td>Queen</td><td>Charm one creature within 30 feet of you until the start of your next turn. You can't attack that creature while it is Charmed in this way.</td></tr><tr><td>King</td><td>Your attack rolls score a Critical Hit on a roll of 18–20 until the start of your next turn. You also have Advantage on melee weapon attack rolls, but attack rolls against you have Advantage.</td></tr><tr><td>Ace</td><td>Your next attack automatically scores a Critical Hit and deals the maximum possible damage from your Sneak Attack.</td></tr></tbody></table></div>"
+    ],
+    [
+     3,
+     "Bluff",
+     "<p>You gain proficiency in Deception and Persuasion. If you already have proficiency in either skill, you gain Expertise in that skill instead.</p>"
+    ],
+    [
+     3,
+     "Double or Nothing",
+     "<p>When you deal Sneak Attack damage, you can expend 1 Stake Die before rolling the damage.</p><p>If the Stake Die rolls an even number, you deal double your Sneak Attack damage. On an odd number, you deal no Sneak Attack damage.</p><p>You can't expend a Stake Die to draw a card and use this feature on the same turn.</p>"
+    ],
+    [
+     9,
+     "All In",
+     "<p>When you draw a card using a Stake Die, you can expend 1 additional Stake Die to draw another card. You must use the original card; you can't replace it with the new card. If one card is a number card and the other is a face card, you can use both. Otherwise, discard the new card without applying its effect.</p>"
+    ],
+    [
+     13,
+     "High Stakes",
+     "<p>When you use All In, you can expend 2 Stake Dice instead of 1 to draw 3 additional cards. You must still use the original card and can't replace it with any of the additional cards.</p><p>Choose one additional card of a different type from the original card (number or face) to use, and discard the other two without effect. If all three additional cards are the same type as the original card, discard all three without applying their effects. You still expend the Stake Dice used for this feature.</p>"
+    ],
+    [
+     17,
+     "The House Always Wins",
+     "<p>When you roll Initiative or reduce a creature to 0 Hit Points, you can activate The House Always Wins for 1 minute. Once you use this feature, you can't use it again until you finish a Long Rest.</p><p>For the duration, or until you draw an Ace, you can draw up to 3 cards per turn without expending additional Stake Dice.</p><p>When you roll a 6 on any d6 roll, you may roll another one.</p><p>You choose the order in which to apply the cards' effects.</p><p>If you draw an Ace, you must apply its effect last and this feature ends after you resolve your action.</p><p>While this feature is active, All In and High Stakes are disabled.</p>"
+    ]
+   ]
+  }
+ ]
+};
+</script>
+<script src="../detail.js"></script>
+</body>
+</html>
