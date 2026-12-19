@@ -18,6 +18,8 @@
       { label: "Facebook", href: "https://www.facebook.com/charisma20dnd" }
     ]},
     { label: "Other Tools", children: [
+      { label: "Ossyra Loot Generator", href: "https://yume-interactive.site/charisma20/dungeons-and-dragons/tools/loot-generator.html" },
+      { label: "Ossyra Monster Hunting Yield Generator", href: "https://yume-interactive.site/charisma20/dungeons-and-dragons/tools/monster-hunting-yield.html" },
       { label: "GMM Character Generator", href: "https://yume-interactive.site/charisma20/gmm/character-generator.html" },
       { label: "GMM Campaign Tracker", href: "https://yume-interactive.site/charisma20/gmm/campaign-tracker.html" },
     ]},
