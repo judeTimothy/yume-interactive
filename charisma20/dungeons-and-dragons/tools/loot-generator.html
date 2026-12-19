@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loot Generator | Charisma20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12100f;--panel:#1d1a19;--panel2:#262221;--line:#3a3331;--ink:#ece6df;--mute:#9b918a;--red:#c53131;--gold:#d8a94a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -160px,#2a1614,var(--bg));color:var(--ink);font:400 16px/1.5 'Roboto Condensed',system-ui,sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0);overflow-x:hidden}
+h1,h2{font-family:'Cinzel',Georgia,serif;margin:0;letter-spacing:.04em;font-weight:800}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.crumbs{padding:18px 0 0;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
+.crumbs a:hover{color:var(--gold)}.crumbs span{margin:0 8px;opacity:.5}
+.title{padding:10px 0 22px}.title h1{font-size:clamp(2rem,6vw,3.2rem)}.title p{margin:6px 0 0;color:var(--mute)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:18px;overflow:hidden}
+.ph{padding:14px 18px;background:var(--panel2);border-bottom:1px solid var(--line);font:800 1rem 'Cinzel',serif;letter-spacing:.06em;color:var(--gold);text-transform:uppercase;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ph small{font:400 .85rem 'Roboto Condensed',sans-serif;letter-spacing:0;color:var(--mute);text-transform:none}
+.pb{padding:18px}
+.modes{display:flex;gap:6px;margin-bottom:16px}
+.modes button{font:700 .78rem 'Roboto Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:7px 16px;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--ink);color:#12100f;border-color:var(--ink)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+label{display:block;font:700 .72rem 'Roboto Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+input,select{width:100%;background:#0f0d0d;border:1px solid var(--line);border-bottom:2px solid var(--red);border-radius:6px;color:var(--ink);padding:11px 12px;font:inherit;font-size:1rem}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+.roll{display:grid;grid-template-columns:1fr 92px;gap:8px}
+.wide{grid-column:1/-1}
+.note{color:var(--mute);font-size:.85rem;margin:12px 0 0}
+.msg{color:#f2a0a0;min-height:1.4em;margin:12px 0 0;font-size:.95rem}
+.sum{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:3px 12px;font:700 .75rem 'Roboto Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.chip b{color:var(--ink)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:middle}
+th{background:var(--panel2);color:var(--gold);font:700 .78rem 'Roboto Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+tbody tr.has{cursor:help}
+tbody tr.has:hover td,tbody tr.has:focus td{background:rgba(216,169,74,.09)}
+tbody tr:focus{outline:none}
+.rb{display:inline-block;font:700 .68rem 'Roboto Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;padding:2px 9px;border-radius:4px;background:var(--rc)}
+.info{display:inline-block;margin-left:6px;width:15px;height:15px;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font:700 .68rem/13px 'Roboto Condensed',sans-serif;text-align:center}
+tfoot td{font-weight:700;background:var(--panel2)}
+.empty{color:var(--mute);padding:26px 0;text-align:center}
+.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{font:700 .8rem 'Roboto Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--red);border:1px solid var(--red);color:#fff;border-radius:4px;padding:10px 18px;cursor:pointer}
+.btn.ghost{background:transparent;border-color:var(--gold);color:var(--gold)}
+#tip{position:fixed;z-index:60;display:none;max-width:320px;background:var(--panel);border:1px solid var(--gold);border-radius:8px;padding:12px 14px;box-shadow:0 12px 28px rgba(0,0,0,.6);pointer-events:none}
+#tip h4{margin:0 0 2px;font:800 1rem 'Cinzel',serif;letter-spacing:.04em}
+#tip .tk{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+#tip .ts{font-size:.92rem;color:#d8d0c8}
+footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem}
+</style>
+</head>
+<body>
+<script src="/charisma20/charisma20-header.js" data-title="Loot Generator"></script>
+<script src="loot-data.js"></script>
+
+<main class="wrap">
+  <div class="crumbs"><a href="/charisma20/charisma20-home.html">Home</a><span>/</span>Tools<span>/</span>Loot Generator</div>
+  <div class="title"><h1>Loot Generator</h1><p>Pick a creature, type the number your player rolled, and read out the haul.</p></div>
+
+  <div class="panel">
+    <div class="ph">Creature &amp; roll</div>
+    <div class="pb">
+      <div class="modes" role="group" aria-label="Creature source">
+        <button type="button" id="mList" aria-pressed="true">From the list</button>
+        <button type="button" id="mCustom" aria-pressed="false">Custom creature</button>
+      </div>
+      <div class="grid">
+        <div id="listBox" class="wide"><label for="cname">Creature</label>
+          <input id="cname" list="clist" placeholder="Start typing a name…" autocomplete="off"><datalist id="clist"></datalist></div>
+        <div id="customBox" class="wide" hidden><div class="grid">
+          <div><label for="ctype">Creature type</label><select id="ctype"></select></div>
+          <div><label for="ccr">Challenge rating</label><select id="ccr"></select></div></div></div>
+        <div><label for="count">Number of creatures</label><input id="count" type="number" min="1" max="50" value="1" inputmode="numeric"></div>
+        <div><label for="roll">Number rolled</label>
+          <div class="roll"><input id="roll" type="number" min="1" inputmode="numeric" placeholder="e.g. 73">
+          <select id="die" aria-label="Die"><option value="100">d100</option><option value="20">d20</option><option value="12">d12</option><option value="10">d10</option><option value="8">d8</option><option value="6">d6</option></select></div></div>
+      </div>
+      <div class="msg" id="msg" role="status"></div>
+      <p class="note">A low roll gives the low end of the coin ranges and the common drops. A high roll gives the high end and unlocks the rarer ones. The same creature and roll always give the same loot.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="ph">Loot <small id="what"></small></div>
+    <div class="pb">
+      <div class="sum" id="sum"></div>
+      <div class="tw"><table id="tbl" hidden>
+        <thead><tr><th>Rarity</th><th>Item</th><th class="n">Value (gp)</th><th class="n">Qty</th><th class="n">Total (gp)</th></tr></thead>
+        <tbody id="rows"></tbody><tfoot id="foot"></tfoot></table></div>
+      <div class="empty" id="empty">Choose a creature and enter a roll.</div>
+      <div class="actions" id="actions" hidden><button class="btn ghost" id="copy" type="button">Copy as text</button></div>
+    </div>
+  </div>
+</main>
+<footer>Charisma20</footer>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const D=C20_LOOT, esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COIN={cp:{n:"Copper Pieces",v:.01},sp:{n:"Silver Pieces",v:.1},gp:{n:"Gold Pieces",v:1},pp:{n:"Platinum Pieces",v:10}};
+const crNum=v=>{if(typeof v==="number")return v;const m=String(v).match(/^(\d+)\s*\/\s*(\d+)$/);return m?m[1]/m[2]:parseFloat(v)};
+const crLabel=v=>typeof v==="number"?String(v):String(v);
+const fmt=n=>(Math.round(n*100)/100).toLocaleString(undefined,{maximumFractionDigits:2});
+const lerp=(a,b,t)=>a+(b-a)*t;
+let mode="list";
+
+// ---- controls ----
+$("#clist").innerHTML=[...D.creatures].sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${esc(c.name)}">${esc(c.type)}, CR ${esc(crLabel(c.cr))}</option>`).join("");
+$("#ctype").innerHTML=Object.keys(D.types).filter(t=>t!=="Default").map(t=>`<option>${esc(t)}</option>`).join("")+'<option value="Default">Other</option>';
+$("#ccr").innerHTML=["0","1/8","1/4","1/2",...Array.from({length:30},(_,i)=>String(i+1))].map(c=>`<option value="${c}">${c}</option>`).join("");
+$("#ccr").value="1";
+function setMode(m){mode=m;$("#mList").setAttribute("aria-pressed",m==="list");$("#mCustom").setAttribute("aria-pressed",m==="custom");
+  $("#listBox").hidden=m!=="list";$("#customBox").hidden=m!=="custom";run()}
+$("#mList").onclick=()=>setMode("list");$("#mCustom").onclick=()=>setMode("custom");
+["cname","ctype","ccr","count","roll","die"].forEach(id=>{$("#"+id).addEventListener("input",run);$("#"+id).addEventListener("change",run)});
+
+function creature(){
+  if(mode==="list"){const n=$("#cname").value.trim().toLowerCase();if(!n)return null;
+    const c=D.creatures.find(x=>x.name.toLowerCase()===n);if(!c)return {err:"That creature isn't in the list. Pick one from the suggestions, or use Custom creature."};return c}
+  return {name:"Custom "+$("#ctype").value,type:$("#ctype").value,cr:$("#ccr").value};
+}
+
+// ---- the generator ----
+function generate(c,count,r100){
+  const cr=crNum(c.cr),tier=D.tiers.find(t=>cr<=t.maxCR)||D.tiers[D.tiers.length-1];
+  const prof=D.types[c.type]||D.types.Default,t=(r100-1)/99,mult=tier.mult*(c.coinMult??1)*count,out={};
+  const add=(id,line)=>{out[id]=out[id]||{...line,qty:0};out[id].qty+=line.qty};
+  for(const k of ["pp","gp","sp","cp"]){const rg=(prof.coin||{})[k];if(!rg)continue;
+    const q=Math.round(lerp(rg[0],rg[1],t)*mult);if(q>0)add("coin-"+k,{rarity:"Currency",name:COIN[k].n,value:COIN[k].v,qty:q,coin:true})}
+  for(const d of [...(prof.drops||[]),...(c.extra||[])]){
+    if(r100<d.from||r100>d.to)continue;if(d.minCR!=null&&cr<d.minCR)continue;if(d.maxCR!=null&&cr>d.maxCR)continue;
+    const it=D.items[d.item];if(!it)continue;
+    const qq=Array.isArray(d.qty)?d.qty:[d.qty??1,d.qty??1],bt=d.to>d.from?(r100-d.from)/(d.to-d.from):1;
+    const q=Math.max(1,Math.round(lerp(qq[0],qq[1],bt)*(d.unique?1:count)));
+    add(d.item,{rarity:it.rarity,name:it.name,value:it.value,qty:q,id:d.item})}
+  const order=r=>(D.rarities[r]||{order:99}).order;
+  return {tier,lines:Object.values(out).sort((a,b)=>order(a.rarity)-order(b.rarity)||a.name.localeCompare(b.name))};
+}
+
+let last=null;
+function run(){
+  const msg=$("#msg");msg.textContent="";
+  const c=creature(),count=Math.max(1,Math.min(50,parseInt($("#count").value)||1)),sides=parseInt($("#die").value),rv=$("#roll").value.trim();
+  const show=(on)=>{$("#tbl").hidden=!on;$("#empty").hidden=on;$("#actions").hidden=!on;if(!on){$("#sum").innerHTML="";$("#what").textContent="";last=null}};
+  if(c&&c.err){msg.textContent=c.err;return show(false)}
+  if(!c){$("#empty").textContent="Choose a creature and enter a roll.";return show(false)}
+  if(rv===""){$("#empty").textContent="Enter the number that was rolled.";return show(false)}
+  const r=Number(rv);
+  if(!Number.isInteger(r)||r<1||r>sides){msg.textContent=`The roll has to be a whole number from 1 to ${sides}.`;return show(false)}
+  const r100=sides===100?r:Math.round(1+(r-1)*99/(sides-1));
+  const g=generate(c,count,r100);last={c,count,r,sides,g};
+  const rows=g.lines.map(l=>{const it=l.coin?null:D.items[l.id],has=it&&it.stat,rc=(D.rarities[l.rarity]||{}).color||"#888";
+    return `<tr${has?` class="has" tabindex="0" data-id="${esc(l.id)}"`:""}><td><span class="rb" style="--rc:${rc}">${esc(l.rarity)}</span></td><td>${esc(l.name)}${has?'<span class="info" aria-hidden="true">i</span>':""}${it&&it.kind&&!has?`<small style="color:var(--mute)"> · ${esc(it.kind)}</small>`:""}</td><td class="n">${fmt(l.value)}</td><td class="n">${l.qty.toLocaleString()}</td><td class="n">${fmt(l.value*l.qty)}</td></tr>`}).join("");
+  const total=g.lines.reduce((s,l)=>s+l.value*l.qty,0);
+  $("#rows").innerHTML=rows||`<tr><td colspan="5" class="empty">Nothing worth taking.</td></tr>`;
+  $("#foot").innerHTML=`<tr><td colspan="4">Total value</td><td class="n">${fmt(total)} gp</td></tr>`;
+  $("#what").textContent=`${count>1?count+" × ":""}${c.name} · CR ${crLabel(c.cr)} · roll ${r}${sides!==100?` on a d${sides}`:""}`;
+  $("#sum").innerHTML=`<span class="chip"><b>${esc(g.tier.name)}</b></span><span class="chip">Type <b>${esc(c.type)}</b></span><span class="chip">Score <b>${r100}</b>/100</span>`;
+  show(true);
+}
+
+// ---- hover / tap / focus: item stat block ----
+const tip=$("#tip");let pinned=null;
+function showTip(tr,x,y){const it=D.items[tr.dataset.id];if(!it||!it.stat)return;
+  tip.innerHTML=`<h4>${esc(it.name)}</h4><div class="tk">${esc([it.rarity,it.kind].filter(Boolean).join(" · "))}</div><div class="ts">${it.stat}</div>`;
+  tip.style.display="block";const w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(8,Math.min(x+16,innerWidth-w-8))+"px";tip.style.top=Math.max(8,Math.min(y+16,innerHeight-h-8))+"px"}
+const hide=()=>{tip.style.display="none";pinned=null};
+$("#rows").addEventListener("mousemove",e=>{const tr=e.target.closest("tr.has");if(tr)showTip(tr,e.clientX,e.clientY);else if(!pinned)hide()});
+$("#rows").addEventListener("mouseleave",()=>{if(!pinned)hide()});
+$("#rows").addEventListener("focusin",e=>{const tr=e.target.closest("tr.has");if(tr){const b=tr.getBoundingClientRect();showTip(tr,b.left+40,b.bottom-10)}});
+$("#rows").addEventListener("focusout",()=>{if(!pinned)hide()});
+$("#rows").addEventListener("click",e=>{const tr=e.target.closest("tr.has");if(!tr){hide();return}
+  if(pinned===tr){hide();return}pinned=tr;const b=tr.getBoundingClientRect();showTip(tr,Math.min(e.clientX,b.right-40),b.bottom-10)});
+document.addEventListener("click",e=>{if(!e.target.closest("#rows"))hide()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
+
+// ---- copy as text ----
+$("#copy").onclick=async()=>{if(!last)return;const {c,count,r,sides,g}=last;
+  const lines=g.lines.map(l=>`${l.rarity}: ${l.name} x${l.qty} (${fmt(l.value)} gp each)`);
+  const total=g.lines.reduce((s,l)=>s+l.value*l.qty,0);
+  const text=`${count>1?count+" x ":""}${c.name} (CR ${crLabel(c.cr)}), roll ${r}${sides!==100?" on a d"+sides:""}\n${lines.join("\n")}\nTotal: ${fmt(total)} gp`;
+  try{await navigator.clipboard.writeText(text);$("#copy").textContent="Copied"}catch(e){$("#copy").textContent="Copy failed"}
+  setTimeout(()=>$("#copy").textContent="Copy as text",1400)};
+run();
+</script>
+</body>
+</html>
