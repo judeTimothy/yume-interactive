@@ -5,7 +5,7 @@
    Images:   images/spotlight/<campaign id>/<img>  (flat renders, PNG with transparent background looks best)
              or give a full URL / path starting with "/" or "http" to use it as is. */
 const C20_SPOTLIGHT = [
-   { id:"campaign-two", title:"Beyond Journey's End", tag:"The World of Ossyra", status:"Current",
+   { id:"campaign-two", title:"Friendly Fire", tag:"Beyond Journey's End (2026)", status:"Current",
     players:[
       { character:"Azarea Scarletshade", player:"Dale", cls:"Cleric", species:"Elf", origin:"Forgotten Realms", img:"/charisma20/dungeons-and-dragons/images/players/azarea.png",
        focus:"100% 0%", scale:1.75, cardFocus:"120% 120%", cardScale:2, 
@@ -14,7 +14,7 @@ const C20_SPOTLIGHT = [
        focus:"100% 0%", scale:1.75, cardFocus:"120% 120%", cardScale:2, 
        blurb:"A hot-headed tiefling barbarian that isn't afraid of a good time.", color:"#ff0000" },
     ]},  
-   { id:"campaign-one", title:"Eternal Night", tag:"Heroes of Faerun", status:"Concluded",
+   { id:"campaign-one", title:"Arrow Heads", tag:"Eternal Night", status:"Concluded",
     players:[
       { character:"Azarea Scarletshade", player:"Dale", cls:"Cleric", species:"Elf", origin:"Forgotten Realms", img:"/charisma20/dungeons-and-dragons/images/players/azarea.png",
        focus:"100% 0%", scale:1.75, cardFocus:"120% 120%", cardScale:2, 
