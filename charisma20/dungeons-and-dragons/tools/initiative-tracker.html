@@ -5,20 +5,36 @@
 <style>
 :root{--bg:#12100f;--panel:#1d1a19;--line:#3a3331;--ink:#ece6df;--mute:#9b918a;--red:#c53131;--gold:#d8a94a;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 'Roboto Condensed',sans-serif}
-main{max-width:900px;margin:0 auto;padding:14px;display:grid;gap:12px}
-h2{font:800 1rem 'Cinzel',serif;color:var(--gold);margin:0}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;display:grid;gap:10px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
-label{display:grid;font-size:.75rem;color:var(--mute);gap:2px}
-input,select{background:#0f0d0d;color:var(--ink);border:1px solid var(--line);border-bottom:2px solid var(--red);border-radius:3px;padding:7px;font:inherit;width:100%;min-width:0}
-input.n{width:68px}.grow{flex:1;min-width:160px}
-button{background:var(--red);border:1px solid var(--red);color:var(--ink);border-radius:4px;padding:8px 12px;font:700 .9rem 'Roboto Condensed',sans-serif;cursor:pointer}
-button.g{background:none;border-color:var(--line);color:var(--mute)}
-.row{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:8px}
-.row.pc{border-left-color:var(--gold)}.row.foe{border-left-color:var(--red)}
-.row.turn{outline:2px solid var(--gold);background:#2a2216}.row.down{opacity:.5}
-.top{display:flex;gap:10px;align-items:center}.tot{font:800 1.8rem 'Cinzel',serif;min-width:52px;text-align:center}
-.top input{font-weight:700;flex:1}.muted{color:var(--mute);font-size:.8rem}#err{color:var(--gold)}summary{cursor:pointer;font:800 1rem 'Cinzel',serif;color:var(--gold)}details[open] summary{margin-bottom:10px}details.box{display:block}details>*+*{margin-top:10px}
+.box{}h2{font:800 1rem 'Cinzel',serif;color:var(--gold);margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:end}label{display:grid;font-size:.75rem;color:var(--mute);gap:2px}
+input{background:#0f0d0d;color:var(--ink);border:1px solid var(--line);border-bottom:2px solid var(--red);border-radius:3px;padding:7px;font:inherit;width:100%;min-width:0}
+button{background:var(--red);border:1px solid var(--red);color:var(--ink);border-radius:4px;padding:8px 12px;font:700 .9rem 'Roboto Condensed',sans-serif;cursor:pointer}button.g{background:none;border-color:var(--line);color:var(--mute)}
+.row{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px;padding:10px;display:grid}.row.pc{border-left-color:var(--gold)}.row.foe{border-left-color:var(--red)}
+.row.turn{outline:2px solid var(--gold);background:#2a2216}.row.down{opacity:.55}.tot{font:800 1.8rem 'Cinzel',serif;text-align:center}.muted{color:var(--mute);font-size:.8rem}#err{color:var(--gold)}
+#app{display:grid;gap:12px;padding:12px;max-width:1500px;margin:0 auto;grid-template-columns:44px minmax(0,1fr) 44px;align-items:start}
+#app.lo{grid-template-columns:300px minmax(0,1fr) 44px}#app.ro{grid-template-columns:44px minmax(0,1fr) 280px}#app.lo.ro{grid-template-columns:300px minmax(0,1fr) 280px}
+#app>.sc{grid-column:1/-1}
+aside{position:sticky;top:8px;max-height:calc(100dvh - 16px);overflow:auto}
+.tab{writing-mode:vertical-rl;width:44px;padding:16px 8px}
+.body{display:none;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px}
+.lo #L .body,.ro #R .body{display:grid}.lo #L .tab,.ro #R .tab{display:none}
+#M,#stats,#extras{display:grid;gap:10px;min-width:0}
+.head,.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}.top h2{margin-right:auto;font-size:1.5rem}
+summary{cursor:pointer;font:800 1rem 'Cinzel',serif;color:var(--gold);padding:4px 0}
+.sc{display:grid;gap:8px;border:1px solid var(--line);border-radius:6px;padding:10px;margin-top:8px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.wide{grid-column:2/-1}
+.row{grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:12px}
+.tot small{display:block;font:400 .7rem 'Roboto Condensed',sans-serif;color:var(--mute)}
+.info{display:grid;gap:5px}.name{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:1.1rem}
+em{font-style:normal;font-size:.75rem;background:var(--gold);color:#000;border-radius:3px;padding:1px 6px}
+.hp{position:relative;height:22px;background:#0f0d0d;border-radius:4px;overflow:hidden}.hp i{position:absolute;inset:0 auto 0 0;transition:width .3s}
+.hp span{position:relative;display:block;text-align:center;font-weight:700;font-size:.85rem;line-height:22px;text-shadow:0 1px 3px #000}
+.note{color:var(--gold);font-size:.85rem}.act{display:flex;gap:6px}.act input{width:100px}
+button.heal{background:#3f7d4b;border-color:#3f7d4b}button:disabled{opacity:.4;cursor:default}
+@media(max-width:899px){#app,#app.lo,#app.ro,#app.lo.ro{grid-template-columns:minmax(0,1fr);padding-bottom:70px}
+ aside{position:fixed;z-index:5;top:auto;bottom:8px;max-height:80dvh}#L{left:8px}#R{right:8px}.tab{writing-mode:horizontal-tb;width:auto;padding:12px 20px}
+ .lo #L,.ro #R{left:8px;right:8px}.row{grid-template-columns:48px minmax(0,1fr)}.act{grid-column:1/-1}.act input{flex:1}}
 </style></head><body>
 <script src="https://yume-interactive.site/charisma20/charisma20-header.js" data-title="Initiative Tracker"></script>
 <main id="app"></main>
@@ -36,7 +52,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const KEY="c20-initiative",d20=()=>1+Math.floor(Math.random()*20),uid=()=>Math.random().toString(36).slice(2,10);
 let S={list:[],out:[],turn:null,round:1,tac:true};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY))}}catch{}
-let tray=false,party=null,data={stats:{},custom:{}},ready=false,err="",unsubs=[];
+let closed={},party=null,data={stats:{},custom:{}},ready=false,err="",unsubs=[];
 const ref=()=>doc(db,"initiativeData","dm");
 const store=patch=>setDoc(ref(),patch,{merge:true}).catch(e=>{err="Not saved: "+e.message;draw()});
 
@@ -50,119 +66,159 @@ const mod=c=>(+c.mod||0)+bonus(c);
 const total=c=>c.die===""?null:+c.die+mod(c);
 const order=()=>[...S.list].sort((a,b)=>(total(b)??-99)-(total(a)??-99)||mod(b)-mod(a));
 
-let sync=function(){
+function sync(){
  if(!party||!ready)return;
  S.list=S.list.filter(c=>!c.pid||party.some(p=>p.id===c.pid));
  for(const p of party){
   if(S.out.includes(p.id))continue;
   const st=data.stats[p.id]||{};
   let c=S.list.find(x=>x.pid===p.id);
-  if(!c){c={id:p.id,pid:p.id,die:"",hp:st.max??"",note:""};S.list.push(c)}
-  Object.assign(c,{name:p.name||"Unnamed",ac:st.ac??"",max:st.max??"",mod:st.mod??""});
+  if(!c){c={id:p.id,pid:p.id,die:"",hp:"",note:""};S.list.push(c)}
+  c.name=p.name||"Unnamed";
+  if(!c.dirty)Object.assign(c,{ac:st.ac??"",max:st.max??"",mod:st.mod??"",saved:!!data.stats[p.id]});
   if(c.hp==="")c.hp=c.max;
  }
 }
-function addFoe(name,ac,hp,m,n,note){
+function addFoe(name,ac,hp,m,n){
  for(let i=0;i<n;i++){
-  const same=S.list.filter(c=>c.base===name).length;
-  S.list.push({id:uid(),base:name,name:same||n>1?`${name} ${same+1}`:name,ac,max:hp,hp,mod:m,die:"",note});
+  let k=1,label=name;
+  if(n>1||S.list.some(c=>c.name===name)){while(S.list.some(c=>c.name===`${name} ${k}`))k++;label=`${name} ${k}`}
+  S.list.push({id:uid(),name:label,ac,max:hp,hp,mod:m,die:"",note:""});
  }
 }
 const creatures=()=>[...Object.values(data.custom).map(c=>[c.name,c.ac,c.hp,c.mod,"custom",""]),...SRD];
-const field=(c,f,l,cls="n")=>`<label>${l}<input class="${cls}" ${f==="note"?"":'type="number"'} data-k="${c.id}:${f}" value="${esc(c[f])}"></label>`;
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const narrow=matchMedia("(max-width:899px)").matches;
+let open={l:!narrow,r:false};
 
-function draw(){
+function shell(){
+ el.innerHTML=`<aside id="L"><button class="tab" data-a="tl">Stats</button><div class="body">
+   <div class="head"><h2>Edit stats</h2><button class="g" data-a="tl">Close</button></div><div id="stats"></div></div></aside>
+ <section id="M"></section>
+ <aside id="R"><button class="tab" data-a="tr">Add</button><div class="body">
+   <div class="head"><h2>Add to fight</h2><button class="g" data-a="tr">Close</button></div>
+   <label>Search SRD or your creatures<input id="s" list="dl" placeholder="e.g. Goblin"></label><datalist id="dl"></datalist>
+   <div class="muted" id="info">Pick one to fill these in, or type your own.</div>
+   <label>Name<input id="a-name"></label>
+   <div class="trio"><label>AC<input type="number" id="a-ac"></label><label>Max HP<input type="number" id="a-hp"></label><label>Init mod<input type="number" id="a-mod"></label></div>
+   <label>How many<input type="number" id="a-qty" value="1" min="1"></label>
+   <button data-a="add">Add to fight</button><button class="g" data-a="keep">Save to my creatures</button>
+   <div id="extras"></div>
+   <div class="muted">Includes material from the System Reference Document 5.2 by Wizards of the Coast LLC, licensed under CC BY 4.0.</div></div></aside>`;
+ layout();
+}
+function layout(){el.className=(open.l?"lo ":"")+(open.r?"ro":"")}
+
+function statCard(c){
+ const f=(k,l,t="number")=>`<label>${l}<input type="${t}" data-k="${c.id}:${k}" value="${esc(c[k])}"></label>`;
+ return `<div class="sc">${c.pid?`<b>${esc(c.name)}</b>`:f("name","Name","text")}
+  <div class="trio">${f("ac","AC")}${f("max","Max HP")}${f("mod","Init mod")}</div>
+  <div class="trio">${f("die","d20 roll")}<div class="wide">${f("note","Conditions","text")}</div></div>
+  <div class="bar">${c.pid?`<button data-a="save" data-id="${c.id}" ${c.saved?"disabled":""}>${c.saved?"Stats saved":"Save stats"}</button>`:""}
+  <button class="g" data-a="rm" data-id="${c.id}">${c.pid?"Mark absent":"Remove"}</button></div></div>`;
+}
+function drawStats(){
  const k=document.activeElement?.dataset?.k;
- const rows=order().map(c=>`<div class="row ${c.pid?"pc":"foe"} ${S.turn===c.id?"turn":""} ${c.hp!==""&&+c.hp<=0?"down":""}">
-  <div class="top"><span class="tot">${total(c)??"–"}</span>
-   <input data-k="${c.id}:name" value="${esc(c.name)}" ${c.pid?"disabled":""} aria-label="Name">
-   <button class="g" data-a="rm" data-id="${c.id}">${c.pid?"Sit out":"Remove"}</button></div>
-  <div class="bar">${field(c,"die","d20 roll")}${field(c,"mod","Init mod")}${field(c,"ac","AC")}${field(c,"hp","HP now")}${field(c,"max","Max HP")}
-   <label>Damage (− heals)<input class="n" type="number" data-k="${c.id}:dmg"></label>
-   <div class="grow">${field(c,"note","Conditions / notes","")}</div></div>
-  ${bonus(c)?`<div class="muted">Perks: ${bonus(c)>0?"+":""}${bonus(c)} initiative, added automatically</div>`:""}
-  ${c.pid?`<div><button class="g" data-a="save" data-id="${c.id}">${c.saved?"Saved":"Save stats"}</button></div>`:""}</div>`).join("");
- const out=(party||[]).filter(p=>S.out.includes(p.id));
- el.innerHTML=`<section class="box"><h2>Round ${S.round}</h2><div class="bar">
-   <button data-a="next">Next turn</button><button class="g" data-a="rollall">Roll for everyone</button><button class="g" data-a="roll">Roll for enemies</button>
-   <button class="g" data-a="reset">New encounter</button><button class="g" data-a="out">Sign out</button>
-   <button class="g" data-a="tac">Tactician bonus: ${S.tac?"on":"off"}</button></div>
-   <div id="err">${esc(err)}</div></section>
-  ${rows||'<div class="box muted">No one in the fight yet.</div>'}
-  <details class="box" id="extra" ${tray?"open":""}><summary>Add creatures${out.length?` · Absent players (${out.length})`:""}</summary>
-  ${out.length?`<h2>Absent players</h2><div class="bar">${out.map(p=>`<button class="g" data-a="in" data-id="${p.id}">Bring back ${esc(p.name)}</button>`).join("")}</div>`:""}
-  <h2>Add creature</h2><div class="bar">
-   <label class="grow">SRD or saved creature<input id="s" list="dl" placeholder="Type to search, e.g. Goblin"></label>
-   <datalist id="dl">${creatures().map(c=>`<option value="${esc(c[0])}">CR ${c[4]}</option>`).join("")}</datalist></div>
-  <div class="bar"><label class="grow">Name<input id="a-name"></label>
-   ${["ac","hp","mod","qty"].map((f,i)=>`<label>${["AC","HP","Init mod","How many"][i]}<input class="n" type="number" id="a-${f}" ${f==="qty"?'value="1" min="1"':""}></label>`).join("")}</div>
-  <div class="muted" id="info">Pick a creature to fill these in, or type your own.</div>
-  <div class="bar"><button data-a="add">Add to fight</button><button class="g" data-a="keep">Save as my creature</button></div>
-  <div class="bar">${Object.entries(data.custom).map(([id,c])=>`<button class="g" data-a="del" data-id="${id}">Delete ${esc(c.name)}</button>`).join("")}</div></details>
-  <div class="muted">Includes material from the System Reference Document 5.2 by Wizards of the Coast LLC, licensed under CC BY 4.0.</div>`;
- document.getElementById("extra").ontoggle=e=>{tray=e.target.open};
+ const group=(title,l)=>`<details open data-g="${title}"><summary>${title} (${l.length})</summary>${l.map(statCard).join("")||'<div class="muted">None yet.</div>'}</details>`;
+ $("stats").innerHTML=group("Party",S.list.filter(c=>c.pid))+group("Creatures",S.list.filter(c=>!c.pid));
+ $("stats").querySelectorAll("details").forEach(d=>{d.open=!closed[d.dataset.g];d.ontoggle=()=>closed[d.dataset.g]=!d.open});
  if(k)el.querySelector(`[data-k="${k}"]`)?.focus();
 }
-const commit=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}draw()};
-// keep the add form's contents when live data arrives
-const refresh=()=>{sync();const v=[...el.querySelectorAll('[id^="a-"],#s')].map(i=>[i.id,i.value]);commit();v.forEach(([i,x])=>{const n=document.getElementById(i);if(n)n.value=x})};
-const $v=i=>document.getElementById(i).value;
+function drawExtras(){
+ $("dl").innerHTML=creatures().map(c=>`<option value="${esc(c[0])}">${c[4]==="custom"?"Yours":"CR "+c[4]}</option>`).join("");
+ const out=(party||[]).filter(p=>S.out.includes(p.id));
+ const mine=Object.entries(data.custom);
+ $("extras").innerHTML=(out.length?`<h2>Absent players</h2>${out.map(p=>`<button class="g" data-a="in" data-id="${p.id}">Bring back ${esc(p.name)}</button>`).join("")}`:"")
+  +(mine.length?`<h2>My creatures</h2>${mine.map(([id,c])=>`<button class="g" data-a="del" data-id="${esc(id)}">Delete ${esc(c.name)}</button>`).join("")}`:"");
+}
+function card(c,i){
+ const max=+c.max||0,hp=+c.hp||0,pct=max?Math.max(0,Math.min(100,hp/max*100)):0;
+ const state=!max?"":hp<=0?"Down":pct<=50?"Bloodied":"";
+ return `<div class="row ${c.pid?"pc":"foe"} ${S.turn===c.id?"turn":""} ${max&&hp<=0?"down":""}">
+  <div class="tot">${total(c)??"–"}<small>init</small></div>
+  <div class="info"><div class="name"><b>${esc(c.name)}</b>${S.turn===c.id?'<em>Current turn</em>':""}<span class="muted">AC ${c.ac===""?"–":esc(c.ac)}</span></div>
+   <div class="hp"><i style="width:${pct}%;background:${pct>50?"#4e9a5c":pct>25?"#c8922f":"#c53131"}"></i><span>${max?`${hp} / ${max} HP ${state}`:"No max HP set"}</span></div>
+   ${c.note?`<div class="note">${esc(c.note)}</div>`:""}${bonus(c)?`<div class="muted">Includes ${bonus(c)>0?"+":""}${bonus(c)} from perks</div>`:""}</div>
+  <div class="act"><input type="number" min="0" placeholder="Amount" data-amt="${c.id}" aria-label="Amount for ${esc(c.name)}" ${max?"":"disabled"}>
+   <button data-a="dmg" data-id="${c.id}" ${max?"":"disabled"}>Damage</button><button class="heal" data-a="heal" data-id="${c.id}" ${max?"":"disabled"}>Heal</button></div></div>`;
+}
+function drawMain(){
+ const rolled=order().filter(c=>c.die!==""),wait=S.list.filter(c=>c.die==="");
+ $("M").innerHTML=`<div class="top"><h2>Round ${S.round}</h2>
+   <button data-a="next" ${rolled.length?"":"disabled"}>${S.turn?"Next turn":"Start combat"}</button>
+   <button class="g" data-a="prev" ${S.turn?"":"disabled"}>Previous</button></div>
+  <div class="bar"><button class="g" data-a="rollall">Roll for everyone</button><button class="g" data-a="roll">Roll for enemies</button>
+   <button class="g" data-a="tac">Tactician: ${S.tac?"on":"off"}</button><button class="g" data-a="reset">New encounter</button><button class="g" data-a="out">Sign out</button></div>
+  <div id="err">${esc(err)}</div>
+  ${rolled.map(card).join("")}
+  ${wait.length?`<h2>Waiting for a roll</h2><div class="muted">Roll above, or type each d20 result under Stats.</div>${wait.map(card).join("")}`:""}
+  ${S.list.length?"":'<div class="muted">No one in the fight yet. Open Add on the right.</div>'}`;
+}
+const commit=()=>{save();drawMain()};
+const all=()=>{sync();save();drawMain();drawStats();drawExtras()};
 
 el.addEventListener("input",e=>{
  if(e.target.id!=="s")return;
  const c=creatures().find(x=>x[0].toLowerCase()===e.target.value.toLowerCase());if(!c)return;
- ["name","ac","hp","mod"].forEach((f,i)=>document.getElementById("a-"+f).value=c[i]);
- document.getElementById("info").textContent=c[4]==="custom"?"Your saved creature.":`CR ${c[4]} · Speed ${c[5]}`;
+ ["name","ac","hp","mod"].forEach((f,i)=>$("a-"+f).value=c[i]);
+ $("info").textContent=c[4]==="custom"?"Your saved creature.":`CR ${c[4]}, speed ${c[5]}`;
 });
+// editing redraws only the middle, so the next click in the side panel is never lost
 el.addEventListener("change",e=>{
  const [id,f]=(e.target.dataset.k||"").split(":"),c=S.list.find(x=>x.id===id);if(!c)return;
  const v=e.target.value;
- if(f==="dmg"){if(v!=="")c.hp=Math.max(0,(+c.hp||0)-+v);if(c.max!=="")c.hp=Math.min(c.hp,+c.max)}
- else c[f]=v;
- if(["ac","max","mod"].includes(f))c.saved=false;
- // defer so Tab moves focus before the redraw
- setTimeout(commit);
+ if(f==="max"&&(c.hp===""||+c.hp===+c.max))c.hp=v;
+ c[f]=v;
+ if(f==="max"&&v!==""&&+c.hp>+v)c.hp=v;
+ if(c.pid&&["ac","max","mod"].includes(f)){c.saved=false;c.dirty=true;const b=el.querySelector(`[data-a="save"][data-id="${id}"]`);b.disabled=false;b.textContent="Save stats"}
+ commit();
 });
-// player stats come from the database until saved, so hold unsaved edits there
-const saveStats=c=>{data.stats[c.pid]={ac:c.ac,max:c.max,mod:c.mod};c.saved=true;store({stats:{[c.pid]:data.stats[c.pid]}})};
+el.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.amt)el.querySelector(`[data-a="dmg"][data-id="${e.target.dataset.amt}"]`).click()});
 el.addEventListener("click",e=>{
  const b=e.target.closest("[data-a]");if(!b)return;
  const a=b.dataset.a,id=b.dataset.id,c=S.list.find(x=>x.id===id);
  if(a==="login")return signInWithPopup(auth,new GoogleAuthProvider()).catch(x=>alert(x.message));
  if(a==="out")return signOut(auth);
- if(a==="next"){
-  const l=order().filter(x=>x.pid||x.hp===""||+x.hp>0);if(!l.length)return;
-  const all=order(),at=all.findIndex(x=>x.id===S.turn),n=all.slice(at+1).find(x=>l.includes(x));
-  if(!n&&S.turn)S.round++;S.turn=(n||l[0]).id;
+ if(a==="tl"||a==="tr"){const k=a[1];open[k]=!open[k];if(narrow&&open[k])open[k==="l"?"r":"l"]=false;return layout()}
+ if(a==="dmg"||a==="heal"){
+  const n=Math.abs(+el.querySelector(`[data-amt="${id}"]`).value);if(!n)return el.querySelector(`[data-amt="${id}"]`).focus();
+  c.hp=Math.max(0,Math.min(+c.max,(+c.hp||0)+(a==="heal"?n:-n)));return commit();
  }
- if(a==="rollall")S.list.forEach(x=>{if(x.die==="")x.die=d20()});
- if(a==="roll")S.list.forEach(x=>{if(!x.pid&&x.die==="")x.die=d20()});
- if(a==="reset"){if(!confirm("Clear enemies, rolls and notes?"))return;S={list:[],out:[],turn:null,round:1,tac:S.tac};sync()}
- if(a==="tac")S.tac=!S.tac;
- if(a==="rm"){if(c.pid)S.out.push(c.pid);S.list=S.list.filter(x=>x!==c)}
- if(a==="in"){S.out=S.out.filter(x=>x!==id);sync()}
- if(a==="save")saveStats(c);
+ if(a==="next"||a==="prev"){
+  const l=order().filter(x=>x.die!=="");let i=l.findIndex(x=>x.id===S.turn);
+  const d=a==="next"?1:-1;
+  for(let t=0;t<l.length;t++){
+   if(i<0)i=0;else{i+=d;if(i>=l.length){i=0;S.round++}if(i<0){if(S.round<2)return;i=l.length-1;S.round--}}
+   const x=l[i];if(x.pid||x.max===""||+x.hp>0){S.turn=x.id;break}
+  }
+  return commit();
+ }
+ if(a==="roll"||a==="rollall"){S.list.forEach(x=>{if(x.die===""&&(a==="rollall"||!x.pid))x.die=d20()});save();drawMain();return drawStats()}
+ if(a==="tac"){S.tac=!S.tac;return commit()}
+ if(a==="reset"){if(!confirm("Clear creatures, rolls and notes?"))return;S={list:[],out:S.out,turn:null,round:1,tac:S.tac};return all()}
+ if(a==="rm"){if(!c.pid&&!confirm(`Remove ${c.name}?`))return;if(c.pid)S.out.push(c.pid);if(S.turn===id)S.turn=null;S.list=S.list.filter(x=>x!==c);return all()}
+ if(a==="in"){S.out=S.out.filter(x=>x!==id);return all()}
+ if(a==="save"){data.stats[c.pid]={ac:c.ac,max:c.max,mod:c.mod};c.saved=true;c.dirty=false;save();b.disabled=true;b.textContent="Stats saved";return store({stats:{[c.pid]:data.stats[c.pid]}})}
  if(a==="add"||a==="keep"){
-  const name=$v("a-name").trim();if(!name){err="Give the creature a name first.";return refresh()}
-  err="";const o={name,ac:$v("a-ac"),hp:$v("a-hp"),mod:$v("a-mod")||0};
-  if(a==="keep"){data.custom[name]=o;store({custom:{[name]:o}});return refresh()}
-  addFoe(name,o.ac,o.hp,o.mod,Math.min(30,Math.max(1,+$v("a-qty")||1)),"");
+  const name=$("a-name").value.trim();if(!name)return $("a-name").focus();
+  const o={name,ac:$("a-ac").value,hp:$("a-hp").value,mod:$("a-mod").value||0};
+  if(a==="keep"){data.custom[name]=o;store({custom:{[name]:o}});b.textContent="Saved to my creatures";setTimeout(()=>b.textContent="Save to my creatures",1500);return drawExtras()}
+  addFoe(name,o.ac,o.hp,o.mod,Math.min(30,Math.max(1,+$("a-qty").value||1)));return all();
  }
- if(a==="del"){if(!confirm(`Delete ${id}?`))return;delete data.custom[id];store({custom:{[id]:deleteField()}});return refresh()}
- commit();
+ if(a==="del"){if(!confirm(`Delete ${id}?`))return;delete data.custom[id];store({custom:{[id]:deleteField()}});return drawExtras()}
 });
-// sync() overwrites AC/HP/mod with saved values, so unsaved player edits are kept
-const baseSync=sync;
-sync=function(){const keep=S.list.filter(c=>c.pid&&c.saved===false).map(c=>[c.pid,c.ac,c.max,c.mod]);baseSync();keep.forEach(([p,ac,max,mod])=>{const c=S.list.find(x=>x.pid===p);if(c)Object.assign(c,{ac,max,mod})})};
 
+let built=false;
+const refresh=()=>{if(!ready||!party)return;if(!built){shell();built=true}all()};
 onAuthStateChanged(auth,u=>{
- unsubs.forEach(f=>f());unsubs=[];ready=false;party=null;err="";
+ unsubs.forEach(f=>f());unsubs=[];ready=false;built=false;party=null;err="";el.className="";
  if(!u||!ADMIN_UIDS.includes(u.uid)){
-  el.innerHTML=`<section class="box"><h2>DM only</h2><div>${u?"This account isn’t the DM account.":"Sign in with your DM account."}</div><div class="bar"><button data-a="${u?"out":"login"}">${u?"Sign out":"Sign in with Google"}</button></div></section>`;return;
+  el.innerHTML=`<div class="sc"><h2>DM only</h2><div>${u?"This account isn’t the DM account.":"Sign in with your DM account."}</div><button data-a="${u?"out":"login"}">${u?"Sign out":"Sign in with Google"}</button></div>`;return;
  }
  el.textContent="Loading your party…";
- const fail=e=>{err="Could not load: "+e.message+" (check your Firestore rules)";draw()};
- unsubs.push(onSnapshot(collection(db,"perkCharacters"),s=>{party=s.docs.map(d=>({id:d.id,...d.data()}));if(ready)refresh()},fail));
- unsubs.push(onSnapshot(ref(),d=>{data={stats:{},custom:{},...d.data()};ready=true;if(party)refresh();else setTimeout(()=>party&&refresh(),1500)},fail));
+ const fail=e=>{err="Could not load: "+e.message+" (check your Firestore rules)";if(built)drawMain();else el.textContent=err};
+ unsubs.push(onSnapshot(collection(db,"perkCharacters"),s=>{party=s.docs.map(d=>({id:d.id,...d.data()}));refresh()},fail));
+ unsubs.push(onSnapshot(ref(),d=>{data={stats:{},custom:{},...d.data()};ready=true;refresh()},fail));
 });
 </script></body></html>
