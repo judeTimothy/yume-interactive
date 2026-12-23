@@ -59,9 +59,10 @@ const store=patch=>setDoc(ref(),patch,{merge:true}).catch(e=>{err="Not saved: "+
 const perks=id=>party?.find(p=>p.id===id)?.perks||[];
 const tactician=()=>S.tac&&S.list.some(c=>c.pid&&perks(c.pid).includes("tactician"));
 function bonus(c){ // initiative perks, players only
- if(!c.pid)return 0;const p=perks(c.pid);
+ if(!isPlayer(c))return 0;const p=perks(c.pid);
  return (p.includes("early-riser")?2:0)-(p.includes("slow-start")?2:0)+(tactician()?1:0);
 }
+const isPlayer=c=>!!(c.pid||c.guest);
 const mod=c=>(+c.mod||0)+bonus(c);
 const total=c=>c.die===""?null:+c.die+mod(c);
 const order=()=>[...S.list].sort((a,b)=>(total(b)??-99)-(total(a)??-99)||mod(b)-mod(a));
@@ -104,6 +105,8 @@ function shell(){
    <div class="trio"><label>AC<input type="number" id="a-ac"></label><label>Max HP<input type="number" id="a-hp"></label><label>Init mod<input type="number" id="a-mod"></label></div>
    <label>How many<input type="number" id="a-qty" value="1" min="1"></label>
    <button data-a="add">Add to fight</button><button class="g" data-a="keep">Save to my creatures</button>
+   <h2>Walk-in player</h2><label>Player name<input id="g-name"></label>
+   <button data-a="guest">Add walk-in player</button><div class="muted">Then enter their AC, HP and modifier under Edit stats.</div>
    <div id="extras"></div>
    <div class="muted">Includes material from the System Reference Document 5.2 by Wizards of the Coast LLC, licensed under CC BY 4.0.</div></div></aside>`;
  layout();
@@ -121,7 +124,7 @@ function statCard(c){
 function drawStats(){
  const k=document.activeElement?.dataset?.k;
  const group=(title,l)=>`<details open data-g="${title}"><summary>${title} (${l.length})</summary>${l.map(statCard).join("")||'<div class="muted">None yet.</div>'}</details>`;
- $("stats").innerHTML=group("Party",S.list.filter(c=>c.pid))+group("Creatures",S.list.filter(c=>!c.pid));
+ $("stats").innerHTML=group("Party",S.list.filter(isPlayer))+group("Creatures",S.list.filter(c=>!isPlayer(c)));
  $("stats").querySelectorAll("details").forEach(d=>{d.open=!closed[d.dataset.g];d.ontoggle=()=>closed[d.dataset.g]=!d.open});
  if(k)el.querySelector(`[data-k="${k}"]`)?.focus();
 }
@@ -135,7 +138,7 @@ function drawExtras(){
 function card(c,i){
  const max=+c.max||0,hp=+c.hp||0,pct=max?Math.max(0,Math.min(100,hp/max*100)):0;
  const state=!max?"":hp<=0?"Down":pct<=50?"Bloodied":"";
- return `<div class="row ${c.pid?"pc":"foe"} ${S.turn===c.id?"turn":""} ${max&&hp<=0?"down":""}">
+ return `<div class="row ${isPlayer(c)?"pc":"foe"} ${S.turn===c.id?"turn":""} ${max&&hp<=0?"down":""}">
   <div class="tot">${total(c)??"–"}<small>init</small></div>
   <div class="info"><div class="name"><b>${esc(c.name)}</b>${S.turn===c.id?'<em>Current turn</em>':""}<span class="muted">AC ${c.ac===""?"–":esc(c.ac)}</span></div>
    <div class="hp"><i style="width:${pct}%;background:${pct>50?"#4e9a5c":pct>25?"#c8922f":"#c53131"}"></i><span>${max?`${hp} / ${max} HP ${state}`:"No max HP set"}</span></div>
@@ -191,17 +194,21 @@ el.addEventListener("click",e=>{
   const d=a==="next"?1:-1;
   for(let t=0;t<l.length;t++){
    if(i<0)i=0;else{i+=d;if(i>=l.length){i=0;S.round++}if(i<0){if(S.round<2)return;i=l.length-1;S.round--}}
-   const x=l[i];if(x.pid||x.max===""||+x.hp>0){S.turn=x.id;break}
+   const x=l[i];if(isPlayer(x)||x.max===""||+x.hp>0){S.turn=x.id;break}
   }
   commit();
   return document.querySelector(".row.turn")?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});
  }
- if(a==="roll"||a==="rollall"){S.list.forEach(x=>{if(!x.typed&&(a==="rollall"||!x.pid))x.die=d20()});save();drawMain();return drawStats()}
+ if(a==="roll"||a==="rollall"){S.list.forEach(x=>{if(!x.typed&&(a==="rollall"||!isPlayer(x)))x.die=d20()});save();drawMain();return drawStats()}
  if(a==="tac"){S.tac=!S.tac;return commit()}
- if(a==="reset"){if(!confirm("Clear creatures, rolls and notes?"))return;S={list:[],out:S.out,turn:null,round:1,tac:S.tac};return all()}
+ if(a==="reset"){if(!confirm("Clear creatures, rolls and notes?"))return;S={list:S.list.filter(c=>c.guest).map(c=>({...c,die:"",typed:false,note:"",hp:c.max})),out:S.out,turn:null,round:1,tac:S.tac};return all()}
  if(a==="rm"){if(!c.pid&&!confirm(`Remove ${c.name}?`))return;if(c.pid)S.out.push(c.pid);if(S.turn===id)S.turn=null;S.list=S.list.filter(x=>x!==c);return all()}
  if(a==="in"){S.out=S.out.filter(x=>x!==id);return all()}
  if(a==="save"){data.stats[c.pid]={ac:c.ac,max:c.max,mod:c.mod};c.saved=true;c.dirty=false;save();b.disabled=true;b.textContent="Stats saved";return store({stats:{[c.pid]:data.stats[c.pid]}})}
+ if(a==="guest"){
+  const name=$("g-name").value.trim();if(!name)return $("g-name").focus();
+  S.list.push({id:uid(),guest:true,name,ac:"",max:"",hp:"",mod:"",die:"",note:""});$("g-name").value="";return all();
+ }
  if(a==="add"||a==="keep"){
   const name=$("a-name").value.trim();if(!name)return $("a-name").focus();
   const o={name,ac:$("a-ac").value,hp:$("a-hp").value,mod:$("a-mod").value||0};
