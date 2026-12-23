@@ -18,7 +18,7 @@ button.g{background:none;border-color:var(--line);color:var(--mute)}
 .row.pc{border-left-color:var(--gold)}.row.foe{border-left-color:var(--red)}
 .row.turn{outline:2px solid var(--gold);background:#2a2216}.row.down{opacity:.5}
 .top{display:flex;gap:10px;align-items:center}.tot{font:800 1.8rem 'Cinzel',serif;min-width:52px;text-align:center}
-.top input{font-weight:700;flex:1}.muted{color:var(--mute);font-size:.8rem}#err{color:var(--gold)}
+.top input{font-weight:700;flex:1}.muted{color:var(--mute);font-size:.8rem}#err{color:var(--gold)}summary{cursor:pointer;font:800 1rem 'Cinzel',serif;color:var(--gold)}details[open] summary{margin-bottom:10px}details.box{display:block}details>*+*{margin-top:10px}
 </style></head><body>
 <script src="https://yume-interactive.site/charisma20/charisma20-header.js" data-title="Initiative Tracker"></script>
 <main id="app"></main>
@@ -36,7 +36,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const KEY="c20-initiative",d20=()=>1+Math.floor(Math.random()*20),uid=()=>Math.random().toString(36).slice(2,10);
 let S={list:[],out:[],turn:null,round:1,tac:true};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY))}}catch{}
-let party=null,data={stats:{},custom:{}},ready=false,err="",unsubs=[];
+let tray=false,party=null,data={stats:{},custom:{}},ready=false,err="",unsubs=[];
 const ref=()=>doc(db,"initiativeData","dm");
 const store=patch=>setDoc(ref(),patch,{merge:true}).catch(e=>{err="Not saved: "+e.message;draw()});
 
@@ -84,21 +84,23 @@ function draw(){
   ${c.pid?`<div><button class="g" data-a="save" data-id="${c.id}">${c.saved?"Saved":"Save stats"}</button></div>`:""}</div>`).join("");
  const out=(party||[]).filter(p=>S.out.includes(p.id));
  el.innerHTML=`<section class="box"><h2>Round ${S.round}</h2><div class="bar">
-   <button data-a="next">Next turn</button><button class="g" data-a="roll">Roll for enemies</button>
+   <button data-a="next">Next turn</button><button class="g" data-a="rollall">Roll for everyone</button><button class="g" data-a="roll">Roll for enemies</button>
    <button class="g" data-a="reset">New encounter</button><button class="g" data-a="out">Sign out</button>
    <button class="g" data-a="tac">Tactician bonus: ${S.tac?"on":"off"}</button></div>
-   ${out.length?`<div class="bar">${out.map(p=>`<button class="g" data-a="in" data-id="${p.id}">Bring back ${esc(p.name)}</button>`).join("")}</div>`:""}
    <div id="err">${esc(err)}</div></section>
   ${rows||'<div class="box muted">No one in the fight yet.</div>'}
-  <section class="box"><h2>Add creature</h2><div class="bar">
+  <details class="box" id="extra" ${tray?"open":""}><summary>Add creatures${out.length?` · Absent players (${out.length})`:""}</summary>
+  ${out.length?`<h2>Absent players</h2><div class="bar">${out.map(p=>`<button class="g" data-a="in" data-id="${p.id}">Bring back ${esc(p.name)}</button>`).join("")}</div>`:""}
+  <h2>Add creature</h2><div class="bar">
    <label class="grow">SRD or saved creature<input id="s" list="dl" placeholder="Type to search, e.g. Goblin"></label>
    <datalist id="dl">${creatures().map(c=>`<option value="${esc(c[0])}">CR ${c[4]}</option>`).join("")}</datalist></div>
   <div class="bar"><label class="grow">Name<input id="a-name"></label>
    ${["ac","hp","mod","qty"].map((f,i)=>`<label>${["AC","HP","Init mod","How many"][i]}<input class="n" type="number" id="a-${f}" ${f==="qty"?'value="1" min="1"':""}></label>`).join("")}</div>
   <div class="muted" id="info">Pick a creature to fill these in, or type your own.</div>
   <div class="bar"><button data-a="add">Add to fight</button><button class="g" data-a="keep">Save as my creature</button></div>
-  <div class="bar">${Object.entries(data.custom).map(([id,c])=>`<button class="g" data-a="del" data-id="${id}">Delete ${esc(c.name)}</button>`).join("")}</div></section>
+  <div class="bar">${Object.entries(data.custom).map(([id,c])=>`<button class="g" data-a="del" data-id="${id}">Delete ${esc(c.name)}</button>`).join("")}</div></details>
   <div class="muted">Includes material from the System Reference Document 5.2 by Wizards of the Coast LLC, licensed under CC BY 4.0.</div>`;
+ document.getElementById("extra").ontoggle=e=>{tray=e.target.open};
  if(k)el.querySelector(`[data-k="${k}"]`)?.focus();
 }
 const commit=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}draw()};
@@ -133,6 +135,7 @@ el.addEventListener("click",e=>{
   const all=order(),at=all.findIndex(x=>x.id===S.turn),n=all.slice(at+1).find(x=>l.includes(x));
   if(!n&&S.turn)S.round++;S.turn=(n||l[0]).id;
  }
+ if(a==="rollall")S.list.forEach(x=>{if(x.die==="")x.die=d20()});
  if(a==="roll")S.list.forEach(x=>{if(!x.pid&&x.die==="")x.die=d20()});
  if(a==="reset"){if(!confirm("Clear enemies, rolls and notes?"))return;S={list:[],out:[],turn:null,round:1,tac:S.tac};sync()}
  if(a==="tac")S.tac=!S.tac;
