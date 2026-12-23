@@ -170,6 +170,7 @@ el.addEventListener("change",e=>{
  const v=e.target.value;
  if(f==="max"&&(c.hp===""||+c.hp===+c.max))c.hp=v;
  c[f]=v;
+ if(f==="die")c.typed=v!=="";
  if(f==="max"&&v!==""&&+c.hp>+v)c.hp=v;
  if(c.pid&&["ac","max","mod"].includes(f)){c.saved=false;c.dirty=true;const b=el.querySelector(`[data-a="save"][data-id="${id}"]`);b.disabled=false;b.textContent="Save stats"}
  commit();
@@ -195,7 +196,7 @@ el.addEventListener("click",e=>{
   commit();
   return document.querySelector(".row.turn")?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});
  }
- if(a==="roll"||a==="rollall"){S.list.forEach(x=>{if(x.die===""&&(a==="rollall"||!x.pid))x.die=d20()});save();drawMain();return drawStats()}
+ if(a==="roll"||a==="rollall"){S.list.forEach(x=>{if(!x.typed&&(a==="rollall"||!x.pid))x.die=d20()});save();drawMain();return drawStats()}
  if(a==="tac"){S.tac=!S.tac;return commit()}
  if(a==="reset"){if(!confirm("Clear creatures, rolls and notes?"))return;S={list:[],out:S.out,turn:null,round:1,tac:S.tac};return all()}
  if(a==="rm"){if(!c.pid&&!confirm(`Remove ${c.name}?`))return;if(c.pid)S.out.push(c.pid);if(S.turn===id)S.turn=null;S.list=S.list.filter(x=>x!==c);return all()}
