@@ -192,7 +192,8 @@ el.addEventListener("click",e=>{
    if(i<0)i=0;else{i+=d;if(i>=l.length){i=0;S.round++}if(i<0){if(S.round<2)return;i=l.length-1;S.round--}}
    const x=l[i];if(x.pid||x.max===""||+x.hp>0){S.turn=x.id;break}
   }
-  return commit();
+  commit();
+  return document.querySelector(".row.turn")?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});
  }
  if(a==="roll"||a==="rollall"){S.list.forEach(x=>{if(x.die===""&&(a==="rollall"||!x.pid))x.die=d20()});save();drawMain();return drawStats()}
  if(a==="tac"){S.tac=!S.tac;return commit()}
