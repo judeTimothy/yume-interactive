@@ -280,7 +280,87 @@ window.C20_PAGE =
           "<p>Once per turn when you hit a creature with an attack roll, you can try to instantly transport the target through the Lower Planes. The target must succeed on a Charisma saving throw against your spell save DC, or the target disappears and hurtles through a nightmare landscape. The target takes 8d10 Psychic damage if it isn’t a Fiend, and it has the Incapacitated condition until the end of your next turn, when it returns to the space it previously occupied or the nearest unoccupied space.</p><p>Once you use this feature, you can’t use it again until you finish a Long Rest unless you expend a Pact Magic spell slot (no action required) to restore your use of it.</p>"
         ]
       ]
-    }
+    },
+    {
+      "name": "Leech Patron",
+      "label": "The World of Ossyra (2026)",
+
+      "intro": [
+        "Make a Deal with the Lower Planes",
+        "Your pact draws on the infernal realms of Sin. You forge a bargain with a gluttunous demon or even the Lord of the Flies himself. That patron’s aims are evil—the consumption or corruption of all things, ultimately including you—and your path is defined by the extent to which you strive against or along those aims."
+      ],
+
+      "features": [
+        [
+          3,
+          "Leeching Discipline",
+          "<p>Your patron's hunger manifests in a particular way. Choose one of the following disciplines: Flesh Leech, Arcane Leech, Mind Leech, or Essence Leech. Your choice determines the additional benefits you gain when using your Drain feature.</p>",
+          "<p>You can't change your discipline after making this choice.</p>",
+          `<div class="tw">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Discipline</th>
+                    <th>Benefits</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Flesh</td><td>You specialize in consuming the vitality of other creatures. Whenever you empower your Drain feature by expending a Pact Magic spell slot, you regain Hit Points equal to your Charisma modifier plus the level of the expended spell slot.</td></tr>
+                  <tr><td>Arcane</td><td>You specialize in consuming magical energy. Whenever you empower your Drain feature by expending a Pact Magic spell slot, the target can't take Reactions until the start of your next turn. Additionally, the target has Disadvantage on the next Constitution saving throw it makes to maintain Concentration before then.</td></tr>
+                  <tr><td>Mind</td><td>You specialize in consuming thoughts and mental faculties. Whenever you empower your Drain feature by expending a Pact Magic spell slot, the target has Disadvantage on the next attack roll or ability check it makes before the end of its next turn. Additionally, the target has Disadvantage on the next Wisdom saving throw it makes before the end of its next turn.</td></tr>
+                  <tr><td>Essence</td><td>You specialize in consuming physical strength and resilience. Whenever you empower your Drain feature by expending a Pact Magic spell slot, the target's Speed is reduced by 10 feet until the start of your next turn. Additionally, it has Disadvantage on the next Strength or Dexterity ability check it makes before then.</td></tr>
+                </tbody>
+              </table>
+            </div>
+       `],
+        [
+          3,
+          "Drain",
+          "<p>You have inherited your patron's ability to consume the essence of other creatures.</p>",
+          "<p>Once per turn, immediately after you hit a creature with an attack or deal damage to a creature with a spell, you can take a Bonus Action to make a melee spell attack against a creature within 5 feet of yourself.</p>",
+          "<p>On a hit, the target takes Necrotic damage equal to 1d6 plus your Charisma modifier.</p>",
+          "<p>When you hit a creature with this attack, you can expend one Pact Magic spell slot to empower the attack. The target takes an additional 1d8 Necrotic damage per level of the expended spell slot. You also gain the benefit associated with your chosen Leeching Discipline.</p>"
+        ],
+        [
+          3,
+          "Fiend Spells",
+          "<p>The magic of your patron ensures you always have certain spells ready; when you reach a Warlock level specified in the Fiend Spells table, you thereafter always have the listed spells prepared.</p><div class=\"tw\"><table><thead><tr><th>Warlock Level</th><th>Spells</th></tr></thead><tbody><tr><td>3</td><td>Bane, Inflict Wounds</td></tr><tr><td>5</td><td>Ray of Enfeeblement, Web</td></tr><tr><td>7</td><td>Bestow Curse, Vampiric Touch</td></tr><tr><td>9</td><td>Geas, Insect Plague, Blight</td></tr></tbody></table></div>"
+        ],
+          [
+          6,
+          "Swarm of Flies",
+          `<p>You can assume a form resembling the infernal swarm of your patron.</p>
+          <p>As a Bonus Action, you transform into a swarm of supernatural flies for 1 minute. While transformed, you gain the following benefits:</p>
+          <ul>
+            <li><b><i>Flight.</i></b> You have a Fly Speed of 30 feet and can hover.</li>
+            <li><b><i>Swarming Movement.</i></b> You can move through the space of another creature, but you can't willingly end your movement there.</li>
+            <li><b><i>Elusive Swarm.</i></b> Your movement doesn't provoke Opportunity Attacks.</li>
+            <li><b><i>Resilience.</i></b> You have Resistance to Poison damage</li>
+          </ul>
+          <p>You immediately return to your normal form if you take the Attack action or force a creature to make a saving throw. You can transform into the swarm again by taking a Bonus Action, provided the duration hasn't expired.</p>
+          <p>You can use this feature a number of times equal to your Charisma modifier (minimum of once), and you regain all expended uses when you finish a Long Rest.</p>      
+        `],
+        [
+          10,
+          "Insatiable Hunger",
+          "<p>Your appetite has grown powerful enough to replenish your magical reserves.</p>",
+          "<p>Once per Long Rest, when you reduce a creature to 0 Hit Points using your Drain feature, you can take a Reaction to regain one expended Pact Magic spell slot.</p>",
+          "<p>Additionally, the damage of your Drain feature increases to 2d6 plus your Charisma modifier.</p>",
+        ],
+        [
+          14,
+          "Lord of the Swarm",
+          "<p>You have become a true vessel of your patron's infernal nature. Your body is no longer entirely your own, and you have inherited a fraction of your patron's immortality.</p>",
+          "<p>You gain Resistance to Necrotic damage, and you no longer age.</p>",
+          "<p>Additionally, once per Long Rest, you can take a Bonus Action to assume your Lord of the Swarm form for 1 minute. While in this form, you gain the following benefits:",
+          `<ul>
+            <li><b><i>Insatiable Regeneration.</i></b> At the start of each of your turns, you regain Hit Points equal to your Charisma modifier (minimum of 1) if you have at least 1 Hit Point and aren't in direct sunlight or running water. If you take Radiant damage, this regeneration doesn't function at the start of your next turn.</li>
+            <li><b><i>Greater Consumption.</i></b> When you use your Drain feature, you can empower it as though you had expended a level 1 Pact Magic spell slot without expending an actual spell slot.</li>
+            <li><b><i>Infernal Swarm.</i></b> You gain the benefits of your Swarm of Flies feature without expending a use of it. Additionally, when a creature of your choice starts its turn within 5 feet of you, it takes Necrotic damage equal to your Charisma modifier.</li>
+          </ul>
+        `]
+      ]
+    },
   ]
 };
 </script>
