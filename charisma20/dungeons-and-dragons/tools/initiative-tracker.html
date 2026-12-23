@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Initiative Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12100f;--panel:#1d1a19;--line:#3a3331;--ink:#ece6df;--mute:#9b918a;--red:#c53131;--gold:#d8a94a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 'Roboto Condensed',sans-serif}
+main{max-width:900px;margin:0 auto;padding:14px;display:grid;gap:12px}
+h2{font:800 1rem 'Cinzel',serif;color:var(--gold);margin:0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;display:grid;gap:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+label{display:grid;font-size:.75rem;color:var(--mute);gap:2px}
+input,select{background:#0f0d0d;color:var(--ink);border:1px solid var(--line);border-bottom:2px solid var(--red);border-radius:3px;padding:7px;font:inherit;width:100%;min-width:0}
+input.n{width:68px}.grow{flex:1;min-width:160px}
+button{background:var(--red);border:1px solid var(--red);color:var(--ink);border-radius:4px;padding:8px 12px;font:700 .9rem 'Roboto Condensed',sans-serif;cursor:pointer}
+button.g{background:none;border-color:var(--line);color:var(--mute)}
+.row{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:8px}
+.row.pc{border-left-color:var(--gold)}.row.foe{border-left-color:var(--red)}
+.row.turn{outline:2px solid var(--gold);background:#2a2216}.row.down{opacity:.5}
+.top{display:flex;gap:10px;align-items:center}.tot{font:800 1.8rem 'Cinzel',serif;min-width:52px;text-align:center}
+.top input{font-weight:700;flex:1}.muted{color:var(--mute);font-size:.8rem}#err{color:var(--gold)}
+</style></head><body>
+<script src="https://yume-interactive.site/charisma20/charisma20-header.js" data-title="Initiative Tracker"></script>
+<main id="app"></main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,onSnapshot,setDoc,deleteField} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyCY0tkVIUqGjO_6ayWJWLHNcRUpDls5VZ8",authDomain:"grace-might-and-magicks.firebaseapp.com",projectId:"grace-might-and-magicks",appId:"1:449279853302:web:fdef6375c84605bcf5a2d7"});
+const auth=getAuth(app),db=getFirestore(app);
+const ADMIN_UIDS=["hhTAJ5QXt9fmItaBonU6cAchWfZ2"];
+// [name, AC, HP, Dex modifier, CR, speed]
+const SRD=[["Aboleth",17,150,-1,10,"10 ft., swim 40 ft."],["Air Elemental",15,90,5,5,"10 ft., fly 90 ft."],["Animated Armor",18,33,0,1,"25 ft."],["Animated Flying Sword",17,14,2,0.25,"5 ft., fly 50 ft."],["Animated Rug of Smothering",12,27,2,2,"10 ft."],["Ankheg",14,45,0,2,"30 ft., burrow 10 ft."],["Assassin",16,97,4,8,"30 ft."],["Awakened Shrub",9,10,-1,0,"20 ft."],["Awakened Tree",13,59,-2,2,"20 ft."],["Axe Beak",11,19,1,0.25,"50 ft."],["Azer Sentinel",17,39,1,2,"30 ft."],["Balor",19,287,2,19,"40 ft., fly 80 ft."],["Bandit",12,11,1,0.125,"30 ft."],["Bandit Captain",15,52,3,2,"30 ft."],["Barbed Devil",15,110,3,5,"30 ft., climb 30 ft."],["Basilisk",15,52,-1,3,"20 ft."],["Bearded Devil",13,58,2,3,"30 ft."],["Behir",17,168,3,11,"50 ft., climb 50 ft."],["Berserker",13,67,1,2,"30 ft."],["Black Dragon Wyrmling",17,33,2,2,"30 ft., fly 60 ft., swim 30 ft."],["Young Black Dragon",18,127,2,7,"40 ft., fly 80 ft., swim 40 ft."],["Adult Black Dragon",19,195,2,14,"40 ft., fly 80 ft., swim 40 ft."],["Ancient Black Dragon",22,367,2,21,"40 ft., fly 80 ft., swim 40 ft."],["Black Pudding",7,68,-3,4,"20 ft., climb 20 ft."],["Blink Dog",13,22,3,0.25,"40 ft."],["Blue Dragon Wyrmling",17,65,0,3,"30 ft., burrow 15 ft., fly 60 ft."],["Young Blue Dragon",18,152,0,9,"40 ft., burrow 20 ft., fly 80 ft."],["Adult Blue Dragon",19,212,0,16,"40 ft., burrow 30 ft., fly 80 ft."],["Ancient Blue Dragon",22,481,0,23,"40 ft., burrow 40 ft., fly 80 ft."],["Bone Devil",16,161,3,9,"40 ft., fly 40 ft."],["Brass Dragon Wyrmling",15,22,0,1,"30 ft., burrow 15 ft., fly 60 ft."],["Young Brass Dragon",17,110,0,6,"40 ft., burrow 20 ft., fly 80 ft."],["Adult Brass Dragon",18,172,0,13,"40 ft., burrow 30 ft., fly 80 ft."],["Ancient Brass Dragon",20,332,0,20,"40 ft., burrow 40 ft., fly 80 ft."],["Bronze Dragon Wyrmling",15,39,0,2,"30 ft., fly 60 ft., swim 30 ft."],["Young Bronze Dragon",17,142,0,8,"40 ft., fly 80 ft., swim 40 ft."],["Adult Bronze Dragon",18,212,0,15,"40 ft., fly 80 ft., swim 40 ft."],["Ancient Bronze Dragon",22,444,0,22,"40 ft., fly 80 ft., swim 40 ft."],["Bugbear Stalker",15,65,2,3,"30 ft."],["Bugbear Warrior",14,33,2,1,"30 ft."],["Bulette",17,94,0,5,"40 ft., burrow 40 ft."],["Centaur Trooper",16,45,2,2,"50 ft."],["Chain Devil",15,85,2,8,"30 ft."],["Chimera",14,114,0,6,"30 ft., fly 60 ft."],["Chuul",16,76,0,4,"30 ft., swim 30 ft."],["Clay Golem",14,123,-1,9,"30 ft."],["Cloaker",14,91,2,8,"10 ft., fly 40 ft."],["Cloud Giant",14,200,0,9,"40 ft., fly 20 ft."],["Cockatrice",11,22,1,0.5,"20 ft., fly 40 ft."],["Commoner",10,4,0,0,"30 ft."],["Copper Dragon Wyrmling",16,22,1,1,"30 ft., climb 30 ft., fly 60 ft."],["Young Copper Dragon",17,119,1,7,"40 ft., climb 40 ft., fly 80 ft."],["Adult Copper Dragon",18,184,1,14,"40 ft., climb 40 ft., fly 80 ft."],["Ancient Copper Dragon",21,367,1,21,"40 ft., climb 40 ft., fly 80 ft."],["Couatl",19,60,5,4,"30 ft., fly 90 ft."],["Swarm of Crawling Claws",12,49,2,3,"30 ft., climb 30 ft."],["Cultist",12,9,1,0.125,"30 ft."],["Cultist Fanatic",13,44,2,2,"30 ft."],["Darkmantle",11,22,1,0.5,"10 ft., fly 30 ft."],["Death Dog",12,39,2,1,"40 ft."],["Deva",17,229,4,10,"30 ft., fly 90 ft."],["Djinni",17,218,2,11,"30 ft., fly 90 ft."],["Doppelganger",14,52,4,3,"30 ft."],["Dragon Turtle",20,356,0,17,"20 ft., swim 50 ft."],["Dretch",11,18,0,0.25,"20 ft."],["Drider",19,123,4,6,"30 ft., climb 30 ft."],["Druid",13,44,1,2,"30 ft."],["Dryad",16,22,1,1,"30 ft."],["Earth Elemental",17,147,-1,5,"30 ft., burrow 30 ft."],["Efreeti",17,212,1,11,"40 ft., fly 60 ft."],["Erinyes",18,178,3,12,"30 ft., fly 60 ft."],["Ettercap",13,44,2,2,"30 ft., climb 30 ft."],["Ettin",12,85,-1,4,"40 ft."],["Fire Elemental",13,93,3,5,"50 ft."],["Fire Giant",18,162,-1,9,"30 ft."],["Flesh Golem",9,127,-1,5,"30 ft."],["Frost Giant",15,149,-1,8,"40 ft."],["Shrieker Fungus",5,13,-5,0,"5 ft."],["Violet Fungus",5,18,-5,0.25,"5 ft."],["Gargoyle",15,67,0,2,"30 ft., fly 60 ft."],["Gelatinous Cube",6,63,-4,2,"15 ft."],["Ghast",13,36,3,2,"30 ft."],["Ghost",11,45,1,4,"5 ft., fly 40 ft."],["Ghoul",12,22,2,1,"30 ft."],["Gibbering Mouther",9,52,-1,2,"20 ft., swim 20 ft."],["Glabrezu",17,189,2,9,"40 ft."],["Gladiator",16,112,2,5,"30 ft."],["Gnoll Warrior",15,27,1,0.5,"30 ft."],["Goblin Minion",12,7,2,0.125,"30 ft."],["Goblin Warrior",15,10,2,0.25,"30 ft."],["Goblin Boss",17,21,2,1,"30 ft."],["Gold Dragon Wyrmling",17,60,2,3,"30 ft., fly 60 ft., swim 30 ft."],["Young Gold Dragon",18,178,2,10,"40 ft., fly 80 ft., swim 40 ft."],["Adult Gold Dragon",19,243,2,17,"40 ft., fly 80 ft., swim 40 ft."],["Ancient Gold Dragon",22,546,2,24,"40 ft., fly 80 ft., swim 40 ft."],["Gorgon",19,114,0,5,"40 ft."],["Gray Ooze",9,22,-2,0.5,"10 ft., climb 10 ft."],["Green Dragon Wyrmling",17,38,1,2,"30 ft., fly 60 ft., swim 30 ft."],["Young Green Dragon",18,136,1,8,"40 ft., fly 80 ft., swim 40 ft."],["Adult Green Dragon",19,207,1,15,"40 ft., fly 80 ft., swim 40 ft."],["Ancient Green Dragon",21,402,1,22,"40 ft., fly 80 ft., swim 40 ft."],["Green Hag",17,82,1,3,"30 ft., swim 30 ft."],["Grick",14,54,2,2,"30 ft., climb 30 ft."],["Griffon",12,59,2,2,"30 ft., fly 80 ft."],["Grimlock",11,11,1,0.25,"30 ft., climb 30 ft."],["Guardian Naga",18,136,4,10,"40 ft., climb 40 ft., swim 40 ft."],["Guard",16,11,1,0.125,"30 ft."],["Guard Captain",18,75,2,4,"30 ft."],["Half-Dragon",18,105,2,5,"40 ft."],["Harpy",11,38,1,1,"20 ft., fly 40 ft."],["Hell Hound",15,58,1,3,"50 ft."],["Hezrou",18,157,3,8,"30 ft."],["Hill Giant",13,105,-1,5,"40 ft."],["Hippogriff",11,26,1,1,"40 ft., fly 60 ft."],["Hobgoblin Warrior",18,11,1,0.5,"30 ft."],["Hobgoblin Captain",17,58,2,3,"30 ft."],["Homunculus",13,4,2,0,"20 ft., fly 40 ft."],["Horned Devil",18,199,3,11,"30 ft., fly 60 ft."],["Hydra",15,184,1,8,"40 ft., swim 40 ft."],["Ice Devil",18,228,2,14,"40 ft."],["Imp",13,21,3,1,"20 ft., fly 40 ft."],["Incubus",15,66,3,4,"30 ft., fly 60 ft."],["Invisible Stalker",14,97,4,6,"50 ft., fly 50 ft."],["Iron Golem",20,252,-1,16,"30 ft."],["Knight",18,52,0,3,"30 ft."],["Kobold Warrior",14,7,2,0.125,"30 ft."],["Kraken",18,481,0,23,"30 ft., swim 120 ft."],["Lamia",13,97,1,4,"40 ft."],["Lemure",9,9,-3,0,"20 ft."],["Lich",20,315,3,21,"30 ft."],["Mage",15,81,2,6,"30 ft."],["Archmage",17,170,2,12,"30 ft."],["Magmin",14,13,2,0.5,"30 ft."],["Manticore",14,68,3,3,"30 ft., fly 50 ft."],["Marilith",16,220,5,16,"40 ft., climb 40 ft."],["Medusa",15,127,3,6,"30 ft."],["Dust Mephit",12,17,2,0.5,"30 ft., fly 30 ft."],["Ice Mephit",11,21,1,0.5,"30 ft., fly 30 ft."],["Magma Mephit",11,18,1,0.5,"30 ft., fly 30 ft."],["Steam Mephit",10,17,0,0.25,"30 ft., fly 30 ft."],["Merfolk Skirmisher",11,11,1,0.125,"10 ft., swim 40 ft."],["Merrow",13,45,2,2,"10 ft., swim 40 ft."],["Mimic",12,58,1,2,"20 ft."],["Minotaur of Baphomet",14,85,0,3,"40 ft."],["Mummy",11,58,-1,3,"20 ft."],["Mummy Lord",17,187,0,15,"30 ft."],["Nalfeshnee",18,184,0,13,"20 ft., fly 30 ft."],["Night Hag",17,112,2,5,"30 ft."],["Nightmare",13,68,2,3,"60 ft., fly 90 ft."],["Noble",15,9,1,0.125,"30 ft."],["Ochre Jelly",8,52,-2,2,"20 ft., climb 20 ft."],["Ogre",11,68,-1,2,"40 ft."],["Oni",17,119,0,7,"30 ft., fly 30 ft."],["Otyugh",14,104,0,5,"30 ft."],["Owlbear",13,59,1,3,"40 ft., climb 40 ft."],["Pegasus",12,59,2,2,"60 ft., fly 90 ft."],["Phase Spider",14,45,3,3,"30 ft., climb 30 ft."],["Pirate",14,33,3,1,"30 ft."],["Pirate Captain",17,84,4,6,"30 ft."],["Pit Fiend",21,337,2,20,"30 ft., fly 60 ft."],["Planetar",19,262,5,16,"40 ft., fly 120 ft."],["Priest Acolyte",13,11,0,0.25,"30 ft."],["Priest",13,38,0,2,"30 ft."],["Pseudodragon",14,10,2,0.25,"15 ft., fly 60 ft."],["Purple Worm",18,247,-2,15,"50 ft., burrow 50 ft."],["Quasit",13,25,3,1,"40 ft."],["Rakshasa",17,221,3,13,"40 ft."],["Red Dragon Wyrmling",17,75,0,4,"30 ft., climb 30 ft., fly 60 ft."],["Young Red Dragon",18,178,0,10,"40 ft., climb 40 ft., fly 80 ft."],["Adult Red Dragon",19,256,0,17,"40 ft., climb 40 ft., fly 80 ft."],["Ancient Red Dragon",22,507,0,24,"40 ft., climb 40 ft., fly 80 ft."],["Remorhaz",17,195,1,11,"40 ft., burrow 30 ft."],["Roc",15,248,0,11,"20 ft., fly 120 ft."],["Roper",20,93,-1,5,"10 ft., climb 20 ft."],["Rust Monster",14,33,1,0.5,"40 ft."],["Sahuagin Warrior",12,22,0,0.5,"30 ft., swim 40 ft."],["Salamander",15,90,2,5,"30 ft., climb 30 ft."],["Satyr",13,31,3,0.5,"40 ft."],["Scout",13,16,2,0.5,"30 ft."],["Sea Hag",14,52,1,2,"30 ft., swim 40 ft."],["Shadow",12,27,2,0.5,"40 ft."],["Shambling Mound",15,110,-1,5,"30 ft., swim 20 ft."],["Shield Guardian",17,142,-1,7,"30 ft."],["Silver Dragon Wyrmling",17,45,0,2,"30 ft., fly 60 ft."],["Young Silver Dragon",18,168,0,9,"40 ft., fly 80 ft."],["Adult Silver Dragon",19,216,0,16,"40 ft., fly 80 ft."],["Ancient Silver Dragon",22,468,0,23,"40 ft., fly 80 ft."],["Skeleton",14,13,3,0.25,"30 ft."],["Warhorse Skeleton",13,22,1,0.5,"60 ft."],["Minotaur Skeleton",12,45,0,2,"40 ft."],["Solar",21,297,6,21,"50 ft., fly 150 ft."],["Specter",12,22,2,1,"30 ft., fly 50 ft."],["Sphinx of Wonder",13,24,3,1,"20 ft., fly 40 ft."],["Sphinx of Lore",17,170,2,11,"40 ft., fly 60 ft."],["Sphinx of Valor",17,199,0,17,"40 ft., fly 60 ft."],["Spirit Naga",17,135,3,8,"40 ft."],["Sprite",15,10,4,0.25,"10 ft., fly 40 ft."],["Spy",12,27,2,1,"30 ft., climb 30 ft."],["Stirge",13,5,3,0.125,"10 ft., fly 40 ft."],["Stone Giant",17,126,2,7,"40 ft."],["Stone Golem",18,220,-1,10,"30 ft."],["Storm Giant",16,230,2,13,"50 ft., fly 25 ft., swim 50 ft."],["Succubus",15,71,3,4,"30 ft., fly 60 ft."],["Tarrasque",25,697,0,30,"60 ft., burrow 40 ft., climb 60 ft."],["Tough",12,32,1,0.5,"30 ft."],["Tough Boss",16,82,2,4,"30 ft."],["Treant",16,138,-1,9,"30 ft."],["Troll",15,94,1,5,"30 ft."],["Troll Limb",13,14,1,0.5,"20 ft."],["Unicorn",12,97,2,5,"50 ft."],["Vampire Familiar",15,65,3,3,"30 ft., climb 30 ft."],["Vampire Spawn",16,90,3,5,"30 ft."],["Vampire, Vampire Form",16,195,4,13,"40 ft., climb 40 ft."],["Vampire, Bat Form",16,195,4,13,"5 ft., fly 30 ft."],["Vampire, Mist Form",16,195,4,13,"5 ft., fly 20 ft."],["Vrock",15,152,2,6,"40 ft., fly 60 ft."],["Warrior Infantry",13,9,0,0.125,"30 ft."],["Warrior Veteran",17,65,1,3,"30 ft."],["Water Elemental",14,114,2,5,"30 ft., swim 90 ft."],["Werebear, Human Form",15,135,0,5,"30 ft."],["Werebear, Hybrid Form",15,135,0,5,"30 ft."],["Werebear, Bear Form",15,135,0,5,"40 ft., climb 30 ft."],["Wereboar, Human Form",15,97,0,4,"30 ft."],["Wereboar, Hybrid Form",15,97,0,4,"30 ft."],["Wereboar, Boar Form",15,97,0,4,"40 ft."],["Wererat, Human Form",13,60,3,2,"30 ft., climb 30 ft."],["Wererat, Hybrid Form",13,60,3,2,"30 ft., climb 30 ft."],["Wererat, Rat Form",13,60,3,2,"30 ft., climb 30 ft."],["Weretiger, Human Form",12,120,2,4,"30 ft."],["Weretiger, Hybrid Form",12,120,2,4,"30 ft."],["Weretiger, Tiger Form",12,120,2,4,"40 ft."],["Werewolf, Human Form",15,71,2,3,"30 ft."],["Werewolf, Hybrid Form",15,71,2,3,"30 ft."],["Werewolf, Wolf Form",15,71,2,3,"40 ft."],["White Dragon Wyrmling",16,32,0,2,"30 ft., burrow 15 ft., fly 60 ft., swim 30 ft."],["Young White Dragon",17,123,0,6,"40 ft., burrow 20 ft., fly 80 ft., swim 40 ft."],["Adult White Dragon",18,200,0,13,"40 ft., burrow 30 ft., fly 80 ft., swim 40 ft."],["Ancient White Dragon",20,333,0,20,"40 ft., burrow 40 ft., fly 80 ft., swim 40 ft."],["Wight",14,82,2,3,"30 ft."],["Will-o\u2019-Wisp",19,27,9,2,"5 ft., fly 50 ft."],["Winter Wolf",13,75,1,3,"50 ft."],["Worg",13,26,1,0.5,"50 ft."],["Wraith",13,67,3,5,"5 ft., fly 60 ft."],["Wyvern",14,127,0,6,"30 ft., fly 80 ft."],["Xorn",19,84,0,5,"20 ft., burrow 20 ft."],["Zombie",8,15,-2,0.25,"20 ft."],["Ogre Zombie",8,85,-2,2,"30 ft."],["Allosaurus",13,51,1,2,"60 ft."],["Ankylosaurus",15,68,0,3,"30 ft."],["Ape",12,19,2,0.5,"30 ft., climb 30 ft."],["Archelon",17,90,3,4,"20 ft., swim 80 ft."],["Baboon",12,3,2,0,"30 ft., climb 30 ft."],["Badger",11,5,0,0,"20 ft., burrow 5 ft."],["Bat",12,1,2,0,"5 ft., fly 30 ft."],["Black Bear",11,19,1,0.5,"30 ft., climb 30 ft., swim 30 ft."],["Blood Hawk",12,7,2,0.125,"10 ft., fly 60 ft."],["Boar",11,13,0,0.25,"40 ft."],["Brown Bear",11,22,1,1,"40 ft., climb 30 ft."],["Camel",10,17,-1,0.125,"50 ft."],["Cat",12,2,2,0,"40 ft., climb 40 ft."],["Constrictor Snake",13,13,2,0.25,"30 ft., swim 30 ft."],["Crab",11,3,0,0,"20 ft., swim 20 ft."],["Crocodile",12,13,0,0.5,"20 ft., swim 30 ft."],["Deer",13,4,3,0,"50 ft."],["Dire Wolf",14,22,2,1,"50 ft."],["Draft Horse",10,15,0,0.25,"40 ft."],["Eagle",12,4,2,0,"10 ft., fly 60 ft."],["Elephant",12,76,-1,4,"40 ft."],["Elk",10,11,0,0.25,"50 ft."],["Flying Snake",14,5,2,0.125,"30 ft., fly 60 ft., swim 30 ft."],["Frog",11,1,1,0,"20 ft., swim 20 ft."],["Giant Ape",12,168,2,7,"40 ft., climb 40 ft."],["Giant Badger",13,15,0,0.25,"30 ft., burrow 10 ft."],["Giant Bat",13,22,3,0.25,"10 ft., fly 60 ft."],["Giant Boar",13,42,0,2,"40 ft."],["Giant Centipede",14,9,2,0.25,"30 ft., climb 30 ft."],["Giant Constrictor Snake",12,60,2,2,"30 ft., swim 30 ft."],["Giant Crab",15,13,1,0.125,"30 ft., swim 30 ft."],["Giant Crocodile",14,85,-1,5,"30 ft., swim 50 ft."],["Giant Eagle",13,26,3,1,"10 ft., fly 80 ft."],["Giant Elk",14,42,4,2,"60 ft."],["Giant Fire Beetle",13,4,0,0,"30 ft., climb 30 ft."],["Giant Frog",11,18,1,0.25,"30 ft., swim 30 ft."],["Giant Goat",11,19,1,0.5,"40 ft., climb 30 ft."],["Giant Hyena",12,45,2,1,"50 ft."],["Giant Lizard",12,19,1,0.25,"40 ft., climb 40 ft."],["Giant Octopus",11,45,1,1,"10 ft., swim 60 ft."],["Giant Owl",12,19,2,0.25,"5 ft., fly 60 ft."],["Giant Rat",13,7,3,0.125,"30 ft., climb 30 ft."],["Giant Scorpion",15,52,1,3,"40 ft."],["Giant Seahorse",14,16,1,0.5,"5 ft., swim 40 ft."],["Giant Shark",13,92,0,5,"5 ft., swim 60 ft."],["Giant Spider",14,26,3,1,"30 ft., climb 30 ft."],["Giant Toad",11,39,1,1,"30 ft., swim 30 ft."],["Giant Venomous Snake",14,11,4,0.25,"40 ft., swim 40 ft."],["Giant Vulture",10,25,0,1,"10 ft., fly 60 ft."],["Giant Wasp",13,22,2,0.5,"10 ft., fly 50 ft."],["Giant Weasel",13,9,3,0.125,"40 ft., climb 30 ft."],["Giant Wolf Spider",13,11,3,0.25,"40 ft., climb 40 ft."],["Goat",10,4,0,0,"40 ft., climb 30 ft."],["Hawk",13,1,3,0,"10 ft., fly 60 ft."],["Hippopotamus",14,82,-2,4,"30 ft., swim 30 ft."],["Hunter Shark",12,45,2,2,"5 ft., swim 40 ft."],["Hyena",11,5,1,0,"50 ft."],["Jackal",12,3,2,0,"40 ft."],["Killer Whale",12,90,2,3,"5 ft., swim 60 ft."],["Lion",12,22,2,1,"50 ft."],["Lizard",10,2,0,0,"20 ft., climb 20 ft."],["Mammoth",13,126,-1,6,"50 ft."],["Mastiff",12,5,2,0.125,"40 ft."],["Mule",10,11,0,0.125,"40 ft."],["Owl",11,1,1,0,"5 ft., fly 60 ft."],["Panther",13,13,3,0.25,"50 ft., climb 40 ft."],["Piranha",13,1,3,0,"5 ft., swim 40 ft."],["Plesiosaurus",13,68,2,2,"20 ft., swim 40 ft."],["Polar Bear",12,42,2,2,"40 ft., swim 40 ft."],["Pony",10,11,0,0.125,"40 ft."],["Pteranodon",13,13,2,0.25,"10 ft., fly 60 ft."],["Rat",10,1,0,0,"20 ft., climb 20 ft."],["Raven",12,2,2,0,"10 ft., fly 50 ft."],["Reef Shark",12,22,2,0.5,"5 ft., swim 30 ft."],["Rhinoceros",13,45,-1,2,"40 ft."],["Riding Horse",11,13,1,0.25,"60 ft."],["Saber-Toothed Tiger",13,52,3,2,"40 ft."],["Scorpion",11,1,0,0,"10 ft."],["Seahorse",12,1,1,0,"5 ft., swim 20 ft."],["Spider",12,1,2,0,"20 ft., climb 20 ft."],["Swarm of Bats",12,11,2,0.25,"5 ft., fly 30 ft."],["Swarm of Insects",11,19,1,0.5,"20 ft."],["Swarm of Piranhas",13,28,3,1,"5 ft., swim 40 ft."],["Swarm of Rats",10,14,0,0.25,"30 ft., climb 30 ft."],["Swarm of Ravens",12,11,2,0.25,"10 ft., fly 50 ft."],["Swarm of Venomous Snakes",14,36,4,2,"30 ft., swim 30 ft."],["Tiger",13,30,3,1,"40 ft."],["Triceratops",14,114,-1,5,"50 ft."],["Tyrannosaurus Rex",13,136,0,8,"50 ft."],["Venomous Snake",12,5,2,0.125,"30 ft., swim 30 ft."],["Vulture",10,5,0,0,"10 ft., fly 50 ft."],["Warhorse",11,19,1,0.5,"60 ft."],["Weasel",13,1,3,0,"30 ft., climb 30 ft."],["Wolf",12,11,2,0.25,"40 ft."]];
+const el=document.getElementById("app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="c20-initiative",d20=()=>1+Math.floor(Math.random()*20),uid=()=>Math.random().toString(36).slice(2,10);
+let S={list:[],out:[],turn:null,round:1,tac:true};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY))}}catch{}
+let party=null,data={stats:{},custom:{}},ready=false,err="",unsubs=[];
+const ref=()=>doc(db,"initiativeData","dm");
+const store=patch=>setDoc(ref(),patch,{merge:true}).catch(e=>{err="Not saved: "+e.message;draw()});
+
+const perks=id=>party?.find(p=>p.id===id)?.perks||[];
+const tactician=()=>S.tac&&S.list.some(c=>c.pid&&perks(c.pid).includes("tactician"));
+function bonus(c){ // initiative perks, players only
+ if(!c.pid)return 0;const p=perks(c.pid);
+ return (p.includes("early-riser")?2:0)-(p.includes("slow-start")?2:0)+(tactician()?1:0);
+}
+const mod=c=>(+c.mod||0)+bonus(c);
+const total=c=>c.die===""?null:+c.die+mod(c);
+const order=()=>[...S.list].sort((a,b)=>(total(b)??-99)-(total(a)??-99)||mod(b)-mod(a));
+
+let sync=function(){
+ if(!party||!ready)return;
+ S.list=S.list.filter(c=>!c.pid||party.some(p=>p.id===c.pid));
+ for(const p of party){
+  if(S.out.includes(p.id))continue;
+  const st=data.stats[p.id]||{};
+  let c=S.list.find(x=>x.pid===p.id);
+  if(!c){c={id:p.id,pid:p.id,die:"",hp:st.max??"",note:""};S.list.push(c)}
+  Object.assign(c,{name:p.name||"Unnamed",ac:st.ac??"",max:st.max??"",mod:st.mod??""});
+  if(c.hp==="")c.hp=c.max;
+ }
+}
+function addFoe(name,ac,hp,m,n,note){
+ for(let i=0;i<n;i++){
+  const same=S.list.filter(c=>c.base===name).length;
+  S.list.push({id:uid(),base:name,name:same||n>1?`${name} ${same+1}`:name,ac,max:hp,hp,mod:m,die:"",note});
+ }
+}
+const creatures=()=>[...Object.values(data.custom).map(c=>[c.name,c.ac,c.hp,c.mod,"custom",""]),...SRD];
+const field=(c,f,l,cls="n")=>`<label>${l}<input class="${cls}" ${f==="note"?"":'type="number"'} data-k="${c.id}:${f}" value="${esc(c[f])}"></label>`;
+
+function draw(){
+ const k=document.activeElement?.dataset?.k;
+ const rows=order().map(c=>`<div class="row ${c.pid?"pc":"foe"} ${S.turn===c.id?"turn":""} ${c.hp!==""&&+c.hp<=0?"down":""}">
+  <div class="top"><span class="tot">${total(c)??"–"}</span>
+   <input data-k="${c.id}:name" value="${esc(c.name)}" ${c.pid?"disabled":""} aria-label="Name">
+   <button class="g" data-a="rm" data-id="${c.id}">${c.pid?"Sit out":"Remove"}</button></div>
+  <div class="bar">${field(c,"die","d20 roll")}${field(c,"mod","Init mod")}${field(c,"ac","AC")}${field(c,"hp","HP now")}${field(c,"max","Max HP")}
+   <label>Damage (− heals)<input class="n" type="number" data-k="${c.id}:dmg"></label>
+   <div class="grow">${field(c,"note","Conditions / notes","")}</div></div>
+  ${bonus(c)?`<div class="muted">Perks: ${bonus(c)>0?"+":""}${bonus(c)} initiative, added automatically</div>`:""}
+  ${c.pid?`<div><button class="g" data-a="save" data-id="${c.id}">${c.saved?"Saved":"Save stats"}</button></div>`:""}</div>`).join("");
+ const out=(party||[]).filter(p=>S.out.includes(p.id));
+ el.innerHTML=`<section class="box"><h2>Round ${S.round}</h2><div class="bar">
+   <button data-a="next">Next turn</button><button class="g" data-a="roll">Roll for enemies</button>
+   <button class="g" data-a="reset">New encounter</button><button class="g" data-a="out">Sign out</button>
+   <button class="g" data-a="tac">Tactician bonus: ${S.tac?"on":"off"}</button></div>
+   ${out.length?`<div class="bar">${out.map(p=>`<button class="g" data-a="in" data-id="${p.id}">Bring back ${esc(p.name)}</button>`).join("")}</div>`:""}
+   <div id="err">${esc(err)}</div></section>
+  ${rows||'<div class="box muted">No one in the fight yet.</div>'}
+  <section class="box"><h2>Add creature</h2><div class="bar">
+   <label class="grow">SRD or saved creature<input id="s" list="dl" placeholder="Type to search, e.g. Goblin"></label>
+   <datalist id="dl">${creatures().map(c=>`<option value="${esc(c[0])}">CR ${c[4]}</option>`).join("")}</datalist></div>
+  <div class="bar"><label class="grow">Name<input id="a-name"></label>
+   ${["ac","hp","mod","qty"].map((f,i)=>`<label>${["AC","HP","Init mod","How many"][i]}<input class="n" type="number" id="a-${f}" ${f==="qty"?'value="1" min="1"':""}></label>`).join("")}</div>
+  <div class="muted" id="info">Pick a creature to fill these in, or type your own.</div>
+  <div class="bar"><button data-a="add">Add to fight</button><button class="g" data-a="keep">Save as my creature</button></div>
+  <div class="bar">${Object.entries(data.custom).map(([id,c])=>`<button class="g" data-a="del" data-id="${id}">Delete ${esc(c.name)}</button>`).join("")}</div></section>
+  <div class="muted">Includes material from the System Reference Document 5.2 by Wizards of the Coast LLC, licensed under CC BY 4.0.</div>`;
+ if(k)el.querySelector(`[data-k="${k}"]`)?.focus();
+}
+const commit=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}draw()};
+// keep the add form's contents when live data arrives
+const refresh=()=>{sync();const v=[...el.querySelectorAll('[id^="a-"],#s')].map(i=>[i.id,i.value]);commit();v.forEach(([i,x])=>{const n=document.getElementById(i);if(n)n.value=x})};
+const $v=i=>document.getElementById(i).value;
+
+el.addEventListener("input",e=>{
+ if(e.target.id!=="s")return;
+ const c=creatures().find(x=>x[0].toLowerCase()===e.target.value.toLowerCase());if(!c)return;
+ ["name","ac","hp","mod"].forEach((f,i)=>document.getElementById("a-"+f).value=c[i]);
+ document.getElementById("info").textContent=c[4]==="custom"?"Your saved creature.":`CR ${c[4]} · Speed ${c[5]}`;
+});
+el.addEventListener("change",e=>{
+ const [id,f]=(e.target.dataset.k||"").split(":"),c=S.list.find(x=>x.id===id);if(!c)return;
+ const v=e.target.value;
+ if(f==="dmg"){if(v!=="")c.hp=Math.max(0,(+c.hp||0)-+v);if(c.max!=="")c.hp=Math.min(c.hp,+c.max)}
+ else c[f]=v;
+ if(["ac","max","mod"].includes(f))c.saved=false;
+ // defer so Tab moves focus before the redraw
+ setTimeout(commit);
+});
+// player stats come from the database until saved, so hold unsaved edits there
+const saveStats=c=>{data.stats[c.pid]={ac:c.ac,max:c.max,mod:c.mod};c.saved=true;store({stats:{[c.pid]:data.stats[c.pid]}})};
+el.addEventListener("click",e=>{
+ const b=e.target.closest("[data-a]");if(!b)return;
+ const a=b.dataset.a,id=b.dataset.id,c=S.list.find(x=>x.id===id);
+ if(a==="login")return signInWithPopup(auth,new GoogleAuthProvider()).catch(x=>alert(x.message));
+ if(a==="out")return signOut(auth);
+ if(a==="next"){
+  const l=order().filter(x=>x.pid||x.hp===""||+x.hp>0);if(!l.length)return;
+  const all=order(),at=all.findIndex(x=>x.id===S.turn),n=all.slice(at+1).find(x=>l.includes(x));
+  if(!n&&S.turn)S.round++;S.turn=(n||l[0]).id;
+ }
+ if(a==="roll")S.list.forEach(x=>{if(!x.pid&&x.die==="")x.die=d20()});
+ if(a==="reset"){if(!confirm("Clear enemies, rolls and notes?"))return;S={list:[],out:[],turn:null,round:1,tac:S.tac};sync()}
+ if(a==="tac")S.tac=!S.tac;
+ if(a==="rm"){if(c.pid)S.out.push(c.pid);S.list=S.list.filter(x=>x!==c)}
+ if(a==="in"){S.out=S.out.filter(x=>x!==id);sync()}
+ if(a==="save")saveStats(c);
+ if(a==="add"||a==="keep"){
+  const name=$v("a-name").trim();if(!name){err="Give the creature a name first.";return refresh()}
+  err="";const o={name,ac:$v("a-ac"),hp:$v("a-hp"),mod:$v("a-mod")||0};
+  if(a==="keep"){data.custom[name]=o;store({custom:{[name]:o}});return refresh()}
+  addFoe(name,o.ac,o.hp,o.mod,Math.min(30,Math.max(1,+$v("a-qty")||1)),"");
+ }
+ if(a==="del"){if(!confirm(`Delete ${id}?`))return;delete data.custom[id];store({custom:{[id]:deleteField()}});return refresh()}
+ commit();
+});
+// sync() overwrites AC/HP/mod with saved values, so unsaved player edits are kept
+const baseSync=sync;
+sync=function(){const keep=S.list.filter(c=>c.pid&&c.saved===false).map(c=>[c.pid,c.ac,c.max,c.mod]);baseSync();keep.forEach(([p,ac,max,mod])=>{const c=S.list.find(x=>x.pid===p);if(c)Object.assign(c,{ac,max,mod})})};
+
+onAuthStateChanged(auth,u=>{
+ unsubs.forEach(f=>f());unsubs=[];ready=false;party=null;err="";
+ if(!u||!ADMIN_UIDS.includes(u.uid)){
+  el.innerHTML=`<section class="box"><h2>DM only</h2><div>${u?"This account isn’t the DM account.":"Sign in with your DM account."}</div><div class="bar"><button data-a="${u?"out":"login"}">${u?"Sign out":"Sign in with Google"}</button></div></section>`;return;
+ }
+ el.textContent="Loading your party…";
+ const fail=e=>{err="Could not load: "+e.message+" (check your Firestore rules)";draw()};
+ unsubs.push(onSnapshot(collection(db,"perkCharacters"),s=>{party=s.docs.map(d=>({id:d.id,...d.data()}));if(ready)refresh()},fail));
+ unsubs.push(onSnapshot(ref(),d=>{data={stats:{},custom:{},...d.data()};ready=true;if(party)refresh();else setTimeout(()=>party&&refresh(),1500)},fail));
+});
+</script></body></html>
